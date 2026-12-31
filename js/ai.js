@@ -357,9 +357,10 @@
     return [best.r, best.c];
   }
 
-  function pickFiveSistersMove(board, winLength, botPlayer, rng) {
-    // Secret 5-sister council: every sister plays at cunning strength & votes silently for the fastest win.
+  function pickFiveSistersMove(board, winLength, botPlayer, rng, strategy) {
+    // Secret 5-sister council: every sister plays at cunning strength & votes silently for the selected strategy.
     const rand = rng || Math.random;
+    const mode = strategy === 'super_defense' || strategy === 'strong_attack' ? strategy : 'balanced';
     const human = botPlayer === 1 ? 2 : 1;
     const size = board.length;
     const cands = getCandidates(board, 2);
@@ -374,33 +375,70 @@
     const blockMove = findWinningMove(board, winLength, human);
     if (blockMove) return blockMove;
 
-    const pool = rankedMoves(board, winLength, botPlayer, 1.15, 1.18, size <= 5 ? 14 : size >= 20 ? 10 : 12);
+    const atkBias = mode === 'strong_attack' ? 1.85 : mode === 'super_defense' ? 0.92 : 1.22;
+    const defBias = mode === 'super_defense' ? 1.85 : mode === 'strong_attack' ? 0.98 : 1.24;
+    const pool = rankedMoves(board, winLength, botPlayer, atkBias, defBias, size <= 5 ? 14 : size >= 20 ? 10 : 12);
 
-    // 3. Always seize any legal double-threat fork (instant win next turn!).
-    for (const m of pool) {
-      board[m.r][m.c] = botPlayer;
-      const threats = countOpenThreats(board, winLength, botPlayer);
-      board[m.r][m.c] = 0;
-      if (threats >= 2) return [m.r, m.c];
+    // Super defense blocks opponent forks FIRST; strong attack seizes its own forks FIRST.
+    const checkHumanForks = () => {
+      const humanPool = rankedMoves(board, winLength, human, 1.2, 1.0, size <= 5 ? 12 : 10);
+      for (const m of humanPool) {
+        board[m.r][m.c] = human;
+        const hThreats = countOpenThreats(board, winLength, human);
+        board[m.r][m.c] = 0;
+        if (hThreats >= 2) return [m.r, m.c];
+      }
+      return null;
+    };
+
+    const checkBotForks = () => {
+      for (const m of pool) {
+        board[m.r][m.c] = botPlayer;
+        const threats = countOpenThreats(board, winLength, botPlayer);
+        board[m.r][m.c] = 0;
+        if (threats >= 2) return [m.r, m.c];
+      }
+      return null;
+    };
+
+    if (mode === 'super_defense') {
+      const blockFork = checkHumanForks();
+      if (blockFork) return blockFork;
+      const takeFork = checkBotForks();
+      if (takeFork) return takeFork;
+    } else {
+      const takeFork = checkBotForks();
+      if (takeFork) return takeFork;
+      const blockFork = checkHumanForks();
+      if (blockFork) return blockFork;
     }
 
-    // 4. Neutralize any player move that would create a double-threat fork.
-    const humanPool = rankedMoves(board, winLength, human, 1.15, 1.0, size <= 5 ? 10 : 8);
-    for (const m of humanPool) {
-      board[m.r][m.c] = human;
-      const hThreats = countOpenThreats(board, winLength, human);
-      board[m.r][m.c] = 0;
-      if (hThreats >= 2) return [m.r, m.c];
-    }
+    // 5. Silent 5-sister council vote scaled by active strategy.
+    const councilWeights =
+      mode === 'super_defense'
+        ? [
+            { id: 'yotsuba', atk: 0.95, def: 1.55, diag: 20 },
+            { id: 'nino', atk: 1.05, def: 1.5, diag: 15 },
+            { id: 'miku', atk: 0.85, def: 1.95, diag: 30 },
+            { id: 'itsuki', atk: 0.95, def: 1.75, diag: 25 },
+            { id: 'ichika', atk: 1.0, def: 1.65, diag: 35 }
+          ]
+        : mode === 'strong_attack'
+          ? [
+              { id: 'yotsuba', atk: 1.65, def: 0.88, diag: 40 },
+              { id: 'nino', atk: 1.95, def: 0.9, diag: 35 },
+              { id: 'miku', atk: 1.45, def: 1.05, diag: 40 },
+              { id: 'itsuki', atk: 1.65, def: 0.98, diag: 35 },
+              { id: 'ichika', atk: 1.85, def: 0.92, diag: 80 }
+            ]
+          : [
+              { id: 'yotsuba', atk: 1.2, def: 1.15, diag: 30 },
+              { id: 'nino', atk: 1.38, def: 1.12, diag: 22 },
+              { id: 'miku', atk: 1.1, def: 1.42, diag: 35 },
+              { id: 'itsuki', atk: 1.24, def: 1.26, diag: 28 },
+              { id: 'ichika', atk: 1.3, def: 1.2, diag: 65 }
+            ];
 
-    // 5. Silent 5-sister council vote (all cunning profiles with specialized attack/defense/lookahead focus).
-    const councilWeights = [
-      { id: 'yotsuba', atk: 1.18, def: 1.05, diag: 30 },
-      { id: 'nino', atk: 1.32, def: 1.02, diag: 20 },
-      { id: 'miku', atk: 1.04, def: 1.32, diag: 35 },
-      { id: 'itsuki', atk: 1.16, def: 1.18, diag: 25 },
-      { id: 'ichika', atk: 1.22, def: 1.12, diag: 65 }
-    ];
     const depth = size <= 3 ? 7 : size <= 5 ? 3 : 2;
     const branch = size <= 3 ? 8 : size >= 20 ? 6 : 7;
     const votes = new Map();
@@ -416,15 +454,16 @@
           (inBounds(size, m.r - 1, m.c + 1) && board[m.r - 1][m.c + 1] === botPlayer ? 1 : 0) +
           (inBounds(size, m.r + 1, m.c - 1) && board[m.r + 1][m.c - 1] === botPlayer ? 1 : 0);
       }
+      // Extra immediate threat-reduction / pressure bias so each strategy feels distinctly different.
+      const pressure = mode === 'strong_attack' ? m.atk * 0.6 : mode === 'super_defense' ? m.def * 0.75 : (m.atk + m.def) * 0.25;
       board[m.r][m.c] = 0;
 
       const key = `${m.r},${m.c}`;
-      let totalScore = 0;
+      let totalScore = pressure;
       for (const sis of councilWeights) {
-        totalScore += searchVal + m.atk * sis.atk * 0.08 + m.def * sis.def * 0.08 + diagBonus * sis.diag;
+        totalScore += searchVal + m.atk * sis.atk * 0.14 + m.def * sis.def * 0.14 + diagBonus * sis.diag;
       }
-      // Tiny deterministic-friendly jitter so ties vary playfully.
-      totalScore += (rand() - 0.5) * 18;
+      totalScore += (rand() - 0.5) * 16;
       votes.set(key, { r: m.r, c: m.c, score: totalScore });
     }
 

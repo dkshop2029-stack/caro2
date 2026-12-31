@@ -333,37 +333,76 @@
   }
 
   function renderPlayerSvg() {
+    // Warm pastel cel-shaded fallback matching the 5 sisters' knit-cardigan VN style on #FAF5EE.
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" class="portrait-svg">
+      <defs>
+        <linearGradient id="plHair" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#484244"/>
+          <stop offset="100%" stop-color="#2D292B"/>
+        </linearGradient>
+        <linearGradient id="plSkin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF2E6"/>
+          <stop offset="100%" stop-color="#F6DEC8"/>
+        </linearGradient>
+        <linearGradient id="plCardi" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#EADAC4"/>
+          <stop offset="100%" stop-color="#D7C1A6"/>
+        </linearGradient>
+      </defs>
       <rect width="280" height="280" fill="#FAF5EE"/>
-      <!-- Shoulders / Oatmeal cardigan -->
-      <path d="M40 280 Q50 214 108 202 L140 216 L172 202 Q230 214 240 280 Z" fill="#D8C9B5" stroke="#85715D" stroke-width="2.2"/>
-      <!-- Shirt & dark tie -->
-      <path d="M112 200 L140 256 L168 200 L152 194 L140 216 L128 194 Z" fill="#FFFCF8" stroke="#9B8A7B" stroke-width="1.8"/>
-      <polygon points="135,216 145,216 147,260 140,268 133,260" fill="#4E4B49"/>
-      <!-- Neck -->
-      <rect x="126" y="178" width="28" height="32" rx="10" fill="#F8DFCA" stroke="#9E765F" stroke-width="1.8"/>
+      <!-- Oatmeal knit cardigan shoulders -->
+      <path d="M36 280 Q46 212 104 198 L140 218 L176 198 Q234 212 244 280 Z" fill="url(#plCardi)" stroke="#7F6653" stroke-width="2.2"/>
+      <!-- Subtle knit cardigan trim & ribbing -->
+      <path d="M100 202 L140 278 M180 202 L140 278" fill="none" stroke="#BBA289" stroke-width="11"/>
+      <g stroke="#9D836B" stroke-width="1.4" opacity="0.6">
+        <line x1="66" y1="238" x2="66" y2="280"/><line x1="80" y1="230" x2="80" y2="280"/>
+        <line x1="200" y1="230" x2="200" y2="280"/><line x1="214" y1="238" x2="214" y2="280"/>
+      </g>
+      <!-- White shirt & loose dark tie -->
+      <path d="M110 198 L140 264 L170 198 L153 190 L140 218 L127 190 Z" fill="#FFFCF8" stroke="#9B8575" stroke-width="1.8"/>
+      <path d="M114 200 L127 224 L140 214 L153 224 L166 200" fill="none" stroke="#A69080" stroke-width="1.8"/>
+      <polygon points="133,218 147,218 144,230 136,230" fill="#5A4640"/>
+      <polygon points="136,230 144,230 149,274 140,280 131,274" fill="#4E3D38"/>
+      <!-- Neck & soft shadow -->
+      <rect x="125" y="176" width="30" height="34" rx="11" fill="#F5D7BE" stroke="#9C735B" stroke-width="1.8"/>
+      <path d="M126 184 Q140 199 154 184 L154 192 Q140 205 126 192 Z" fill="#E6BC9F" opacity="0.65"/>
       <!-- Ears -->
-      <ellipse cx="89" cy="142" rx="9" ry="12" fill="#F8DFCA" stroke="#9E765F" stroke-width="1.8"/>
-      <ellipse cx="191" cy="142" rx="9" ry="12" fill="#F8DFCA" stroke="#9E765F" stroke-width="1.8"/>
-      <!-- Face -->
-      <path d="M92 110 Q90 160 116 182 Q140 198 164 182 Q190 160 188 110 Q188 68 140 68 Q92 68 92 110 Z" fill="#FDE9D8" stroke="#8E6955" stroke-width="2.2"/>
-      <!-- Calm sharp eyes -->
-      <path d="M104 128 q14 -4 26 1" fill="none" stroke="#363230" stroke-width="3.6" stroke-linecap="round"/>
-      <ellipse cx="117" cy="134" rx="8.5" ry="7.5" fill="#4B433B"/>
-      <circle cx="115" cy="131" r="2.2" fill="#FFFFFF"/>
-      <path d="M150 129 q12 -5 26 -1" fill="none" stroke="#363230" stroke-width="3.6" stroke-linecap="round"/>
-      <ellipse cx="163" cy="134" rx="8.5" ry="7.5" fill="#4B433B"/>
-      <circle cx="161" cy="131" r="2.2" fill="#FFFFFF"/>
+      <ellipse cx="88" cy="142" rx="9" ry="13" fill="#F9E0CA" stroke="#9C735B" stroke-width="1.8"/>
+      <ellipse cx="192" cy="142" rx="9" ry="13" fill="#F9E0CA" stroke="#9C735B" stroke-width="1.8"/>
+      <!-- Soft anime face -->
+      <path d="M90 112 Q88 160 116 182 Q140 199 164 182 Q192 160 190 112 Q190 66 140 66 Q90 66 90 112 Z" fill="url(#plSkin)" stroke="#8F6752" stroke-width="2.2"/>
+      <!-- Soft warm cheek blush -->
+      <ellipse cx="108" cy="154" rx="13" ry="6" fill="#E59895" opacity="0.24"/>
+      <ellipse cx="172" cy="154" rx="13" ry="6" fill="#E59895" opacity="0.24"/>
+      <!-- Calm anime amber-slate eyes -->
+      <g>
+        <ellipse cx="117" cy="134" rx="11" ry="9.5" fill="#FFFFFF" stroke="#362C28" stroke-width="2.2"/>
+        <ellipse cx="118" cy="134" rx="7.2" ry="7.8" fill="#5D4A3F"/>
+        <circle cx="118" cy="136" r="3.6" fill="#352923"/>
+        <circle cx="114.5" cy="130.5" r="2.6" fill="#FFFFFF"/>
+        <circle cx="121" cy="138" r="1.2" fill="#E7C8A6"/>
+        <path d="M102 126 Q117 120 131 128" fill="none" stroke="#322826" stroke-width="3.6" stroke-linecap="round"/>
+
+        <ellipse cx="163" cy="134" rx="11" ry="9.5" fill="#FFFFFF" stroke="#362C28" stroke-width="2.2"/>
+        <ellipse cx="162" cy="134" rx="7.2" ry="7.8" fill="#5D4A3F"/>
+        <circle cx="162" cy="136" r="3.6" fill="#352923"/>
+        <circle cx="158.5" cy="130.5" r="2.6" fill="#FFFFFF"/>
+        <circle cx="165" cy="138" r="1.2" fill="#E7C8A6"/>
+        <path d="M149 128 Q163 120 178 126" fill="none" stroke="#322826" stroke-width="3.6" stroke-linecap="round"/>
+      </g>
       <!-- Brows -->
-      <path d="M104 117 l24 2" stroke="#363230" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M176 117 l-24 2" stroke="#363230" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M103 116 Q116 112 129 116" fill="none" stroke="#352D2C" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M151 116 Q164 112 177 116" fill="none" stroke="#352D2C" stroke-width="2.8" stroke-linecap="round"/>
       <!-- Nose & gentle smile -->
-      <path d="M140 146 q-2 5 0 6" fill="none" stroke="#BA8F78" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M130 166 q10 5 20 -1" fill="none" stroke="#7A5445" stroke-width="2.4" stroke-linecap="round"/>
-      <!-- Messy dark tutor hair -->
-      <path d="M76 130 Q72 52 140 46 Q208 52 204 130 Q192 92 178 88 Q170 116 158 118 Q152 92 142 84 Q130 108 122 120 Q112 94 102 88 Q88 96 76 130 Z" fill="#3E3A39" stroke="#262322" stroke-width="2"/>
-      <!-- Signature subtle hair tuft -->
-      <path d="M134 50 Q120 30 142 40 Q152 26 154 48" fill="#3E3A39"/>
+      <path d="M141 146 q-2 4.5 0 6" fill="none" stroke="#BE927B" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M130 166 q10 5.5 21 -1" fill="none" stroke="#7A5243" stroke-width="2.3" stroke-linecap="round"/>
+      <!-- Layered anime dark hair -->
+      <path d="M74 134 Q68 50 140 44 Q212 50 206 134 Q196 102 184 96 Q178 126 168 134 Q162 104 152 90 Q144 120 132 128 Q126 100 116 90 Q106 118 96 130 Q84 108 74 134 Z" fill="url(#plHair)" stroke="#231E20" stroke-width="2"/>
+      <!-- Iconic messy tutor hair tuft / cowlick -->
+      <path d="M132 48 Q112 22 140 36 Q156 16 162 46 Q148 38 136 52 Z" fill="url(#plHair)" stroke="#231E20" stroke-width="1.8"/>
+      <!-- Soft pastel hair shine arc -->
+      <path d="M98 78 Q140 60 182 78" fill="none" stroke="#B7AEA8" stroke-width="4.5" stroke-linecap="round" opacity="0.48"/>
+      <path d="M110 88 Q126 80 142 84" fill="none" stroke="#D2C8C0" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
     </svg>`;
   }
 

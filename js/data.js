@@ -1276,6 +1276,11 @@
   ];
 
   const FIVE_SISTERS_ID = 'five_sisters';
+  const FIVE_STRATEGIES = [
+    { id: 'balanced', label: 'Công thủ toàn diện', desc: 'Cân bằng tấn công, phòng thủ & giăng bẫy nước đôi.' },
+    { id: 'super_defense', label: 'Siêu phòng thủ', desc: 'Ưu tiên khóa chặt mọi đường thắng & phá fork của bạn.' },
+    { id: 'strong_attack', label: 'Tấn công mạnh', desc: 'Dồn ép liên hoàn, ưu tiên tạo chuỗi và nước đôi.' }
+  ];
   const FIVE_SISTERS_OPPONENT = {
     id: FIVE_SISTERS_ID,
     name: '5 chị em Nakano',
@@ -1290,7 +1295,7 @@
     }
   };
 
-  const api = { EXPRESSIONS, MODES, VOICE_LANGS, PLAYER_VOICE_PROFILES, SISTERS, FIVE_SISTERS_ID, FIVE_SISTERS_OPPONENT };
+  const api = { EXPRESSIONS, MODES, VOICE_LANGS, PLAYER_VOICE_PROFILES, SISTERS, FIVE_SISTERS_ID, FIVE_STRATEGIES, FIVE_SISTERS_OPPONENT };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   } else {

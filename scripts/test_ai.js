@@ -82,29 +82,31 @@ forkBoard[3][2] = 2;
 const ichikaMove = pickBotMove(forkBoard, 4, 'cunning', 2, deterministicRng);
 assert.deepStrictEqual(ichikaMove, [2, 2], 'ichika should seize obvious double-threat center');
 
-// 6. Five Sisters Secret Council must return legal moves on all 4 modes, win/block/fork accurately
-for (const mode of MODES) {
-  const b = createBoard(mode.size);
-  const mid = Math.floor(mode.size / 2);
-  b[mid][mid] = 1;
-  const mv = pickFiveSistersMove(b, mode.winLength, 2, deterministicRng);
-  assert(Array.isArray(mv) && mv.length === 2, `five_sisters invalid move on ${mode.id}`);
-  assert(b[mv[0]][mv[1]] === 0, `five_sisters played occupied cell on ${mode.id}`);
+// 6. Five Sisters Secret Council (all 3 strategies: balanced, super_defense, strong_attack)
+for (const strat of ['balanced', 'super_defense', 'strong_attack']) {
+  for (const mode of MODES) {
+    const b = createBoard(mode.size);
+    const mid = Math.floor(mode.size / 2);
+    b[mid][mid] = 1;
+    const mv = pickFiveSistersMove(b, mode.winLength, 2, deterministicRng, strat);
+    assert(Array.isArray(mv) && mv.length === 2, `five_sisters(${strat}) invalid move on ${mode.id}`);
+    assert(b[mv[0]][mv[1]] === 0, `five_sisters(${strat}) played occupied cell on ${mode.id}`);
+  }
+  assert.deepStrictEqual(
+    pickFiveSistersMove([[2, 2, 0], [1, 1, 0], [0, 0, 0]], 3, 2, deterministicRng, strat),
+    [0, 2],
+    `five_sisters(${strat}) missed immediate win`
+  );
+  assert.deepStrictEqual(
+    pickFiveSistersMove([[1, 1, 0], [2, 0, 0], [0, 0, 0]], 3, 2, deterministicRng, strat),
+    [0, 2],
+    `five_sisters(${strat}) missed immediate block`
+  );
+  assert.deepStrictEqual(
+    pickFiveSistersMove(forkBoard, 4, 2, deterministicRng, strat),
+    [2, 2],
+    `five_sisters(${strat}) should seize double-threat fork`
+  );
 }
-assert.deepStrictEqual(
-  pickFiveSistersMove([[2, 2, 0], [1, 1, 0], [0, 0, 0]], 3, 2, deterministicRng),
-  [0, 2],
-  'five_sisters missed immediate win'
-);
-assert.deepStrictEqual(
-  pickFiveSistersMove([[1, 1, 0], [2, 0, 0], [0, 0, 0]], 3, 2, deterministicRng),
-  [0, 2],
-  'five_sisters missed immediate block'
-);
-assert.deepStrictEqual(
-  pickFiveSistersMove(forkBoard, 4, 2, deterministicRng),
-  [2, 2],
-  'five_sisters should seize double-threat fork'
-);
 
-console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x ' + MODES.length + ' modes).');
+console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x 3 strategies x ' + MODES.length + ' modes).');

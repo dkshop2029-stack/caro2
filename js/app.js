@@ -5,6 +5,7 @@
     MODES,
     SISTERS,
     FIVE_SISTERS_ID,
+    FIVE_STRATEGIES,
     FIVE_SISTERS_OPPONENT
   } = window.NAKANO_DATA;
   const { createBoard, checkWin, pickBotMove, pickFiveSistersMove } = window.NAKANO_AI;
@@ -23,7 +24,7 @@
       stats[s.id] = { win: 0, lose: 0, draw: 0 };
     }
     stats[FIVE_SISTERS_ID] = { win: 0, lose: 0, draw: 0 };
-    return { playerName: 'Fuutarou', voiceLang: 'ja', affection, stats };
+    return { playerName: 'Fuutarou', voiceLang: 'ja', fiveStrategy: 'balanced', affection, stats };
   };
 
   function loadPersist() {
@@ -33,12 +34,14 @@
       const parsed = JSON.parse(raw);
       const base = defaultPersist();
       const validLang = parsed.voiceLang === 'en' || parsed.voiceLang === 'vi' ? parsed.voiceLang : 'ja';
+      const validStrat = parsed.fiveStrategy === 'super_defense' || parsed.fiveStrategy === 'strong_attack' ? parsed.fiveStrategy : 'balanced';
       return {
         playerName:
           typeof parsed.playerName === 'string' && parsed.playerName.trim()
             ? parsed.playerName.trim()
             : base.playerName,
         voiceLang: validLang,
+        fiveStrategy: validStrat,
         affection: Object.assign(base.affection, parsed.affection || {}),
         stats: Object.assign(base.stats, parsed.stats || {})
       };
@@ -105,6 +108,8 @@
     btnMute: document.getElementById('btnMute'),
     voiceLangSwitch: document.getElementById('voiceLangSwitch'),
     sisterGrid: document.getElementById('sisterGrid'),
+    fiveStrategyWrap: document.getElementById('fiveStrategyWrap'),
+    fiveStrategyGrid: document.getElementById('fiveStrategyGrid'),
     modeGrid: document.getElementById('modeGrid'),
     turnGrid: document.getElementById('turnGrid'),
     playerNameInput: document.getElementById('playerNameInput'),
@@ -343,15 +348,44 @@
     });
   }
 
+  function getFiveStrategy() {
+    return FIVE_STRATEGIES.find((st) => st.id === persist.fiveStrategy) || FIVE_STRATEGIES[0];
+  }
+
+  function renderFiveStrategySelector() {
+    el.fiveStrategyWrap.classList.toggle('hidden', !isFiveMode());
+    if (!isFiveMode()) return;
+    el.fiveStrategyGrid.innerHTML = '';
+    for (const st of FIVE_STRATEGIES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `chip${st.id === persist.fiveStrategy ? ' active' : ''}`;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(st.id === persist.fiveStrategy));
+      btn.title = st.desc;
+      btn.textContent = st.label;
+      btn.addEventListener('click', () => {
+        persist.fiveStrategy = st.id;
+        savePersist();
+        renderFiveStrategySelector();
+        el.menuTagline.textContent = `${FIVE_SISTERS_OPPONENT.tagline} (${st.desc})`;
+      });
+      el.fiveStrategyGrid.appendChild(btn);
+    }
+  }
+
   function refreshMenu(speak) {
     const meta = getOpponentMeta();
     applyTheme(meta);
-    el.menuDiffBadge.textContent = meta.difficulty;
+    el.menuDiffBadge.textContent = isFiveMode() ? getFiveStrategy().label : meta.difficulty;
     el.menuJpName.textContent = meta.jpName;
     el.menuSisterName.textContent = meta.name;
-    el.menuTagline.textContent = meta.tagline;
+    el.menuTagline.textContent = isFiveMode()
+      ? `${meta.tagline} (${getFiveStrategy().desc})`
+      : meta.tagline;
     updateAffectionUI();
     renderMenuSelectors();
+    renderFiveStrategySelector();
     const speaker = isFiveMode() ? getSister(state.speakerId) : meta;
     setMenuDialogue(speaker, 'greet', Boolean(speak));
   }
@@ -699,7 +733,7 @@
     state.botTimer = setTimeout(() => {
       if (epoch !== state.matchEpoch || state.gameOver || !state.inGame) return;
       const move = isFiveMode()
-        ? pickFiveSistersMove(state.board, mode.winLength, state.botPlayer)
+        ? pickFiveSistersMove(state.board, mode.winLength, state.botPlayer, Math.random, persist.fiveStrategy)
         : pickBotMove(state.board, mode.winLength, getSister(state.sisterId).aiStyle, state.botPlayer);
 
       state.botBusy = false;
@@ -763,7 +797,7 @@
     state.mood = 'Bình tĩnh';
     resetZoom();
 
-    el.gameBotDiff.textContent = isFiveMode() ? 'Tinh ranh ×5' : meta.difficulty;
+    el.gameBotDiff.textContent = isFiveMode() ? getFiveStrategy().label : meta.difficulty;
     el.gameMoodTag.textContent = state.mood;
     el.gamePlayerName.textContent = name;
     el.playerSymbolText.textContent = 'X';

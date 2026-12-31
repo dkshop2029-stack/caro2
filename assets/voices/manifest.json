@@ -255,6 +255,27 @@
           "pitch": "+18Hz",
           "rate": "+12%"
         },
+        "sleepy": {
+          "file": "assets/voices/ja/yotsuba/sleepy.mp3",
+          "text": "ふぁあ〜…眠いよぉ〜〜〜！まだぁ？",
+          "expr": "sad",
+          "pitch": "+13Hz",
+          "rate": "+5%"
+        },
+        "distract_1": {
+          "file": "assets/voices/ja/yotsuba/distract_1.mp3",
+          "text": "ねえねえ！そっちの端っこ、見てるー？",
+          "expr": "tease",
+          "pitch": "+15Hz",
+          "rate": "+9%"
+        },
+        "distract_2": {
+          "file": "assets/voices/ja/yotsuba/distract_2.mp3",
+          "text": "えへへ、みんなで相談してるから負けないよー！",
+          "expr": "laugh",
+          "pitch": "+19Hz",
+          "rate": "+14%"
+        },
         "b1": {
           "file": "assets/voices/ja/yotsuba/b1.mp3",
           "text": "おっ、いい感じだよ！そのまま頑張ってー！",
@@ -405,6 +426,27 @@
           "expr": "thinking",
           "pitch": "+8Hz",
           "rate": "+15%"
+        },
+        "sleepy": {
+          "file": "assets/voices/ja/nino/sleepy.mp3",
+          "text": "ふぁ…もう、眠いよぉ〜〜〜。早く打ちなさいよね。",
+          "expr": "pout",
+          "pitch": "+10Hz",
+          "rate": "+21%"
+        },
+        "distract_1": {
+          "file": "assets/voices/ja/nino/distract_1.mp3",
+          "text": "ほらほら、ぼーっとしてるとすぐ終わるわよ！",
+          "expr": "smug",
+          "pitch": "+9Hz",
+          "rate": "+17%"
+        },
+        "distract_2": {
+          "file": "assets/voices/ja/nino/distract_2.mp3",
+          "text": "あんた一人じゃ、五人には勝てないってば！",
+          "expr": "tease",
+          "pitch": "+8Hz",
+          "rate": "+17%"
         },
         "b1": {
           "file": "assets/voices/ja/nino/b1.mp3",
@@ -557,6 +599,27 @@
           "pitch": "-6Hz",
           "rate": "+8%"
         },
+        "sleepy": {
+          "file": "assets/voices/ja/miku/sleepy.mp3",
+          "text": "…ふわぁ。眠いよぉ〜〜〜。…寝ちゃいそう。",
+          "expr": "sad",
+          "pitch": "-9Hz",
+          "rate": "+3%"
+        },
+        "distract_1": {
+          "file": "assets/voices/ja/miku/distract_1.mp3",
+          "text": "…罠がいくつあるか、当ててみる？",
+          "expr": "thinking",
+          "pitch": "-7Hz",
+          "rate": "+5%"
+        },
+        "distract_2": {
+          "file": "assets/voices/ja/miku/distract_2.mp3",
+          "text": "みんなと一緒なら、負ける気がしないよ。",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+10%"
+        },
         "b1": {
           "file": "assets/voices/ja/miku/b1.mp3",
           "text": "…そっちを守ると、こっちが空くよ。気づいてる？",
@@ -708,6 +771,27 @@
           "pitch": "-1Hz",
           "rate": "+2%"
         },
+        "sleepy": {
+          "file": "assets/voices/ja/itsuki/sleepy.mp3",
+          "text": "ふぁ…失礼しました。でも…眠いよぉ〜〜〜。",
+          "expr": "sad",
+          "pitch": "-4Hz",
+          "rate": "-3%"
+        },
+        "distract_1": {
+          "file": "assets/voices/ja/itsuki/distract_1.mp3",
+          "text": "五人分の知恵を甘く見ないでください！",
+          "expr": "smug",
+          "pitch": "-1Hz",
+          "rate": "+1%"
+        },
+        "distract_2": {
+          "file": "assets/voices/ja/itsuki/distract_2.mp3",
+          "text": "次の一手、私たちはもう見切っていますよ。",
+          "expr": "thinking",
+          "pitch": "-2Hz",
+          "rate": "-1%"
+        },
         "b1": {
           "file": "assets/voices/ja/itsuki/b1.mp3",
           "text": "少し読みが浅いのではありませんか？もう少し広く盤面を見てください。",
@@ -858,6 +942,27 @@
           "expr": "happy",
           "pitch": "-8Hz",
           "rate": "+17%"
+        },
+        "sleepy": {
+          "file": "assets/voices/ja/ichika/sleepy.mp3",
+          "text": "ふぁ〜…お姉さん、眠いよぉ〜〜〜。ちょっと肩借りていい？",
+          "expr": "sad",
+          "pitch": "-13Hz",
+          "rate": "+10%"
+        },
+        "distract_1": {
+          "file": "assets/voices/ja/ichika/distract_1.mp3",
+          "text": "ふふっ、誰の案で打ったか分かるかな〜？",
+          "expr": "tease",
+          "pitch": "-11Hz",
+          "rate": "+14%"
+        },
+        "distract_2": {
+          "file": "assets/voices/ja/ichika/distract_2.mp3",
+          "text": "さぁて、五人で一気に決めちゃおっか！",
+          "expr": "laugh",
+          "pitch": "-7Hz",
+          "rate": "+19%"
         },
         "b1": {
           "file": "assets/voices/ja/ichika/b1.mp3",
@@ -1202,6 +1307,27 @@
           "pitch": "+6Hz",
           "rate": "+10%"
         },
+        "sleepy": {
+          "file": "assets/voices/en/yotsuba/sleepy.mp3",
+          "text": "Yaaawn... I am so sleepy~~~! Are you ready yet?",
+          "expr": "sad",
+          "pitch": "+1Hz",
+          "rate": "+3%"
+        },
+        "distract_1": {
+          "file": "assets/voices/en/yotsuba/distract_1.mp3",
+          "text": "Hey hey! Are you even watching that corner?",
+          "expr": "tease",
+          "pitch": "+3Hz",
+          "rate": "+7%"
+        },
+        "distract_2": {
+          "file": "assets/voices/en/yotsuba/distract_2.mp3",
+          "text": "Ehehe, we are teaming up so we will not lose!",
+          "expr": "laugh",
+          "pitch": "+7Hz",
+          "rate": "+12%"
+        },
         "b1": {
           "file": "assets/voices/en/yotsuba/b1.mp3",
           "text": "Ooh, looking great! Keep it up!",
@@ -1352,6 +1478,27 @@
           "expr": "thinking",
           "pitch": "+2Hz",
           "rate": "+13%"
+        },
+        "sleepy": {
+          "file": "assets/voices/en/nino/sleepy.mp3",
+          "text": "Yawn... seriously, I am so sleepy~~~. Hurry up and move.",
+          "expr": "pout",
+          "pitch": "+4Hz",
+          "rate": "+19%"
+        },
+        "distract_1": {
+          "file": "assets/voices/en/nino/distract_1.mp3",
+          "text": "Come on, space out like that and it is over!",
+          "expr": "smug",
+          "pitch": "+3Hz",
+          "rate": "+15%"
+        },
+        "distract_2": {
+          "file": "assets/voices/en/nino/distract_2.mp3",
+          "text": "You cannot beat all five of us alone!",
+          "expr": "tease",
+          "pitch": "+2Hz",
+          "rate": "+15%"
         },
         "b1": {
           "file": "assets/voices/en/nino/b1.mp3",
@@ -1504,6 +1651,27 @@
           "pitch": "-4Hz",
           "rate": "+8%"
         },
+        "sleepy": {
+          "file": "assets/voices/en/miku/sleepy.mp3",
+          "text": "...Yawn. I am so sleepy~~~. ...Might fall asleep.",
+          "expr": "sad",
+          "pitch": "-7Hz",
+          "rate": "+3%"
+        },
+        "distract_1": {
+          "file": "assets/voices/en/miku/distract_1.mp3",
+          "text": "...Want to guess how many traps we set?",
+          "expr": "thinking",
+          "pitch": "-5Hz",
+          "rate": "+5%"
+        },
+        "distract_2": {
+          "file": "assets/voices/en/miku/distract_2.mp3",
+          "text": "With all my sisters here, I do not feel like we can lose.",
+          "expr": "happy",
+          "pitch": "-2Hz",
+          "rate": "+10%"
+        },
         "b1": {
           "file": "assets/voices/en/miku/b1.mp3",
           "text": "...If you defend over there, this side opens up. Did you notice?",
@@ -1655,6 +1823,27 @@
           "pitch": "+0Hz",
           "rate": "+2%"
         },
+        "sleepy": {
+          "file": "assets/voices/en/itsuki/sleepy.mp3",
+          "text": "Yawn... excuse me. Still... I am so sleepy~~~.",
+          "expr": "sad",
+          "pitch": "-3Hz",
+          "rate": "-3%"
+        },
+        "distract_1": {
+          "file": "assets/voices/en/itsuki/distract_1.mp3",
+          "text": "Do not underestimate the wisdom of five sisters!",
+          "expr": "smug",
+          "pitch": "+0Hz",
+          "rate": "+1%"
+        },
+        "distract_2": {
+          "file": "assets/voices/en/itsuki/distract_2.mp3",
+          "text": "We have already seen right through your next move.",
+          "expr": "thinking",
+          "pitch": "-1Hz",
+          "rate": "-1%"
+        },
         "b1": {
           "file": "assets/voices/en/itsuki/b1.mp3",
           "text": "Is your reading not a bit shallow? Try looking across the whole board.",
@@ -1805,6 +1994,27 @@
           "expr": "happy",
           "pitch": "-6Hz",
           "rate": "+16%"
+        },
+        "sleepy": {
+          "file": "assets/voices/en/ichika/sleepy.mp3",
+          "text": "Yaaawn... I am so sleepy~~~. Mind if I borrow your shoulder?",
+          "expr": "sad",
+          "pitch": "-11Hz",
+          "rate": "+9%"
+        },
+        "distract_1": {
+          "file": "assets/voices/en/ichika/distract_1.mp3",
+          "text": "Fufu, can you guess whose idea that move was?",
+          "expr": "tease",
+          "pitch": "-9Hz",
+          "rate": "+13%"
+        },
+        "distract_2": {
+          "file": "assets/voices/en/ichika/distract_2.mp3",
+          "text": "Now then, shall all five of us finish this in one rush?",
+          "expr": "laugh",
+          "pitch": "-5Hz",
+          "rate": "+18%"
         },
         "b1": {
           "file": "assets/voices/en/ichika/b1.mp3",
@@ -2149,6 +2359,27 @@
           "pitch": "+10Hz",
           "rate": "+12%"
         },
+        "sleepy": {
+          "file": "assets/voices/vi/yotsuba/sleepy.mp3",
+          "text": "Ngáp~… buồn ngủ quá~~~! Cậu đi chưa vậy?",
+          "expr": "sad",
+          "pitch": "+5Hz",
+          "rate": "+5%"
+        },
+        "distract_1": {
+          "file": "assets/voices/vi/yotsuba/distract_1.mp3",
+          "text": "Này này! Cậu có để ý góc bên kia không đó?",
+          "expr": "tease",
+          "pitch": "+7Hz",
+          "rate": "+9%"
+        },
+        "distract_2": {
+          "file": "assets/voices/vi/yotsuba/distract_2.mp3",
+          "text": "Ehehe, cả nhà hợp sức nên không thua đâu!",
+          "expr": "laugh",
+          "pitch": "+11Hz",
+          "rate": "+14%"
+        },
         "b1": {
           "file": "assets/voices/vi/yotsuba/b1.mp3",
           "text": "Ồ, đánh hay lắm đấy! Cứ thế cố lên nhé!",
@@ -2299,6 +2530,27 @@
           "expr": "thinking",
           "pitch": "+3Hz",
           "rate": "+15%"
+        },
+        "sleepy": {
+          "file": "assets/voices/vi/nino/sleepy.mp3",
+          "text": "Ngáp… trời ơi, buồn ngủ quá~~~. Đánh nhanh lên đi chứ.",
+          "expr": "pout",
+          "pitch": "+5Hz",
+          "rate": "+21%"
+        },
+        "distract_1": {
+          "file": "assets/voices/vi/nino/distract_1.mp3",
+          "text": "Nè nè, ngẩn người ra là thua ngay bây giờ đấy!",
+          "expr": "smug",
+          "pitch": "+4Hz",
+          "rate": "+17%"
+        },
+        "distract_2": {
+          "file": "assets/voices/vi/nino/distract_2.mp3",
+          "text": "Một mình cậu sao thắng nổi cả năm tụi tôi chứ!",
+          "expr": "tease",
+          "pitch": "+3Hz",
+          "rate": "+17%"
         },
         "b1": {
           "file": "assets/voices/vi/nino/b1.mp3",
@@ -2451,6 +2703,27 @@
           "pitch": "-3Hz",
           "rate": "+8%"
         },
+        "sleepy": {
+          "file": "assets/voices/vi/miku/sleepy.mp3",
+          "text": "…Ngáp. Buồn ngủ quá~~~. …Sắp ngủ gật mất rồi.",
+          "expr": "sad",
+          "pitch": "-6Hz",
+          "rate": "+3%"
+        },
+        "distract_1": {
+          "file": "assets/voices/vi/miku/distract_1.mp3",
+          "text": "…Đoán thử xem tụi tớ giăng bao nhiêu bẫy nào?",
+          "expr": "thinking",
+          "pitch": "-4Hz",
+          "rate": "+5%"
+        },
+        "distract_2": {
+          "file": "assets/voices/vi/miku/distract_2.mp3",
+          "text": "Có đủ các chị em ở đây, tớ thấy chẳng thể thua được.",
+          "expr": "happy",
+          "pitch": "-1Hz",
+          "rate": "+10%"
+        },
         "b1": {
           "file": "assets/voices/vi/miku/b1.mp3",
           "text": "…Chặn bên kia thì bên này sẽ hở đấy. Cậu nhận ra chưa?",
@@ -2602,6 +2875,27 @@
           "pitch": "+0Hz",
           "rate": "+2%"
         },
+        "sleepy": {
+          "file": "assets/voices/vi/itsuki/sleepy.mp3",
+          "text": "Ngáp… xin lỗi nhé. Nhưng mà… buồn ngủ quá~~~.",
+          "expr": "sad",
+          "pitch": "-3Hz",
+          "rate": "-3%"
+        },
+        "distract_1": {
+          "file": "assets/voices/vi/itsuki/distract_1.mp3",
+          "text": "Đừng coi thường trí tuệ của cả năm chị em nhé!",
+          "expr": "smug",
+          "pitch": "+0Hz",
+          "rate": "+1%"
+        },
+        "distract_2": {
+          "file": "assets/voices/vi/itsuki/distract_2.mp3",
+          "text": "Nước tiếp theo của cậu, tụi tôi đoán trước hết rồi.",
+          "expr": "thinking",
+          "pitch": "-1Hz",
+          "rate": "-1%"
+        },
         "b1": {
           "file": "assets/voices/vi/itsuki/b1.mp3",
           "text": "Hình như cậu tính hơi nông rồi đấy? Nhìn rộng toàn bàn cờ hơn chút đi.",
@@ -2752,6 +3046,27 @@
           "expr": "happy",
           "pitch": "-3Hz",
           "rate": "+16%"
+        },
+        "sleepy": {
+          "file": "assets/voices/vi/ichika/sleepy.mp3",
+          "text": "Ngáp~… chị buồn ngủ quá~~~. Cho mượn vai chút được không?",
+          "expr": "sad",
+          "pitch": "-8Hz",
+          "rate": "+9%"
+        },
+        "distract_1": {
+          "file": "assets/voices/vi/ichika/distract_1.mp3",
+          "text": "Fufu, đố cậu đoán được nước vừa rồi là ý của ai đó~?",
+          "expr": "tease",
+          "pitch": "-6Hz",
+          "rate": "+13%"
+        },
+        "distract_2": {
+          "file": "assets/voices/vi/ichika/distract_2.mp3",
+          "text": "Nào, cả năm chị em kết thúc nhanh gọn luôn nhé!",
+          "expr": "laugh",
+          "pitch": "-2Hz",
+          "rate": "+18%"
         },
         "b1": {
           "file": "assets/voices/vi/ichika/b1.mp3",

@@ -22,12 +22,11 @@ npm run voices
 ```
 
 ## Tính năng chính
-- **5 độ khó tương ứng 5 chị em**:
-  - **Yotsuba (Dễ)**: vui vẻ, đôi lúc bỏ lỡ nước mạnh.
-  - **Nino (Trung bình)**: tự tin, thiên công, thỉnh thoảng nóng vội.
-  - **Miku (Khó)**: điềm tĩnh, phòng thủ – phản công chắc bằng minimax.
-  - **Itsuki (Cực khó)**: tính toán sâu bằng alpha-beta pruning.
-  - **Ichika (Tinh ranh)**: hợp lệ, không gian lận — ưu tiên giăng bẫy nước đôi (fork) và đánh lệch hướng.
+- **5 độ khó tương ứng 5 chị em + chế độ Hội đồng `5 chị em Nakano`**:
+  - **Yotsuba (Dễ)**, **Nino (Trung bình)**, **Miku (Khó)**, **Itsuki (Cực khó)**, **Ichika (Tinh ranh)**.
+  - **5 chị em Nakano (`Tinh ranh ×5`)**: cả 5 chị em bí mật bàn bạc bằng thuật toán tinh ranh để chọn nước thắng nhanh nhất (không lộ chiến thuật), đồng thời ngẫu nhiên 1–5 chị em tung bong bóng trêu chọc/làm phiền ở rìa bàn cờ mà không che ô đánh.
+- **Tự động chơi lại tức thì**: ngay khi nhân vật dứt lời câu kết (thắng / thua / hòa), ván mới tự bắt đầu ngay (0 giây chờ) trên **mọi chế độ** (vẫn có nút `Về Menu`).
+- **Hàng đợi giọng nói tuần tự + câu chờ `12s`**: mọi câu thoại (gồm bot và người chơi) xếp hàng phát lần lượt, nói hết câu mới chuyển câu tiếp theo; nếu bạn chờ `12 giây` chưa đánh, nhân vật sẽ kêu **"buồn ngủ quá~~~"**.
 - **4 chế độ bàn cờ**: `3 ô (3×3)`, `4 ô (5×5)`, `5 ô (20×20)`, `6 ô (25×25)`.
 - **Tương tác menu & trong trận**: chạm nhân vật ở menu để trò chuyện, thanh thiện cảm lưu cục bộ, gallery **10 biểu cảm/chị em**; trong trận nhân vật người chơi và bot **tự động đối thoại khích tướng/trêu nghẹo/cổ vũ – đáp lời nhau** (bạn chỉ cần tập trung đánh cờ).
 - **3 ngôn ngữ giọng nói (`JP` / `EN` / `VI`) + giọng người chơi đáp trả**: chuyển nhanh ngay trên thanh trên cùng; lưu trong `assets/voices/<lang>/<speaker>/<line_id>.mp3` (`speaker` gồm 5 chị em và `player`).
@@ -48,5 +47,5 @@ Bạn chỉ cần thay file `.mp3` cùng tên bằng output từ mô hình clone
 - Background: `assets/backgrounds/<sister>.png` (hiện có `yotsuba.png` từ AI; `nino.svg`, `miku.svg`, `itsuki.svg`, `ichika.svg` là nền SVG vẽ riêng; sửa đường dẫn trong `js/art.js` nếu thay sang `.png`).
 - Biểu cảm nhân vật (10 biểu cảm mỗi người): `assets/characters/<sister>/<expr>.png` với `expr` là:
   `neutral`, `happy`, `laugh`, `smug`, `tease`, `blush`, `surprised`, `thinking`, `pout`, `sad`.
-  Hiện đã có ảnh AI gốc `yotsuba/neutral.png` và `miku/neutral.png`; các biểu cảm/nhân vật còn lại dùng lớp SVG tương thích và **tự động chuyển sang ảnh thật** ngay khi bạn chép file `.png` cùng tên vào đúng thư mục.
+  Hiện **cả 5 chị em** (`yotsuba`, `nino`, `miku`, `itsuki`, `ichika`) đều đã có ảnh AI gốc **`neutral.png`** đồng bộ nét vẽ; 9 biểu cảm phụ còn lại dùng lớp phản ứng anime phủ lên ảnh AI gốc và **tự động chuyển sang ảnh thật** ngay khi bạn chép file `.png` cùng tên vào đúng thư mục.
 - Avatar người chơi: `assets/player/avatar.png`.

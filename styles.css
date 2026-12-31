@@ -378,8 +378,129 @@ html, body {
 
 .sister-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+}
+
+.five-collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  width: 100%;
+  height: 100%;
+  gap: 2px;
+  padding: 2px;
+  background: #eadfce;
+}
+
+.five-collage-cell {
+  border-radius: 6px;
+  overflow: hidden;
+  background: #faf5ee;
+  position: relative;
+}
+
+.five-collage-cell:nth-child(4) {
+  grid-column: 1 / 2;
+}
+
+.five-collage-label {
+  display: grid;
+  place-items: center;
+  background: #f4e8ea;
+  color: #7f4d55;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.council-strip {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 610px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: var(--paper-card);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 8px 20px rgba(70, 53, 44, 0.1);
+}
+
+.council-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: var(--paper-solid);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.council-card.is-speaking {
+  border-color: var(--sis-accent, var(--accent));
+  background: var(--sis-soft, var(--accent-soft));
+  transform: translateY(-2px);
+}
+
+.council-card.is-thinking {
+  border-color: var(--border);
+  opacity: 0.92;
+}
+
+.council-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #faf5ee;
+  position: relative;
+}
+
+.council-card span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.distract-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 610px;
+  min-height: 28px;
+  pointer-events: none;
+}
+
+.distract-bubble {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--paper-solid);
+  border: 1.5px solid var(--sis-accent, var(--border));
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(70, 53, 44, 0.1);
+}
+
+.distract-bubble strong {
+  color: var(--sis-dark, var(--accent-dark));
+  margin-right: 4px;
+}
+
+.sleepy-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f0e6e0;
+  border: 1px solid #cbb5a7;
+  color: #6b5245;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .sister-card {
@@ -994,6 +1115,21 @@ html, body {
 
   .status-actions {
     margin-left: auto;
+  }
+
+  .council-strip {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+
+  .council-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .distract-bubble {
+    font-size: 11px;
+    padding: 4px 8px;
   }
 
   .board-frame {

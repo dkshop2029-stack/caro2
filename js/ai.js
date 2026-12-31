@@ -357,7 +357,85 @@
     return [best.r, best.c];
   }
 
-  const api = { createBoard, checkWin, pickBotMove, getCandidates, hasImmediateWin };
+  function pickFiveSistersMove(board, winLength, botPlayer, rng) {
+    // Secret 5-sister council: every sister plays at cunning strength & votes silently for the fastest win.
+    const rand = rng || Math.random;
+    const human = botPlayer === 1 ? 2 : 1;
+    const size = board.length;
+    const cands = getCandidates(board, 2);
+    if (cands.length === 0) return null;
+    if (cands.length === 1) return cands[0];
+
+    // 1. Always grab an immediate winning move together.
+    const winMove = findWinningMove(board, winLength, botPlayer);
+    if (winMove) return winMove;
+
+    // 2. Always block an immediate player win.
+    const blockMove = findWinningMove(board, winLength, human);
+    if (blockMove) return blockMove;
+
+    const pool = rankedMoves(board, winLength, botPlayer, 1.15, 1.18, size <= 5 ? 14 : size >= 20 ? 10 : 12);
+
+    // 3. Always seize any legal double-threat fork (instant win next turn!).
+    for (const m of pool) {
+      board[m.r][m.c] = botPlayer;
+      const threats = countOpenThreats(board, winLength, botPlayer);
+      board[m.r][m.c] = 0;
+      if (threats >= 2) return [m.r, m.c];
+    }
+
+    // 4. Neutralize any player move that would create a double-threat fork.
+    const humanPool = rankedMoves(board, winLength, human, 1.15, 1.0, size <= 5 ? 10 : 8);
+    for (const m of humanPool) {
+      board[m.r][m.c] = human;
+      const hThreats = countOpenThreats(board, winLength, human);
+      board[m.r][m.c] = 0;
+      if (hThreats >= 2) return [m.r, m.c];
+    }
+
+    // 5. Silent 5-sister council vote (all cunning profiles with specialized attack/defense/lookahead focus).
+    const councilWeights = [
+      { id: 'yotsuba', atk: 1.18, def: 1.05, diag: 30 },
+      { id: 'nino', atk: 1.32, def: 1.02, diag: 20 },
+      { id: 'miku', atk: 1.04, def: 1.32, diag: 35 },
+      { id: 'itsuki', atk: 1.16, def: 1.18, diag: 25 },
+      { id: 'ichika', atk: 1.22, def: 1.12, diag: 65 }
+    ];
+    const depth = size <= 3 ? 7 : size <= 5 ? 3 : 2;
+    const branch = size <= 3 ? 8 : size >= 20 ? 6 : 7;
+    const votes = new Map();
+
+    for (const m of pool) {
+      board[m.r][m.c] = botPlayer;
+      const searchVal = minimax(board, winLength, depth - 1, -Infinity, Infinity, false, botPlayer, branch);
+      let diagBonus = 0;
+      if (size >= 5) {
+        diagBonus =
+          (inBounds(size, m.r - 1, m.c - 1) && board[m.r - 1][m.c - 1] === botPlayer ? 1 : 0) +
+          (inBounds(size, m.r + 1, m.c + 1) && board[m.r + 1][m.c + 1] === botPlayer ? 1 : 0) +
+          (inBounds(size, m.r - 1, m.c + 1) && board[m.r - 1][m.c + 1] === botPlayer ? 1 : 0) +
+          (inBounds(size, m.r + 1, m.c - 1) && board[m.r + 1][m.c - 1] === botPlayer ? 1 : 0);
+      }
+      board[m.r][m.c] = 0;
+
+      const key = `${m.r},${m.c}`;
+      let totalScore = 0;
+      for (const sis of councilWeights) {
+        totalScore += searchVal + m.atk * sis.atk * 0.08 + m.def * sis.def * 0.08 + diagBonus * sis.diag;
+      }
+      // Tiny deterministic-friendly jitter so ties vary playfully.
+      totalScore += (rand() - 0.5) * 18;
+      votes.set(key, { r: m.r, c: m.c, score: totalScore });
+    }
+
+    let best = null;
+    for (const v of votes.values()) {
+      if (!best || v.score > best.score) best = v;
+    }
+    return best ? [best.r, best.c] : [pool[0].r, pool[0].c];
+  }
+
+  const api = { createBoard, checkWin, pickBotMove, pickFiveSistersMove, getCandidates, hasImmediateWin };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   } else {

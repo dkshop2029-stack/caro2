@@ -1,7 +1,7 @@
 /* Self-check tests for Gomoku win detection & all 5 sister AI personalities. */
 const assert = require('assert');
 const { MODES, SISTERS } = require('../js/data.js');
-const { createBoard, checkWin, pickBotMove } = require('../js/ai.js');
+const { createBoard, checkWin, pickBotMove, pickFiveSistersMove } = require('../js/ai.js');
 
 // 1. Check win detection on all 4 board modes & all 4 directions
 for (const mode of MODES) {
@@ -82,4 +82,29 @@ forkBoard[3][2] = 2;
 const ichikaMove = pickBotMove(forkBoard, 4, 'cunning', 2, deterministicRng);
 assert.deepStrictEqual(ichikaMove, [2, 2], 'ichika should seize obvious double-threat center');
 
-console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters x ' + MODES.length + ' modes).');
+// 6. Five Sisters Secret Council must return legal moves on all 4 modes, win/block/fork accurately
+for (const mode of MODES) {
+  const b = createBoard(mode.size);
+  const mid = Math.floor(mode.size / 2);
+  b[mid][mid] = 1;
+  const mv = pickFiveSistersMove(b, mode.winLength, 2, deterministicRng);
+  assert(Array.isArray(mv) && mv.length === 2, `five_sisters invalid move on ${mode.id}`);
+  assert(b[mv[0]][mv[1]] === 0, `five_sisters played occupied cell on ${mode.id}`);
+}
+assert.deepStrictEqual(
+  pickFiveSistersMove([[2, 2, 0], [1, 1, 0], [0, 0, 0]], 3, 2, deterministicRng),
+  [0, 2],
+  'five_sisters missed immediate win'
+);
+assert.deepStrictEqual(
+  pickFiveSistersMove([[1, 1, 0], [2, 0, 0], [0, 0, 0]], 3, 2, deterministicRng),
+  [0, 2],
+  'five_sisters missed immediate block'
+);
+assert.deepStrictEqual(
+  pickFiveSistersMove(forkBoard, 4, 2, deterministicRng),
+  [2, 2],
+  'five_sisters should seize double-threat fork'
+);
+
+console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x ' + MODES.length + ' modes).');

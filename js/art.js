@@ -13,7 +13,7 @@
     ichika: 'assets/backgrounds/ichika.svg'
   };
 
-  const HAS_AI_NEUTRAL = new Set(['yotsuba', 'miku']);
+  const HAS_AI_NEUTRAL = new Set(['yotsuba', 'nino', 'miku', 'itsuki', 'ichika']);
 
   function getBackgroundUrl(sisterId) {
     return BUILTIN_BACKGROUNDS[sisterId] || 'assets/backgrounds/yotsuba.png';

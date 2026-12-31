@@ -1,8 +1,12 @@
-/* Safe audio wrapper: plays JA / EN / VI pre-generated voice MP3s for sisters & player. */
+/* Strict sequential (non-overlapping) audio queue for JA / EN / VI voices + soft SFX. */
 (function (root) {
   let muted = false;
   let lang = 'ja';
   let currentVoice = null;
+  let gapTimer = null;
+  let queue = [];
+  let busy = false;
+  let queueEpoch = 0;
   let audioCtx = null;
 
   function ensureCtx() {
@@ -49,7 +53,14 @@
     }
   }
 
-  function stopVoice() {
+  function clearQueue() {
+    queueEpoch++;
+    queue = [];
+    busy = false;
+    if (gapTimer) {
+      clearTimeout(gapTimer);
+      gapTimer = null;
+    }
     if (currentVoice) {
       currentVoice.pause();
       currentVoice.currentTime = 0;
@@ -57,36 +68,94 @@
     }
   }
 
-  function playClip(speakerId, lineId, onDone) {
-    stopVoice();
-    if (muted || !speakerId || !lineId) {
-      if (onDone) onDone();
+  function stopVoice() {
+    clearQueue();
+  }
+
+  function drainQueue() {
+    if (busy || queue.length === 0) return;
+    const item = queue.shift();
+    const epoch = queueEpoch;
+    busy = true;
+
+    if (item.onStart) item.onStart();
+
+    const finishItem = (delayMs) => {
+      if (epoch !== queueEpoch) return;
+      currentVoice = null;
+      const done = () => {
+        if (epoch !== queueEpoch) return;
+        busy = false;
+        if (item.onEnd) item.onEnd();
+        drainQueue();
+      };
+      if (delayMs > 0) {
+        gapTimer = setTimeout(done, delayMs);
+      } else {
+        done();
+      }
+    };
+
+    if (muted || !item.speakerId || !item.lineId) {
+      finishItem(item.mutedWaitMs || 0);
       return;
     }
+
     try {
-      const audio = new Audio(`assets/voices/${lang}/${speakerId}/${lineId}.mp3`);
+      const audio = new Audio(`assets/voices/${lang}/${item.speakerId}/${item.lineId}.mp3`);
       audio.volume = 0.94;
       currentVoice = audio;
       let called = false;
-      const finish = () => {
+      const onceFinish = () => {
         if (called) return;
         called = true;
-        if (onDone) onDone();
+        finishItem(item.gapMs ?? 200);
       };
-      audio.addEventListener('ended', finish, { once: true });
-      audio.addEventListener('error', finish, { once: true });
-      audio.play().catch(finish);
+      audio.addEventListener('ended', onceFinish, { once: true });
+      audio.addEventListener('error', onceFinish, { once: true });
+      audio.play().catch(onceFinish);
     } catch (_) {
-      if (onDone) onDone();
+      finishItem(0);
     }
   }
 
-  function playVoice(sisterId, lineId, onDone) {
-    playClip(sisterId, lineId, onDone);
+  function enqueueClip(speakerId, lineId, opts) {
+    const o = opts || {};
+    queue.push({
+      speakerId,
+      lineId,
+      onStart: o.onStart || null,
+      onEnd: o.onEnd || null,
+      gapMs: o.gapMs ?? 200,
+      mutedWaitMs: o.mutedWaitMs ?? 1200
+    });
+    drainQueue();
   }
 
-  function playPlayerVoice(clipId, onDone) {
-    playClip('player', clipId, onDone);
+  function playVoice(sisterId, lineId, onDoneOrOpts) {
+    if (typeof onDoneOrOpts === 'function') {
+      enqueueClip(sisterId, lineId, { onEnd: onDoneOrOpts });
+    } else {
+      enqueueClip(sisterId, lineId, onDoneOrOpts);
+    }
+  }
+
+  function playPlayerVoice(clipId, onDoneOrOpts) {
+    if (typeof onDoneOrOpts === 'function') {
+      enqueueClip('player', clipId, { onEnd: onDoneOrOpts });
+    } else {
+      enqueueClip('player', clipId, onDoneOrOpts);
+    }
+  }
+
+  function playNow(sisterId, lineId, opts) {
+    // Only used when user explicitly switches/clicks a new sister in Menu or replays a clip.
+    clearQueue();
+    enqueueClip(sisterId, lineId, opts);
+  }
+
+  function isBusy() {
+    return busy || queue.length > 0;
   }
 
   function setLang(nextLang) {
@@ -101,7 +170,7 @@
 
   function setMuted(val) {
     muted = Boolean(val);
-    if (muted) stopVoice();
+    if (muted) clearQueue();
   }
 
   function isMuted() {
@@ -111,7 +180,11 @@
   root.NAKANO_AUDIO = {
     playVoice,
     playPlayerVoice,
+    playNow,
+    enqueueClip,
+    clearQueue,
     stopVoice,
+    isBusy,
     playStone,
     playChime,
     setLang,

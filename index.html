@@ -99,6 +99,7 @@
       <!-- Top-right Bot Corner -->
       <aside class="corner-panel bot-corner card">
         <div class="corner-portrait" id="gameBotPortrait"></div>
+        <span class="sleepy-pill hidden" id="sleepyBadge">💤 Buồn ngủ quá~~~</span>
         <div class="corner-info">
           <div class="corner-name-row">
             <strong id="gameBotName">Nakano Yotsuba</strong>
@@ -114,6 +115,7 @@
 
       <!-- Center Board -->
       <section class="board-area">
+        <div id="councilStrip" class="council-strip hidden" aria-label="Hội đồng 5 chị em Nakano"></div>
         <div class="status-strip card">
           <span id="turnIndicator" class="turn-indicator">Lượt của bạn</span>
           <span id="modeBadge" class="badge badge-sm">5 ô · 20×20</span>
@@ -128,6 +130,7 @@
             <div id="board" class="caro-board" role="grid" aria-label="Bàn cờ Caro"></div>
           </div>
         </div>
+        <div id="distractTray" class="distract-tray hidden" aria-live="polite"></div>
       </section>
 
       <!-- Bottom-left Player Corner -->

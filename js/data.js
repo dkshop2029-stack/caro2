@@ -102,6 +102,24 @@
           en: 'It is a draw! That means we both tried our very best!',
           vi: 'Hòa rồi nè! Vậy là cả hai đều cố gắng hết sức rồi!',
           expr: 'happy'
+        },
+        sleepy: {
+          jp: 'ふぁあ〜…眠いよぉ〜〜〜！まだぁ？',
+          en: 'Yaaawn... I am so sleepy~~~! Are you ready yet?',
+          vi: 'Ngáp~… buồn ngủ quá~~~! Cậu đi chưa vậy?',
+          expr: 'sad'
+        },
+        distract_1: {
+          jp: 'ねえねえ！そっちの端っこ、見てるー？',
+          en: 'Hey hey! Are you even watching that corner?',
+          vi: 'Này này! Cậu có để ý góc bên kia không đó?',
+          expr: 'tease'
+        },
+        distract_2: {
+          jp: 'えへへ、みんなで相談してるから負けないよー！',
+          en: 'Ehehe, we are teaming up so we will not lose!',
+          vi: 'Ehehe, cả nhà hợp sức nên không thua đâu!',
+          expr: 'laugh'
         }
       },
       banters: [
@@ -332,6 +350,24 @@
           en: 'Tch, a tie? Fine... I will acknowledge you this time.',
           vi: 'Chậc, hòa à? Thôi được… lần này tôi tạm công nhận cậu đấy.',
           expr: 'thinking'
+        },
+        sleepy: {
+          jp: 'ふぁ…もう、眠いよぉ〜〜〜。早く打ちなさいよね。',
+          en: 'Yawn... seriously, I am so sleepy~~~. Hurry up and move.',
+          vi: 'Ngáp… trời ơi, buồn ngủ quá~~~. Đánh nhanh lên đi chứ.',
+          expr: 'pout'
+        },
+        distract_1: {
+          jp: 'ほらほら、ぼーっとしてるとすぐ終わるわよ！',
+          en: 'Come on, space out like that and it is over!',
+          vi: 'Nè nè, ngẩn người ra là thua ngay bây giờ đấy!',
+          expr: 'smug'
+        },
+        distract_2: {
+          jp: 'あんた一人じゃ、五人には勝てないってば！',
+          en: 'You cannot beat all five of us alone!',
+          vi: 'Một mình cậu sao thắng nổi cả năm tụi tôi chứ!',
+          expr: 'tease'
         }
       },
       banters: [
@@ -562,6 +598,24 @@
           en: 'A draw... That was a great match. I want to play again.',
           vi: 'Hòa rồi… Một ván cờ hay lắm. Tớ muốn đấu tiếp nữa.',
           expr: 'neutral'
+        },
+        sleepy: {
+          jp: '…ふわぁ。眠いよぉ〜〜〜。…寝ちゃいそう。',
+          en: '...Yawn. I am so sleepy~~~. ...Might fall asleep.',
+          vi: '…Ngáp. Buồn ngủ quá~~~. …Sắp ngủ gật mất rồi.',
+          expr: 'sad'
+        },
+        distract_1: {
+          jp: '…罠がいくつあるか、当ててみる？',
+          en: '...Want to guess how many traps we set?',
+          vi: '…Đoán thử xem tụi tớ giăng bao nhiêu bẫy nào?',
+          expr: 'thinking'
+        },
+        distract_2: {
+          jp: 'みんなと一緒なら、負ける気がしないよ。',
+          en: 'With all my sisters here, I do not feel like we can lose.',
+          vi: 'Có đủ các chị em ở đây, tớ thấy chẳng thể thua được.',
+          expr: 'happy'
         }
       },
       banters: [
@@ -792,6 +846,24 @@
           en: 'A draw... What an evenly matched game. I learned a lot from this.',
           vi: 'Hòa nhau sao… Một trận cân tài cân sức, tôi học hỏi được nhiều lắm.',
           expr: 'neutral'
+        },
+        sleepy: {
+          jp: 'ふぁ…失礼しました。でも…眠いよぉ〜〜〜。',
+          en: 'Yawn... excuse me. Still... I am so sleepy~~~.',
+          vi: 'Ngáp… xin lỗi nhé. Nhưng mà… buồn ngủ quá~~~.',
+          expr: 'sad'
+        },
+        distract_1: {
+          jp: '五人分の知恵を甘く見ないでください！',
+          en: 'Do not underestimate the wisdom of five sisters!',
+          vi: 'Đừng coi thường trí tuệ của cả năm chị em nhé!',
+          expr: 'smug'
+        },
+        distract_2: {
+          jp: '次の一手、私たちはもう見切っていますよ。',
+          en: 'We have already seen right through your next move.',
+          vi: 'Nước tiếp theo của cậu, tụi tôi đoán trước hết rồi.',
+          expr: 'thinking'
         }
       },
       banters: [
@@ -1022,6 +1094,24 @@
           en: 'A draw, huh? Next time I will prepare an even trickier trap.',
           vi: 'Hòa à. Lần sau chị sẽ chuẩn bị cái bẫy xịn hơn nữa nha?',
           expr: 'happy'
+        },
+        sleepy: {
+          jp: 'ふぁ〜…お姉さん、眠いよぉ〜〜〜。ちょっと肩借りていい？',
+          en: 'Yaaawn... I am so sleepy~~~. Mind if I borrow your shoulder?',
+          vi: 'Ngáp~… chị buồn ngủ quá~~~. Cho mượn vai chút được không?',
+          expr: 'sad'
+        },
+        distract_1: {
+          jp: 'ふふっ、誰の案で打ったか分かるかな〜？',
+          en: 'Fufu, can you guess whose idea that move was?',
+          vi: 'Fufu, đố cậu đoán được nước vừa rồi là ý của ai đó~?',
+          expr: 'tease'
+        },
+        distract_2: {
+          jp: 'さぁて、五人で一気に決めちゃおっか！',
+          en: 'Now then, shall all five of us finish this in one rush?',
+          vi: 'Nào, cả năm chị em kết thúc nhanh gọn luôn nhé!',
+          expr: 'laugh'
         }
       },
       banters: [
@@ -1185,7 +1275,22 @@
     }
   ];
 
-  const api = { EXPRESSIONS, MODES, VOICE_LANGS, PLAYER_VOICE_PROFILES, SISTERS };
+  const FIVE_SISTERS_ID = 'five_sisters';
+  const FIVE_SISTERS_OPPONENT = {
+    id: FIVE_SISTERS_ID,
+    name: '5 chị em Nakano',
+    jpName: '中野家の五つ子',
+    difficulty: 'Hội đồng Tinh ranh',
+    tagline: 'Cả 5 chị em đều đạt trình độ Tinh ranh, bí mật bàn bạc nước thắng nhanh nhất và thay phiên làm phiền bạn!',
+    colors: {
+      accent: '#B0747D',
+      accentSoft: '#F4E8EA',
+      accentDark: '#7F4D55',
+      stone: '#9C5C68'
+    }
+  };
+
+  const api = { EXPRESSIONS, MODES, VOICE_LANGS, PLAYER_VOICE_PROFILES, SISTERS, FIVE_SISTERS_ID, FIVE_SISTERS_OPPONENT };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   } else {

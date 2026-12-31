@@ -788,9 +788,9 @@
           ? `Lượt của ${persist.playerName} · Đã đoán trúng ${state.predictHits} lần`
           : `Lượt của ${persist.playerName}`;
     } else if (isFiveMode()) {
-      el.turnIndicator.textContent = '5 chị em đang đọc trước nước đi & bàn bạc…';
+      el.turnIndicator.textContent = '5 chị em đang suy nghĩ…';
     } else if (state.sisterId === 'ichika') {
-      el.turnIndicator.textContent = 'Ichika đang đoán trước nước đi của bạn…';
+      el.turnIndicator.textContent = 'Ichika đang suy nghĩ…';
     } else {
       el.turnIndicator.textContent = `${getSister(state.sisterId).name.replace('Nakano ', '')} đang suy nghĩ…`;
     }

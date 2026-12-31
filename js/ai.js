@@ -639,8 +639,64 @@
     };
   }
 
+  function countUnblockedWindows(board, winLength, player, r, c) {
+    // Yotsuba lens: measures how many live winning windows pass through (r, c) with existing allies.
+    const size = board.length;
+    const opp = player === 1 ? 2 : 1;
+    let score = 0;
+    for (const [dr, dc] of DIRS) {
+      for (let shift = -(winLength - 1); shift <= 0; shift++) {
+        const sr = r + dr * shift;
+        const sc = c + dc * shift;
+        const er = sr + dr * (winLength - 1);
+        const ec = sc + dc * (winLength - 1);
+        if (!inBounds(size, sr, sc) || !inBounds(size, er, ec)) continue;
+        let mine = 0;
+        let blocked = false;
+        for (let k = 0; k < winLength; k++) {
+          const v = board[sr + dr * k][sc + dc * k];
+          if (v === opp) {
+            blocked = true;
+            break;
+          }
+          if (v === player) mine++;
+        }
+        if (!blocked) score += 1 + mine * 2;
+      }
+    }
+    return score;
+  }
+
+  function findStrongOpenThreat(board, winLength, player, minLen) {
+    // Detects a move creating an unblocked open-(winLength-1) or open-(winLength-2) line.
+    const size = board.length;
+    const cands = smartRankedMoves(board, winLength, player, 1.0, 0.0, 10);
+    const target = Math.max(2, minLen);
+    for (const m of cands) {
+      board[m.r][m.c] = player;
+      for (const [dr, dc] of DIRS) {
+        let count = 1;
+        let nr = m.r + dr;
+        let nc = m.c + dc;
+        while (inBounds(size, nr, nc) && board[nr][nc] === player) { count++; nr += dr; nc += dc; }
+        const open1 = inBounds(size, nr, nc) && board[nr][nc] === 0;
+        nr = m.r - dr;
+        nc = m.c - dc;
+        while (inBounds(size, nr, nc) && board[nr][nc] === player) { count++; nr -= dr; nc -= dc; }
+        const open2 = inBounds(size, nr, nc) && board[nr][nc] === 0;
+        if (open1 && open2 && count >= target) {
+          board[m.r][m.c] = 0;
+          return [m.r, m.c];
+        }
+      }
+      board[m.r][m.c] = 0;
+    }
+    return null;
+  }
+
   function predictPlayerMove(board, winLength, humanPlayer, playerProfile) {
-    // Predicts the player's strongest / most likely next move using learned player habits.
+    // Upgraded predictor: checks wins, forced blocks, 3-ply VCF/forks, open-(K-1) threats,
+    // and a 2-ply counterplay lookahead weighted by the learned player profile.
     const botPlayer = humanPlayer === 1 ? 2 : 1;
     const cands = getCandidates(board, 2);
     if (cands.length === 0) return null;
@@ -652,9 +708,12 @@
     const mustBlock = findWinningMove(board, winLength, botPlayer);
     if (mustBlock) return mustBlock;
 
-    const deadline = Date.now() + 45;
-    const forkOrVcf = findForcedWin(board, winLength, humanPlayer, 2, deadline);
+    const deadline = Date.now() + 70;
+    const forkOrVcf = findForcedWin(board, winLength, humanPlayer, 3, deadline);
     if (forkOrVcf) return forkOrVcf;
+
+    const openFour = winLength >= 4 ? findStrongOpenThreat(board, winLength, humanPlayer, winLength - 1) : null;
+    if (openFour) return openFour;
 
     // Personalize atk/def weighting from the learned player profile.
     const conf = playerProfile && playerProfile.games ? Math.min(1, playerProfile.games / 6) : 0;
@@ -666,12 +725,20 @@
     const mid = Math.floor(board.length / 2);
     const refMove = [mid, mid];
     const pool = smartRankedMoves(board, winLength, humanPlayer, atkW, defW, 8);
-    if (!conf) return pool.length ? [pool[0].r, pool[0].c] : cands[0];
 
     let best = pool[0];
     let bestScore = -Infinity;
     for (const m of pool) {
-      const sc = m.score + profileMoveBonus(board, humanPlayer, m.r, m.c, playerProfile, refMove);
+      let sc = m.score + (conf ? profileMoveBonus(board, humanPlayer, m.r, m.c, playerProfile, refMove) : 0);
+      if (Date.now() < deadline) {
+        board[m.r][m.c] = humanPlayer;
+        const threatsNow = findImmediateThreatsList(board, winLength, humanPlayer, 2).length;
+        if (threatsNow >= 2) sc += 500000;
+        else if (threatsNow === 1) sc += 18000;
+        // Brief check of what the bot loses/gains after the player takes (r, c)
+        sc += smartEvaluate(board, winLength, humanPlayer) * 0.16;
+        board[m.r][m.c] = 0;
+      }
       if (sc > bestScore) {
         bestScore = sc;
         best = m;
@@ -796,17 +863,125 @@
   }
 
   function pickFiveSistersMove(board, winLength, botPlayer, rng, strategy, playerProfile) {
-    // Secret 5-sister council: every sister plays at upgraded master-cunning strength & adapts to learned player habits.
+    // Deep 5-sister council: every sister runs a specialized analytical lens (tempo, offense, defense,
+    // deep alpha-beta, fork/prediction) across all 3 strategies (CTTD, TCM, SPT).
     const rand = rng || Math.random;
     const mode = strategy === 'super_defense' || strategy === 'strong_attack' ? strategy : 'balanced';
+    const human = botPlayer === 1 ? 2 : 1;
+    const size = board.length;
     const cands = getCandidates(board, 2);
     if (cands.length === 0) return null;
     if (cands.length === 1) return cands[0];
 
-    const atkBias = mode === 'strong_attack' ? 1.7 : mode === 'super_defense' ? 1.18 : 1.24;
-    const defBias = mode === 'super_defense' ? 1.75 : mode === 'strong_attack' ? 1.12 : 1.28;
-    const diagW = mode === 'strong_attack' ? 85 : mode === 'super_defense' ? 45 : 70;
-    return pickMasterMove(board, winLength, botPlayer, rand, atkBias, defBias, diagW, mode, playerProfile);
+    const deadline = Date.now() + (size >= 20 ? 520 : 480);
+
+    // 1. Immediate win & immediate block
+    const winMove = findWinningMove(board, winLength, botPlayer);
+    if (winMove) return winMove;
+    const blockMove = findWinningMove(board, winLength, human);
+    if (blockMove) return blockMove;
+
+    // 2. Deeper 4-ply forced win / VCF search (SPT blocks human traps first; TCM/CTTD press wins first).
+    if (mode === 'super_defense') {
+      const stopHumanVcf = findForcedWin(board, winLength, human, 4, deadline);
+      if (stopHumanVcf) return stopHumanVcf;
+      const myVcf = findForcedWin(board, winLength, botPlayer, 4, deadline);
+      if (myVcf) return myVcf;
+    } else {
+      const myVcf = findForcedWin(board, winLength, botPlayer, 4, deadline);
+      if (myVcf) return myVcf;
+      const stopHumanVcf = findForcedWin(board, winLength, human, 4, deadline);
+      if (stopHumanVcf) return stopHumanVcf;
+    }
+
+    // 3. Immediately seize an unblocked open-(K-1) or neutralize the player's open-(K-1) / open-(K-2).
+    const myOpenFour = winLength >= 4 ? findStrongOpenThreat(board, winLength, botPlayer, winLength - 1) : null;
+    const humOpenFour = winLength >= 4 ? findStrongOpenThreat(board, winLength, human, winLength - 1) : null;
+    if (mode === 'super_defense') {
+      if (humOpenFour) return humOpenFour;
+      if (myOpenFour) return myOpenFour;
+    } else {
+      if (myOpenFour) return myOpenFour;
+      if (humOpenFour) return humOpenFour;
+    }
+
+    // 4. Upgraded player-move prediction (with learned player habits).
+    const predictedHuman = predictPlayerMove(board, winLength, human, playerProfile);
+
+    const atkBias = mode === 'strong_attack' ? 1.55 : mode === 'super_defense' ? 1.12 : 1.24;
+    const defBias = mode === 'super_defense' ? 1.62 : mode === 'strong_attack' ? 1.08 : 1.26;
+    const poolSize = size <= 3 ? 9 : size <= 5 ? 12 : 12;
+    const pool = smartRankedMoves(board, winLength, botPlayer, atkBias, defBias, poolSize);
+    const depth = size <= 3 ? 9 : size <= 5 ? 5 : 5;
+    const branch = size <= 3 ? 9 : size <= 5 ? 8 : 7;
+    const perMoveBudget = Math.max(30, Math.floor(Math.max(120, deadline - Date.now()) / pool.length));
+
+    // Pre-rank each sister's lens on the shortlist, normalized cleanly so no single lens swamps minimax.
+    const yotsubaW = mode === 'strong_attack' ? 1.2 : mode === 'super_defense' ? 0.9 : 1.0;
+    const ninoW = mode === 'strong_attack' ? 1.6 : mode === 'super_defense' ? 0.95 : 1.15;
+    const mikuW = mode === 'super_defense' ? 1.75 : mode === 'strong_attack' ? 0.95 : 1.2;
+    const itsukiW = 1.0;
+    const ichikaW = mode === 'strong_attack' ? 1.35 : mode === 'super_defense' ? 1.25 : 1.3;
+
+    let best = pool[0];
+    let bestTotal = -Infinity;
+
+    for (const m of pool) {
+      const moveDeadline = Math.min(deadline, Date.now() + perMoveBudget);
+
+      // Yotsuba lens: tempo & open winning windows created
+      const yotsubaScore = countUnblockedWindows(board, winLength, botPlayer, m.r, m.c) * 18;
+
+      board[m.r][m.c] = botPlayer;
+
+      // Itsuki lens: deep alpha-beta verification (depth 5!)
+      const itsukiScore = smartMinimax(board, winLength, depth - 1, -Infinity, Infinity, false, botPlayer, branch, moveDeadline);
+
+      // Nino lens: immediate offensive threat pressure created by placing (r, c)
+      const myThreats = findImmediateThreatsList(board, winLength, botPlayer, 2).length;
+      const ninoScore = myThreats * 12000 + m.atk * 0.045;
+
+      // Miku lens: defense suppression — check how weak the player's strongest threat becomes after our move
+      const humBest = findWinningMove(board, winLength, human) || (() => {
+        const t = smartRankedMoves(board, winLength, human, 1.2, 0.9, 1);
+        return t.length ? [t[0].r, t[0].c] : null;
+      })();
+      let mikuScore = m.def * 0.055;
+      if (humBest) {
+        const humMaxThreat = gapPatternScoreAt(board, winLength, human, humBest[0], humBest[1]);
+        mikuScore -= humMaxThreat * (mode === 'super_defense' ? 0.14 : mode === 'strong_attack' ? 0.06 : 0.09);
+      }
+
+      // Ichika lens: fork & player-prediction counterplay + subtle diagonal trap potential
+      let ichikaScore = 0;
+      if (predictedHuman && m.r === predictedHuman[0] && m.c === predictedHuman[1]) {
+        ichikaScore += mode === 'super_defense' ? 1400 : mode === 'strong_attack' ? 420 : 850;
+      }
+      if (size >= 5) {
+        const diagNeighbors =
+          (inBounds(size, m.r - 1, m.c - 1) && board[m.r - 1][m.c - 1] === botPlayer ? 1 : 0) +
+          (inBounds(size, m.r + 1, m.c + 1) && board[m.r + 1][m.c + 1] === botPlayer ? 1 : 0) +
+          (inBounds(size, m.r - 1, m.c + 1) && board[m.r - 1][m.c + 1] === botPlayer ? 1 : 0) +
+          (inBounds(size, m.r + 1, m.c - 1) && board[m.r + 1][m.c - 1] === botPlayer ? 1 : 0);
+        ichikaScore += diagNeighbors * 75;
+      }
+
+      board[m.r][m.c] = 0;
+
+      const total =
+        itsukiScore * itsukiW +
+        yotsubaScore * yotsubaW +
+        ninoScore * ninoW +
+        mikuScore * mikuW +
+        ichikaScore * ichikaW +
+        (rand() - 0.5) * 12;
+
+      if (total > bestTotal) {
+        bestTotal = total;
+        best = m;
+      }
+    }
+    return [best.r, best.c];
   }
 
   const api = {

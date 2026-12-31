@@ -8,7 +8,16 @@
     FIVE_STRATEGIES,
     FIVE_SISTERS_OPPONENT
   } = window.NAKANO_DATA;
-  const { createBoard, checkWin, pickBotMove, pickFiveSistersMove, predictPlayerMove } = window.NAKANO_AI;
+  const {
+    createBoard,
+    checkWin,
+    pickBotMove,
+    pickFiveSistersMove,
+    predictPlayerMove,
+    defaultPlayerProfile,
+    analyzeHumanMove,
+    learnFromMatch
+  } = window.NAKANO_AI;
   const { getBackgroundUrl, renderPortrait, renderPlayer } = window.NAKANO_ART;
   const AUDIO = window.NAKANO_AUDIO;
 
@@ -31,6 +40,7 @@
       playMode: 'human',
       bot1Choice: 'random',
       bot2Choice: 'random',
+      playerProfile: defaultPlayerProfile(),
       affection,
       stats
     };
@@ -45,6 +55,10 @@
       const validLang = parsed.voiceLang === 'en' || parsed.voiceLang === 'vi' ? parsed.voiceLang : 'ja';
       const validStrat = parsed.fiveStrategy === 'super_defense' || parsed.fiveStrategy === 'strong_attack' ? parsed.fiveStrategy : 'balanced';
       const validPlay = parsed.playMode === 'bvb' ? 'bvb' : 'human';
+      const loadedProfile =
+        parsed.playerProfile && typeof parsed.playerProfile === 'object'
+          ? Object.assign(defaultPlayerProfile(), parsed.playerProfile)
+          : defaultPlayerProfile();
       return {
         playerName:
           typeof parsed.playerName === 'string' && parsed.playerName.trim()
@@ -55,6 +69,7 @@
         playMode: validPlay,
         bot1Choice: typeof parsed.bot1Choice === 'string' ? parsed.bot1Choice : 'random',
         bot2Choice: typeof parsed.bot2Choice === 'string' ? parsed.bot2Choice : 'random',
+        playerProfile: loadedProfile,
         affection: Object.assign(base.affection, parsed.affection || {}),
         stats: Object.assign(base.stats, parsed.stats || {})
       };
@@ -89,6 +104,7 @@
     lastMove: null,
     predictedHumanMove: null,
     predictHits: 0,
+    humanMovesRecord: [],
     winCells: new Set(),
     banterIdx: 0,
     banterActive: false,
@@ -137,6 +153,8 @@
     modeGrid: document.getElementById('modeGrid'),
     turnGrid: document.getElementById('turnGrid'),
     playerNameInput: document.getElementById('playerNameInput'),
+    learnedProfileText: document.getElementById('learnedProfileText'),
+    btnResetProfile: document.getElementById('btnResetProfile'),
     btnStartGame: document.getElementById('btnStartGame'),
     btnTouchSister: document.getElementById('btnTouchSister'),
     menuDiffBadge: document.getElementById('menuDiffBadge'),
@@ -314,6 +332,11 @@
   function bumpAffection(sisterId, delta) {
     const targetId = sisterId === FIVE_SISTERS_ID ? state.speakerId : sisterId;
     persist.affection[targetId] = clampAffection((persist.affection[targetId] ?? 20) + delta);
+    // Learn from the real human match so Ichika & 5 sisters adapt to this player's habits next time.
+    if (state.humanMovesRecord.length > 0) {
+      persist.playerProfile = learnFromMatch(persist.playerProfile, state.humanMovesRecord, getMode().size, getMode().winLength);
+    }
+
     savePersist();
     updateAffectionUI();
   }
@@ -324,6 +347,20 @@
     return Math.round(sum / SISTERS.length);
   }
 
+  function updateProfileUI() {
+    const p = persist.playerProfile;
+    if (!p || !p.games) {
+      el.learnedProfileText.textContent = 'Bot chưa học thói quen đánh của bạn';
+      el.btnResetProfile.classList.add('hidden');
+      return;
+    }
+    const style = p.atkRatio >= 0.58 ? 'thiên tấn công' : p.atkRatio <= 0.42 ? 'thiên phòng thủ' : 'cân bằng';
+    const dir = p.diagBias >= 0.45 ? 'ưa đánh chéo' : 'ưa ngang/dọc';
+    const zone = p.centerBias >= 0.55 ? 'đánh giữa' : 'đánh biên';
+    el.learnedProfileText.textContent = `Đã học ${p.games} ván · ${style}, ${dir}, ${zone}`;
+    el.btnResetProfile.classList.remove('hidden');
+  }
+
   function updateAffectionUI() {
     const val = isFiveMode() ? averageAffection() : (persist.affection[state.sisterId] ?? 20);
     el.affectionFill.style.width = `${val}%`;
@@ -332,6 +369,7 @@
     el.gameAffection.textContent = String(val);
     const st = persist.stats[state.sisterId] || { win: 0, lose: 0, draw: 0 };
     el.scoreLine.textContent = `Thắng ${st.win} · Thua ${st.lose} · Hòa ${st.draw}`;
+    updateProfileUI();
   }
 
   function spokenText(lineObj) {
@@ -734,7 +772,7 @@
       state.predictedHumanMove = null;
       return;
     }
-    state.predictedHumanMove = predictPlayerMove(state.board, getMode().winLength, state.humanPlayer);
+    state.predictedHumanMove = predictPlayerMove(state.board, getMode().winLength, state.humanPlayer, persist.playerProfile);
   }
 
   function updateTurnIndicator() {
@@ -840,6 +878,11 @@
       AUDIO.playChime('banter');
     }
 
+    // Learn from the real human match so Ichika & 5 sisters adapt to this player's habits next time.
+    if (state.humanMovesRecord.length > 0) {
+      persist.playerProfile = learnFromMatch(persist.playerProfile, state.humanMovesRecord, getMode().size, getMode().winLength);
+    }
+
     savePersist();
     updateAffectionUI();
     renderBoard();
@@ -889,6 +932,10 @@
       el.gameBotExprLabel.textContent = 'Đoán trúng nước đi! (見破り)';
     }
 
+    // Record this human move snapshot (before placing the stone) so the bot learns after the match ends.
+    const refMove = state.lastMove || [Math.floor(mode.size / 2), Math.floor(mode.size / 2)];
+    state.humanMovesRecord.push(analyzeHumanMove(state.board, mode.winLength, state.humanPlayer, r, c, state.humanMovesRecord.length, refMove));
+
     state.board[r][c] = state.humanPlayer;
     state.lastMove = [r, c];
     state.moveCount++;
@@ -918,8 +965,8 @@
     state.botTimer = setTimeout(() => {
       if (epoch !== state.matchEpoch || state.gameOver || !state.inGame) return;
       const move = isFiveMode()
-        ? pickFiveSistersMove(state.board, mode.winLength, state.botPlayer, Math.random, persist.fiveStrategy)
-        : pickBotMove(state.board, mode.winLength, getSister(state.sisterId).aiStyle, state.botPlayer);
+        ? pickFiveSistersMove(state.board, mode.winLength, state.botPlayer, Math.random, persist.fiveStrategy, persist.playerProfile)
+        : pickBotMove(state.board, mode.winLength, getSister(state.sisterId).aiStyle, state.botPlayer, Math.random, persist.playerProfile);
 
       state.botBusy = false;
       if (!move) return;
@@ -1003,6 +1050,7 @@
     state.lastMove = null;
     state.predictedHumanMove = null;
     state.predictHits = 0;
+    state.humanMovesRecord = [];
     state.winCells = new Set();
     state.nextBanterMove = mode.size <= 3 ? 2 : 4;
     state.mood = 'Bình tĩnh';
@@ -1267,6 +1315,12 @@
     persist.bot2Choice = el.bot2Select.value;
     state.bvbScore = { p1: 0, p2: 0, draw: 0 };
     savePersist();
+  });
+
+  el.btnResetProfile.addEventListener('click', () => {
+    persist.playerProfile = defaultPlayerProfile();
+    savePersist();
+    updateProfileUI();
   });
 
   el.btnReplayVoice.addEventListener('click', () => {

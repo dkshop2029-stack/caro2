@@ -1,7 +1,7 @@
 /* Self-check tests for Gomoku win detection & all 5 sister AI personalities. */
 const assert = require('assert');
 const { MODES, SISTERS } = require('../js/data.js');
-const { createBoard, checkWin, pickBotMove, pickFiveSistersMove, predictPlayerMove, findForcedWin } = require('../js/ai.js');
+const { createBoard, checkWin, pickBotMove, pickFiveSistersMove, predictPlayerMove, findForcedWin, defaultPlayerProfile, analyzeHumanMove, learnFromMatch } = require('../js/ai.js');
 
 // 1. Check win detection on all 4 board modes & all 4 directions
 for (const mode of MODES) {
@@ -146,4 +146,19 @@ for (const mode of MODES.slice(2)) {
   console.log(`PERF ${mode.id}: ichika=${dtIchika}ms, five_sisters=${dtFive}ms`);
 }
 
-console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x 3 strategies x ' + MODES.length + ' modes + VCF/gap prediction).');
+// 9. Verify player habit learner updates profile and adapts predictions
+let prof = defaultPlayerProfile();
+const learnBoard = createBoard(20);
+learnBoard[10][10] = 1;
+const movesRec = [
+  analyzeHumanMove(learnBoard, 5, 1, 11, 11, 0, [10, 10]),
+  analyzeHumanMove(learnBoard, 5, 1, 12, 12, 1, [10, 10])
+];
+prof = learnFromMatch(prof, movesRec, 20, 5);
+assert.strictEqual(prof.games, 1, 'profile games count did not increment');
+assert(prof.diagBias > 0.4, 'profile should detect diagonal habit');
+assert(prof.openings['1,1'] >= 1, 'profile should store opening offset');
+const predLearned = predictPlayerMove(learnBoard, 5, 1, prof);
+assert(Array.isArray(predLearned) && learnBoard[predLearned[0]][predLearned[1]] === 0, 'learned prediction invalid');
+
+console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x 3 strategies x ' + MODES.length + ' modes + VCF/gap/learning).');

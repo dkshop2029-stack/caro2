@@ -247,7 +247,7 @@
     return null;
   }
 
-  function pickBotMove(board, winLength, style, botPlayer, rng) {
+  function pickBotMove(board, winLength, style, botPlayer, rng, playerProfile) {
     const rand = rng || Math.random;
     const human = botPlayer === 1 ? 2 : 1;
     const size = board.length;
@@ -322,7 +322,7 @@
     }
 
     // 'cunning' — Ichika: master-level tactical reading, gap threats, forced wins, & player-reply prediction.
-    return pickMasterMove(board, winLength, botPlayer, rand, 1.24, 1.22, 65, 'balanced');
+    return pickMasterMove(board, winLength, botPlayer, rand, 1.24, 1.22, 65, 'balanced', playerProfile);
   }
 
   function gapScoreFor(len, openEnds, winLength) {
@@ -493,8 +493,154 @@
     return null;
   }
 
-  function predictPlayerMove(board, winLength, humanPlayer) {
-    // Predicts the player's strongest / most dangerous next move without modifying the board.
+  function defaultPlayerProfile() {
+    return {
+      games: 0,
+      atkRatio: 0.5,
+      centerBias: 0.5,
+      diagBias: 0.5,
+      jumpBias: 0.2,
+      dirCounts: [0, 0, 0, 0], // [vertical, horizontal, diag-down-right, diag-down-left]
+      openings: {} // relative "dr,dc" -> count for early moves
+    };
+  }
+
+  function learnFromMatch(profile, moves, size, winLength) {
+    // Updates player habit profile from a completed human match (EMA so recent habits adapt smoothly).
+    const p = profile && typeof profile === 'object' ? profile : defaultPlayerProfile();
+    if (!Array.isArray(moves) || moves.length === 0) return p;
+
+    let atkSum = 0;
+    let centerSum = 0;
+    let diagSum = 0;
+    let jumpSum = 0;
+    const center = (size - 1) / 2;
+    const maxDist = Math.max(1, center * 2);
+    const dirCounts = Array.isArray(p.dirCounts) && p.dirCounts.length === 4 ? p.dirCounts : [0, 0, 0, 0];
+    const openings = p.openings && typeof p.openings === 'object' ? p.openings : {};
+
+    for (const m of moves) {
+      const atk = m.atk || 0;
+      const def = m.def || 0;
+      const denom = atk + def;
+      atkSum += denom > 0 ? atk / denom : 0.5;
+      const dist = Math.abs(m.r - center) + Math.abs(m.c - center);
+      centerSum += Math.max(0, 1 - dist / maxDist);
+      if (m.bestDir === 2 || m.bestDir === 3) diagSum += 1;
+      if (typeof m.bestDir === 'number' && m.bestDir >= 0 && m.bestDir < 4) {
+        dirCounts[m.bestDir]++;
+      }
+      if (m.isJump) jumpSum += 1;
+      if (m.moveIndex <= 2 && m.refR !== undefined && m.refC !== undefined) {
+        const key = `${m.r - m.refR},${m.c - m.refC}`;
+        openings[key] = (openings[key] || 0) + 1;
+      }
+    }
+
+    const n = moves.length;
+    const alpha = p.games === 0 ? 1 : 0.35;
+    p.atkRatio = p.atkRatio * (1 - alpha) + (atkSum / n) * alpha;
+    p.centerBias = p.centerBias * (1 - alpha) + (centerSum / n) * alpha;
+    p.diagBias = p.diagBias * (1 - alpha) + (diagSum / n) * alpha;
+    p.jumpBias = p.jumpBias * (1 - alpha) + (jumpSum / n) * alpha;
+    p.dirCounts = dirCounts;
+    p.openings = openings;
+    p.games = (p.games || 0) + 1;
+
+    // Keep openings map compact (top 16 most frequent patterns).
+    const entries = Object.entries(p.openings);
+    if (entries.length > 16) {
+      entries.sort((a, b) => b[1] - a[1]);
+      p.openings = Object.fromEntries(entries.slice(0, 16));
+    }
+    return p;
+  }
+
+  function profileMoveBonus(board, player, r, c, profile, refMove) {
+    if (!profile || !profile.games) return 0;
+    const conf = Math.min(1, profile.games / 6);
+    const size = board.length;
+    const center = (size - 1) / 2;
+    const maxDist = Math.max(1, center * 2);
+    let bonus = 0;
+
+    // Center vs edge preference
+    const closeness = Math.max(0, 1 - (Math.abs(r - center) + Math.abs(c - center)) / maxDist);
+    bonus += (1 - Math.abs(closeness - (profile.centerBias ?? 0.5))) * 45 * conf;
+
+    // Direction preference (straight vs diagonal)
+    const dirCounts = profile.dirCounts || [0, 0, 0, 0];
+    const totalDirs = dirCounts[0] + dirCounts[1] + dirCounts[2] + dirCounts[3];
+    if (totalDirs > 0) {
+      for (let d = 0; d < 4; d++) {
+        const [dr, dc] = DIRS[d];
+        const adj =
+          (inBounds(size, r + dr, c + dc) && board[r + dr][c + dc] === player) ||
+          (inBounds(size, r - dr, c - dc) && board[r - dr][c - dc] === player);
+        if (adj) bonus += (dirCounts[d] / totalDirs) * 140 * conf;
+      }
+    }
+
+    // Split/jump habit vs tight adjacent habit
+    let hasAdj = false;
+    let hasGap2 = false;
+    for (const [dr, dc] of DIRS) {
+      for (const s of [-1, 1]) {
+        if (inBounds(size, r + dr * s, c + dc * s) && board[r + dr * s][c + dc * s] === player) hasAdj = true;
+        if (inBounds(size, r + dr * s * 2, c + dc * s * 2) && board[r + dr * s * 2][c + dc * s * 2] === player) hasGap2 = true;
+      }
+    }
+    if (!hasAdj && hasGap2) bonus += (profile.jumpBias ?? 0.2) * 160 * conf;
+
+    // Learned favorite opening offset relative to the center/first stone
+    if (refMove && profile.openings) {
+      const key = `${r - refMove[0]},${c - refMove[1]}`;
+      const hits = profile.openings[key] || 0;
+      if (hits > 0) bonus += Math.min(260, hits * 65) * conf;
+    }
+    return bonus;
+  }
+
+  function analyzeHumanMove(board, winLength, humanPlayer, r, c, moveIndex, refMove) {
+    const botPlayer = humanPlayer === 1 ? 2 : 1;
+    const size = board.length;
+    const atk = gapPatternScoreAt(board, winLength, humanPlayer, r, c);
+    const def = gapPatternScoreAt(board, winLength, botPlayer, r, c);
+    let bestDir = -1;
+    let bestDirCount = 0;
+    let hasAdj = false;
+    for (let d = 0; d < 4; d++) {
+      const [dr, dc] = DIRS[d];
+      let cnt = 0;
+      for (const s of [-1, 1]) {
+        if (inBounds(size, r + dr * s, c + dc * s) && board[r + dr * s][c + dc * s] === humanPlayer) {
+          cnt += 2;
+          hasAdj = true;
+        }
+        if (inBounds(size, r + dr * s * 2, c + dc * s * 2) && board[r + dr * s * 2][c + dc * s * 2] === humanPlayer) {
+          cnt += 1;
+        }
+      }
+      if (cnt > bestDirCount) {
+        bestDirCount = cnt;
+        bestDir = d;
+      }
+    }
+    return {
+      r,
+      c,
+      atk,
+      def,
+      bestDir,
+      isJump: !hasAdj && moveIndex > 0,
+      moveIndex,
+      refR: refMove ? refMove[0] : Math.floor(size / 2),
+      refC: refMove ? refMove[1] : Math.floor(size / 2)
+    };
+  }
+
+  function predictPlayerMove(board, winLength, humanPlayer, playerProfile) {
+    // Predicts the player's strongest / most likely next move using learned player habits.
     const botPlayer = humanPlayer === 1 ? 2 : 1;
     const cands = getCandidates(board, 2);
     if (cands.length === 0) return null;
@@ -510,8 +656,28 @@
     const forkOrVcf = findForcedWin(board, winLength, humanPlayer, 2, deadline);
     if (forkOrVcf) return forkOrVcf;
 
-    const top = smartRankedMoves(board, winLength, humanPlayer, 1.18, 0.96, 1);
-    return top.length ? [top[0].r, top[0].c] : cands[0];
+    // Personalize atk/def weighting from the learned player profile.
+    const conf = playerProfile && playerProfile.games ? Math.min(1, playerProfile.games / 6) : 0;
+    const learnedAtk = playerProfile ? 0.8 + (playerProfile.atkRatio ?? 0.5) * 0.9 : 1.18;
+    const learnedDef = playerProfile ? 0.8 + (1 - (playerProfile.atkRatio ?? 0.5)) * 0.9 : 0.96;
+    const atkW = 1.18 * (1 - conf) + learnedAtk * conf;
+    const defW = 0.96 * (1 - conf) + learnedDef * conf;
+
+    const mid = Math.floor(board.length / 2);
+    const refMove = [mid, mid];
+    const pool = smartRankedMoves(board, winLength, humanPlayer, atkW, defW, 8);
+    if (!conf) return pool.length ? [pool[0].r, pool[0].c] : cands[0];
+
+    let best = pool[0];
+    let bestScore = -Infinity;
+    for (const m of pool) {
+      const sc = m.score + profileMoveBonus(board, humanPlayer, m.r, m.c, playerProfile, refMove);
+      if (sc > bestScore) {
+        bestScore = sc;
+        best = m;
+      }
+    }
+    return best ? [best.r, best.c] : cands[0];
   }
 
   function smartMinimax(board, winLength, depth, alpha, beta, maximizing, botPlayer, maxBranch, deadline) {
@@ -552,7 +718,7 @@
     }
   }
 
-  function pickMasterMove(board, winLength, botPlayer, rng, atkBias, defBias, diagBonusWeight, mode) {
+  function pickMasterMove(board, winLength, botPlayer, rng, atkBias, defBias, diagBonusWeight, mode, playerProfile) {
     const rand = rng || Math.random;
     const human = botPlayer === 1 ? 2 : 1;
     const size = board.length;
@@ -577,8 +743,8 @@
       if (stopHumanForced) return stopHumanForced;
     }
 
-    // 3. Explicitly predict the player's strongest next reply before choosing.
-    const predictedHuman = predictPlayerMove(board, winLength, human);
+    // 3. Explicitly predict the player's strongest next reply using their learned profile.
+    const predictedHuman = predictPlayerMove(board, winLength, human, playerProfile);
 
     const poolSize = size <= 3 ? 9 : size <= 5 ? 10 : size >= 20 ? 9 : 10;
     const pool = smartRankedMoves(board, winLength, botPlayer, atkBias, defBias, poolSize);
@@ -629,8 +795,8 @@
     return [best.r, best.c];
   }
 
-  function pickFiveSistersMove(board, winLength, botPlayer, rng, strategy) {
-    // Secret 5-sister council: every sister plays at upgraded master-cunning strength & votes silently.
+  function pickFiveSistersMove(board, winLength, botPlayer, rng, strategy, playerProfile) {
+    // Secret 5-sister council: every sister plays at upgraded master-cunning strength & adapts to learned player habits.
     const rand = rng || Math.random;
     const mode = strategy === 'super_defense' || strategy === 'strong_attack' ? strategy : 'balanced';
     const cands = getCandidates(board, 2);
@@ -640,7 +806,7 @@
     const atkBias = mode === 'strong_attack' ? 1.7 : mode === 'super_defense' ? 1.18 : 1.24;
     const defBias = mode === 'super_defense' ? 1.75 : mode === 'strong_attack' ? 1.12 : 1.28;
     const diagW = mode === 'strong_attack' ? 85 : mode === 'super_defense' ? 45 : 70;
-    return pickMasterMove(board, winLength, botPlayer, rand, atkBias, defBias, diagW, mode);
+    return pickMasterMove(board, winLength, botPlayer, rand, atkBias, defBias, diagW, mode, playerProfile);
   }
 
   const api = {
@@ -650,6 +816,9 @@
     pickFiveSistersMove,
     predictPlayerMove,
     findForcedWin,
+    defaultPlayerProfile,
+    analyzeHumanMove,
+    learnFromMatch,
     getCandidates,
     hasImmediateWin
   };

@@ -391,6 +391,19 @@ html, body {
   margin-bottom: 6px;
 }
 
+.profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.profile-hint {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
 .sister-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

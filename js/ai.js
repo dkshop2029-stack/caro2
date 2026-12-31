@@ -336,12 +336,14 @@
   }
 
   function gapPatternScoreAt(board, winLength, player, r, c) {
-    // Sliding window scanner catches split threats (e.g. X _ X X, O O _ O O) that contiguous scans miss.
+    // Sliding window scanner catches split threats (e.g. X _ X X) AND multi-direction killer hubs (e.g. cross intersections).
     const size = board.length;
     const opp = player === 1 ? 2 : 1;
     let total = 0;
+    let activeDirs = 0;
     for (const [dr, dc] of DIRS) {
       let bestLine = 0;
+      let maxMine = 0;
       for (let shift = -(winLength - 1); shift <= 0; shift++) {
         const sr = r + dr * shift;
         const sc = c + dc * shift;
@@ -349,16 +351,25 @@
         const ec = sc + dc * (winLength - 1);
         if (!inBounds(size, sr, sc) || !inBounds(size, er, ec)) continue;
         let mine = 0;
+        let existing = 0;
         let blocked = false;
         for (let k = 0; k < winLength; k++) {
-          const v = board[sr + dr * k][sc + dc * k];
+          const cr = sr + dr * k;
+          const cc = sc + dc * k;
+          const v = board[cr][cc];
           if (v === opp) {
             blocked = true;
             break;
           }
-          if (v === player || (sr + dr * k === r && sc + dc * k === c)) mine++;
+          if (v === player) {
+            mine++;
+            existing++;
+          } else if (cr === r && cc === c) {
+            mine++;
+          }
         }
         if (blocked) continue;
+        if (existing > maxMine) maxMine = existing;
         let openEnds = 0;
         const br = sr - dr;
         const bc = sc - dc;
@@ -368,9 +379,14 @@
         if (inBounds(size, ar, ac) && board[ar][ac] !== opp) openEnds++;
         const scLine = gapScoreFor(mine, openEnds, winLength);
         if (scLine > bestLine) bestLine = scLine;
-        else total += scLine * 0.18;
+        else total += scLine * 0.14;
       }
+      if (maxMine >= 1) activeDirs++;
       total += bestLine;
+    }
+    // Reward true multi-direction intersection hubs (e.g. extending 2-3 lines at once).
+    if (activeDirs >= 2) {
+      total *= 1 + (activeDirs - 1) * 0.35;
     }
     const center = (size - 1) / 2;
     total += Math.max(0, 8 - (Math.abs(r - center) + Math.abs(c - center)) * 0.5);
@@ -445,6 +461,72 @@
       }
     }
     return hits;
+  }
+
+  function hasOpenLineAt(board, winLength, player, r, c, minLen) {
+    // True if placing/having `player` at (r,c) forms an unblocked line of length >= minLen with both ends empty.
+    const size = board.length;
+    let lines = 0;
+    for (const [dr, dc] of DIRS) {
+      let count = 1;
+      let nr = r + dr;
+      let nc = c + dc;
+      while (inBounds(size, nr, nc) && board[nr][nc] === player) { count++; nr += dr; nc += dc; }
+      const open1 = inBounds(size, nr, nc) && board[nr][nc] === 0;
+      nr = r - dr;
+      nc = c - dc;
+      while (inBounds(size, nr, nc) && board[nr][nc] === player) { count++; nr -= dr; nc -= dc; }
+      const open2 = inBounds(size, nr, nc) && board[nr][nc] === 0;
+      if (open1 && open2 && count >= minLen) lines++;
+    }
+    return lines;
+  }
+
+  function isFourThreeFork(board, winLength, player, r, c) {
+    // Classic unstoppable Gomoku 4-3 / double-3 / double-4 fork detector (zero extra search cost!).
+    if (winLength < 4 || board[r][c] !== 0) return false;
+    board[r][c] = player;
+    const imm = findImmediateThreatsList(board, winLength, player, 2).length;
+    const open3 = hasOpenLineAt(board, winLength, player, r, c, winLength - 2);
+    const open4 = hasOpenLineAt(board, winLength, player, r, c, winLength - 1);
+    board[r][c] = 0;
+    // Double immediate win (4-4), open-4 (guarantee), 4-3 (1 immediate win + 1 open-3), or double open-3 (3-3)
+    return imm >= 2 || open4 >= 1 || (imm >= 1 && open3 >= 1) || open3 >= 2;
+  }
+
+  function findFourThreeMove(board, winLength, player) {
+    const cands = smartRankedMoves(board, winLength, player, 1.0, 0.0, 12);
+    for (const m of cands) {
+      if (isFourThreeFork(board, winLength, player, m.r, m.c)) return [m.r, m.c];
+    }
+    return null;
+  }
+
+  function findBestBlockForThreat(board, winLength, human, fallbackMove, deadline) {
+    // Instead of blindly stepping on the attacker's winning move, pick the defense that actually neutralizes
+    // the attacker's forced-win / 4-3 fork threats!
+    const bot = human === 1 ? 2 : 1;
+    const cands = smartRankedMoves(board, winLength, bot, 0.85, 1.6, 8);
+    if (fallbackMove && !cands.some((m) => m.r === fallbackMove[0] && m.c === fallbackMove[1])) {
+      cands.unshift({ r: fallbackMove[0], c: fallbackMove[1], atk: 0, def: 0 });
+    }
+    let best = fallbackMove;
+    let bestVal = -Infinity;
+    for (const m of cands) {
+      if (Date.now() > deadline) break;
+      board[m.r][m.c] = bot;
+      const humImm = findImmediateThreatsList(board, winLength, human, 2).length;
+      const hum43 = findFourThreeMove(board, winLength, human) ? 1 : 0;
+      const humForced = hum43 || humImm >= 2 ? 1 : findForcedWin(board, winLength, human, 2, deadline) ? 1 : 0;
+      const myImm = findImmediateThreatsList(board, winLength, bot, 2).length;
+      board[m.r][m.c] = 0;
+      const score = -humImm * 500000 - hum43 * 200000 - humForced * 100000 + myImm * 25000 + m.def * 0.08 + m.atk * 0.05;
+      if (score > bestVal) {
+        bestVal = score;
+        best = [m.r, m.c];
+      }
+    }
+    return best;
   }
 
   function findForcedWin(board, winLength, player, maxDepth, deadline) {
@@ -661,7 +743,7 @@
           }
           if (v === player) mine++;
         }
-        if (!blocked) score += 1 + mine * 2;
+        if (!blocked && mine >= 1) score += mine * 2;
       }
     }
     return score;
@@ -797,17 +879,23 @@
     const blockMove = findWinningMove(board, winLength, human);
     if (blockMove) return blockMove;
 
-    // 2. Forcing VCF / fork sequences (predict player's forced win too!)
+    // 2. 4-3 fork & VCF forcing sequences (with real verified defense blocking!)
+    const my43 = findFourThreeMove(board, winLength, botPlayer);
+    const hum43 = findFourThreeMove(board, winLength, human);
     if (mode === 'super_defense') {
+      if (hum43) return findBestBlockForThreat(board, winLength, human, hum43, deadline);
+      if (my43) return my43;
       const stopHumanForced = findForcedWin(board, winLength, human, 3, deadline);
-      if (stopHumanForced) return stopHumanForced;
+      if (stopHumanForced) return findBestBlockForThreat(board, winLength, human, stopHumanForced, deadline);
       const myForced = findForcedWin(board, winLength, botPlayer, 3, deadline);
       if (myForced) return myForced;
     } else {
+      if (my43) return my43;
+      if (hum43) return findBestBlockForThreat(board, winLength, human, hum43, deadline);
       const myForced = findForcedWin(board, winLength, botPlayer, 3, deadline);
       if (myForced) return myForced;
       const stopHumanForced = findForcedWin(board, winLength, human, 3, deadline);
-      if (stopHumanForced) return stopHumanForced;
+      if (stopHumanForced) return findBestBlockForThreat(board, winLength, human, stopHumanForced, deadline);
     }
 
     // 3. Explicitly predict the player's strongest next reply using their learned profile.
@@ -881,17 +969,23 @@
     const blockMove = findWinningMove(board, winLength, human);
     if (blockMove) return blockMove;
 
-    // 2. Deeper 4-ply forced win / VCF search (SPT blocks human traps first; TCM/CTTD press wins first).
+    // 2. Deeper 4-ply forced win / 4-3 fork search (verifies best real block, not blind step!).
+    const my43 = findFourThreeMove(board, winLength, botPlayer);
+    const hum43 = findFourThreeMove(board, winLength, human);
     if (mode === 'super_defense') {
+      if (hum43) return findBestBlockForThreat(board, winLength, human, hum43, deadline);
+      if (my43) return my43;
       const stopHumanVcf = findForcedWin(board, winLength, human, 4, deadline);
-      if (stopHumanVcf) return stopHumanVcf;
+      if (stopHumanVcf) return findBestBlockForThreat(board, winLength, human, stopHumanVcf, deadline);
       const myVcf = findForcedWin(board, winLength, botPlayer, 4, deadline);
       if (myVcf) return myVcf;
     } else {
+      if (my43) return my43;
+      if (hum43) return findBestBlockForThreat(board, winLength, human, hum43, deadline);
       const myVcf = findForcedWin(board, winLength, botPlayer, 4, deadline);
       if (myVcf) return myVcf;
       const stopHumanVcf = findForcedWin(board, winLength, human, 4, deadline);
-      if (stopHumanVcf) return stopHumanVcf;
+      if (stopHumanVcf) return findBestBlockForThreat(board, winLength, human, stopHumanVcf, deadline);
     }
 
     // 3. Immediately seize an unblocked open-(K-1) or neutralize the player's open-(K-1) / open-(K-2).
@@ -929,8 +1023,8 @@
     for (const m of pool) {
       const moveDeadline = Math.min(deadline, Date.now() + perMoveBudget);
 
-      // Yotsuba lens: tempo & open winning windows created
-      const yotsubaScore = countUnblockedWindows(board, winLength, botPlayer, m.r, m.c) * 18;
+      // Yotsuba lens: tempo & contested winning windows created (scaled gently below tactical minimax)
+      const yotsubaScore = countUnblockedWindows(board, winLength, botPlayer, m.r, m.c) * 4;
 
       board[m.r][m.c] = botPlayer;
 

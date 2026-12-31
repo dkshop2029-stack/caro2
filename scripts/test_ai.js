@@ -1,7 +1,7 @@
 /* Self-check tests for Gomoku win detection & all 5 sister AI personalities. */
 const assert = require('assert');
 const { MODES, SISTERS } = require('../js/data.js');
-const { createBoard, checkWin, pickBotMove, pickFiveSistersMove } = require('../js/ai.js');
+const { createBoard, checkWin, pickBotMove, pickFiveSistersMove, predictPlayerMove, findForcedWin } = require('../js/ai.js');
 
 // 1. Check win detection on all 4 board modes & all 4 directions
 for (const mode of MODES) {
@@ -109,4 +109,41 @@ for (const strat of ['balanced', 'super_defense', 'strong_attack']) {
   );
 }
 
-console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x 3 strategies x ' + MODES.length + ' modes).');
+// 7. Split/gap threat detection & player-move prediction (X _ X X on 10x10 / 20x20, win=5)
+const gapBoard = createBoard(20);
+gapBoard[10][8] = 1;
+gapBoard[10][9] = 1;
+gapBoard[10][11] = 1;
+gapBoard[10][12] = 1;
+// Placing at (10,10) wins immediately for player 1 -> predictPlayerMove & Ichika & Five Sisters MUST catch (10,10)!
+assert.deepStrictEqual(predictPlayerMove(gapBoard, 5, 1), [10, 10], 'predictPlayerMove missed split winning move');
+assert.deepStrictEqual(pickBotMove(gapBoard, 5, 'cunning', 2, deterministicRng), [10, 10], 'ichika missed split block');
+assert.deepStrictEqual(pickFiveSistersMove(gapBoard, 5, 2, deterministicRng, 'balanced'), [10, 10], 'five_sisters missed split block');
+
+// 8. Forced win-in-2 (VCF / fork setup) & speed check on crowded 20x20 and 25x25 boards
+const vcfBoard = createBoard(5);
+vcfBoard[2][1] = 2;
+vcfBoard[2][3] = 2;
+vcfBoard[1][2] = 2;
+vcfBoard[3][2] = 2;
+assert.deepStrictEqual(findForcedWin(vcfBoard, 4, 2, 2, Date.now() + 200), [2, 2], 'findForcedWin missed fork center');
+
+for (const mode of MODES.slice(2)) {
+  const b = createBoard(mode.size);
+  const mid = Math.floor(mode.size / 2);
+  for (let i = -3; i <= 3; i++) {
+    b[mid][mid + i] = i % 2 === 0 ? 1 : 2;
+    b[mid + 1][mid + i] = i % 2 === 0 ? 2 : 1;
+  }
+  const t0 = Date.now();
+  const mIchika = pickBotMove(b, mode.winLength, 'cunning', 2, deterministicRng);
+  const dtIchika = Date.now() - t0;
+  const t1 = Date.now();
+  const mFive = pickFiveSistersMove(b, mode.winLength, 2, deterministicRng, 'strong_attack');
+  const dtFive = Date.now() - t1;
+  assert(b[mIchika[0]][mIchika[1]] === 0 && b[mFive[0]][mFive[1]] === 0, 'master move occupied');
+  assert(dtIchika < 800 && dtFive < 800, `master AI too slow on ${mode.id}: ${dtIchika}ms / ${dtFive}ms`);
+  console.log(`PERF ${mode.id}: ichika=${dtIchika}ms, five_sisters=${dtFive}ms`);
+}
+
+console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x 3 strategies x ' + MODES.length + ' modes + VCF/gap prediction).');

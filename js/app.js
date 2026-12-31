@@ -8,7 +8,7 @@
     FIVE_STRATEGIES,
     FIVE_SISTERS_OPPONENT
   } = window.NAKANO_DATA;
-  const { createBoard, checkWin, pickBotMove, pickFiveSistersMove } = window.NAKANO_AI;
+  const { createBoard, checkWin, pickBotMove, pickFiveSistersMove, predictPlayerMove } = window.NAKANO_AI;
   const { getBackgroundUrl, renderPortrait, renderPlayer } = window.NAKANO_ART;
   const AUDIO = window.NAKANO_AUDIO;
 
@@ -74,6 +74,8 @@
     matchEpoch: 0,
     moveCount: 0,
     lastMove: null,
+    predictedHumanMove: null,
+    predictHits: 0,
     winCells: new Set(),
     banterIdx: 0,
     banterActive: false,
@@ -604,12 +606,29 @@
     }
   }
 
+  function isMasterMode() {
+    return isFiveMode() || state.sisterId === 'ichika';
+  }
+
+  function refreshPrediction() {
+    if (!isMasterMode() || state.gameOver || state.activePlayer !== state.humanPlayer || state.moveCount === 0) {
+      state.predictedHumanMove = null;
+      return;
+    }
+    state.predictedHumanMove = predictPlayerMove(state.board, getMode().winLength, state.humanPlayer);
+  }
+
   function updateTurnIndicator() {
     if (state.gameOver) return;
     if (state.activePlayer === state.humanPlayer) {
-      el.turnIndicator.textContent = `Lượt của ${persist.playerName}`;
+      el.turnIndicator.textContent =
+        state.predictHits > 0 && isMasterMode()
+          ? `Lượt của ${persist.playerName} · Đã đoán trúng ${state.predictHits} lần`
+          : `Lượt của ${persist.playerName}`;
     } else if (isFiveMode()) {
-      el.turnIndicator.textContent = '5 chị em đang thì thầm bàn bạc…';
+      el.turnIndicator.textContent = '5 chị em đang đọc trước nước đi & bàn bạc…';
+    } else if (state.sisterId === 'ichika') {
+      el.turnIndicator.textContent = 'Ichika đang đoán trước nước đi của bạn…';
     } else {
       el.turnIndicator.textContent = `${getSister(state.sisterId).name.replace('Nakano ', '')} đang suy nghĩ…`;
     }
@@ -704,6 +723,20 @@
     el.sleepyBadge.classList.add('hidden');
 
     const mode = getMode();
+    // Check if Ichika or the 5-sister council accurately predicted this exact move before you placed it!
+    const wasPredicted =
+      isMasterMode() &&
+      state.predictedHumanMove &&
+      state.predictedHumanMove[0] === r &&
+      state.predictedHumanMove[1] === c;
+    state.predictedHumanMove = null;
+    if (wasPredicted) {
+      state.predictHits++;
+      const sis = isFiveMode() ? getSister(state.speakerId) : getSister('ichika');
+      renderPortrait(el.gameBotPortrait, sis.id, 'smug');
+      el.gameBotExprLabel.textContent = 'Đoán trúng nước đi! (見破り)';
+    }
+
     state.board[r][c] = state.humanPlayer;
     state.lastMove = [r, c];
     state.moveCount++;
@@ -753,6 +786,7 @@
       }
 
       state.activePlayer = state.humanPlayer;
+      refreshPrediction();
       renderBoard();
       updateTurnIndicator();
       scheduleSleepyTimer(SLEEPY_FIRST_MS);
@@ -792,6 +826,8 @@
     state.botBusy = false;
     state.moveCount = 0;
     state.lastMove = null;
+    state.predictedHumanMove = null;
+    state.predictHits = 0;
     state.winCells = new Set();
     state.nextBanterMove = mode.size <= 3 ? 2 : 4;
     state.mood = 'Bình tĩnh';

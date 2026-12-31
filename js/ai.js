@@ -321,34 +321,306 @@
       return [best.r, best.c];
     }
 
-    // 'cunning' — Ichika: hunts double-threat forks & subtle misdirection, completely legal.
-    const pool = rankedMoves(board, winLength, botPlayer, 1.15, 1.1, size <= 5 ? 14 : size >= 20 ? 8 : 10);
-    // 1. Grab any legal fork (creates >= 2 simultaneous winning threats).
-    for (const m of pool) {
-      board[m.r][m.c] = botPlayer;
-      const threats = countOpenThreats(board, winLength, botPlayer);
-      board[m.r][m.c] = 0;
-      if (threats >= 2) return [m.r, m.c];
+    // 'cunning' — Ichika: master-level tactical reading, gap threats, forced wins, & player-reply prediction.
+    return pickMasterMove(board, winLength, botPlayer, rand, 1.24, 1.22, 65, 'balanced');
+  }
+
+  function gapScoreFor(len, openEnds, winLength) {
+    if (len >= winLength) return 12000000;
+    const rem = winLength - len;
+    if (rem === 1) return openEnds === 2 ? 420000 : 48000;
+    if (rem === 2) return openEnds === 2 ? 24000 : 2200;
+    if (rem === 3) return openEnds === 2 ? 1200 : 120;
+    if (rem === 4) return openEnds === 2 ? 120 : 18;
+    return 10;
+  }
+
+  function gapPatternScoreAt(board, winLength, player, r, c) {
+    // Sliding window scanner catches split threats (e.g. X _ X X, O O _ O O) that contiguous scans miss.
+    const size = board.length;
+    const opp = player === 1 ? 2 : 1;
+    let total = 0;
+    for (const [dr, dc] of DIRS) {
+      let bestLine = 0;
+      for (let shift = -(winLength - 1); shift <= 0; shift++) {
+        const sr = r + dr * shift;
+        const sc = c + dc * shift;
+        const er = sr + dr * (winLength - 1);
+        const ec = sc + dc * (winLength - 1);
+        if (!inBounds(size, sr, sc) || !inBounds(size, er, ec)) continue;
+        let mine = 0;
+        let blocked = false;
+        for (let k = 0; k < winLength; k++) {
+          const v = board[sr + dr * k][sc + dc * k];
+          if (v === opp) {
+            blocked = true;
+            break;
+          }
+          if (v === player || (sr + dr * k === r && sc + dc * k === c)) mine++;
+        }
+        if (blocked) continue;
+        let openEnds = 0;
+        const br = sr - dr;
+        const bc = sc - dc;
+        if (inBounds(size, br, bc) && board[br][bc] !== opp) openEnds++;
+        const ar = er + dr;
+        const ac = ec + dc;
+        if (inBounds(size, ar, ac) && board[ar][ac] !== opp) openEnds++;
+        const scLine = gapScoreFor(mine, openEnds, winLength);
+        if (scLine > bestLine) bestLine = scLine;
+        else total += scLine * 0.18;
+      }
+      total += bestLine;
     }
-    // 2. Evaluate moves with fork-prevention & slight bonus for unexpected non-obvious angles.
-    const depth = size <= 3 ? 7 : size <= 5 ? 3 : 2;
+    const center = (size - 1) / 2;
+    total += Math.max(0, 8 - (Math.abs(r - center) + Math.abs(c - center)) * 0.5);
+    return total;
+  }
+
+  function smartRankedMoves(board, winLength, player, atkW, defW, limit) {
+    const opp = player === 1 ? 2 : 1;
+    const cands = getCandidates(board, 2);
+    const scored = cands.map(([r, c]) => {
+      const atk = gapPatternScoreAt(board, winLength, player, r, c);
+      const def = gapPatternScoreAt(board, winLength, opp, r, c);
+      return { r, c, atk, def, score: atk * atkW + def * defW };
+    });
+    scored.sort((a, b) => b.score - a.score);
+    return limit ? scored.slice(0, limit) : scored;
+  }
+
+  function smartEvaluate(board, winLength, botPlayer) {
+    const human = botPlayer === 1 ? 2 : 1;
+    let score = 0;
+    const size = board.length;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const p = board[r][c];
+        if (p === 0) continue;
+        const sign = p === botPlayer ? 1 : -1.16;
+        for (const [dr, dc] of DIRS) {
+          const pr = r - dr;
+          const pc = c - dc;
+          if (inBounds(size, pr, pc) && board[pr][pc] === p) continue;
+          let count = 0;
+          let nr = r;
+          let nc = c;
+          while (inBounds(size, nr, nc) && board[nr][nc] === p) {
+            count++;
+            nr += dr;
+            nc += dc;
+          }
+          // Count open ends AND peek 1 gap past each end to reward split lines like X X _ X!
+          let open = 0;
+          let gapBonus = 0;
+          if (inBounds(size, pr, pc) && board[pr][pc] === 0) {
+            open++;
+            const p2r = pr - dr;
+            const p2c = pc - dc;
+            if (inBounds(size, p2r, p2c) && board[p2r][p2c] === p) gapBonus += 1;
+          }
+          if (inBounds(size, nr, nc) && board[nr][nc] === 0) {
+            open++;
+            const n2r = nr + dr;
+            const n2c = nc + dc;
+            if (inBounds(size, n2r, n2c) && board[n2r][n2c] === p) gapBonus += 1;
+          }
+          score += sign * patternScore(count, open, winLength);
+          if (gapBonus > 0 && open > 0) {
+            score += sign * patternScore(Math.min(winLength - 1, count + gapBonus), Math.max(1, open), winLength) * 0.45;
+          }
+        }
+      }
+    }
+    return score;
+  }
+
+  function findImmediateThreatsList(board, winLength, player, maxCount) {
+    const cands = getCandidates(board, 2);
+    const hits = [];
+    for (const [r, c] of cands) {
+      if (hasImmediateWin(board, winLength, player, r, c)) {
+        hits.push([r, c]);
+        if (maxCount && hits.length >= maxCount) return hits;
+      }
+    }
+    return hits;
+  }
+
+  function findForcedWin(board, winLength, player, maxDepth, deadline) {
+    // Lightweight forcing-threat search (VCF): finds immediate wins, forks, and forced win-in-2/3 sequences.
+    if (Date.now() > deadline) return null;
+    const opp = player === 1 ? 2 : 1;
+    const imm = findWinningMove(board, winLength, player);
+    if (imm) return imm;
+    if (maxDepth <= 0) return null;
+
+    const pool = smartRankedMoves(board, winLength, player, 1.0, 0.0, 8);
+    // 1. Direct double-threat fork
+    for (const m of pool) {
+      board[m.r][m.c] = player;
+      const threats = findImmediateThreatsList(board, winLength, player, 2);
+      board[m.r][m.c] = 0;
+      if (threats.length >= 2) return [m.r, m.c];
+    }
+    if (maxDepth <= 1) return null;
+
+    // 2. Forcing move: creates 1 immediate winning threat -> opponent MUST block -> recurse.
+    for (const m of pool.slice(0, 5)) {
+      if (Date.now() > deadline) return null;
+      if (m.atk < gapScoreFor(winLength - 1, 1, winLength) * 0.85) continue;
+      board[m.r][m.c] = player;
+      const threats = findImmediateThreatsList(board, winLength, player, 2);
+      if (threats.length >= 2) {
+        board[m.r][m.c] = 0;
+        return [m.r, m.c];
+      }
+      if (threats.length === 1) {
+        const [br, bc] = threats[0];
+        // Skip if opponent already wins by blocking elsewhere? No, block is forced unless opp wins now.
+        if (!findWinningMove(board, winLength, opp)) {
+          board[br][bc] = opp;
+          const next = findForcedWin(board, winLength, player, maxDepth - 1, deadline);
+          board[br][bc] = 0;
+          if (next) {
+            board[m.r][m.c] = 0;
+            return [m.r, m.c];
+          }
+        }
+      }
+      board[m.r][m.c] = 0;
+    }
+    return null;
+  }
+
+  function predictPlayerMove(board, winLength, humanPlayer) {
+    // Predicts the player's strongest / most dangerous next move without modifying the board.
+    const botPlayer = humanPlayer === 1 ? 2 : 1;
+    const cands = getCandidates(board, 2);
+    if (cands.length === 0) return null;
+    if (cands.length === 1) return cands[0];
+
+    const winMove = findWinningMove(board, winLength, humanPlayer);
+    if (winMove) return winMove;
+
+    const mustBlock = findWinningMove(board, winLength, botPlayer);
+    if (mustBlock) return mustBlock;
+
+    const deadline = Date.now() + 45;
+    const forkOrVcf = findForcedWin(board, winLength, humanPlayer, 2, deadline);
+    if (forkOrVcf) return forkOrVcf;
+
+    const top = smartRankedMoves(board, winLength, humanPlayer, 1.18, 0.96, 1);
+    return top.length ? [top[0].r, top[0].c] : cands[0];
+  }
+
+  function smartMinimax(board, winLength, depth, alpha, beta, maximizing, botPlayer, maxBranch, deadline) {
+    const state = checkWin(board, winLength);
+    if (state) {
+      if (state.winner === botPlayer) return 90000000 + depth * 1000;
+      if (state.winner === 0) return 0;
+      return -90000000 - depth * 1000;
+    }
+    if (depth === 0 || Date.now() > deadline) {
+      return smartEvaluate(board, winLength, botPlayer);
+    }
+
+    const active = maximizing ? botPlayer : botPlayer === 1 ? 2 : 1;
+    const moves = smartRankedMoves(board, winLength, active, 1.1, 1.05, maxBranch);
+    if (maximizing) {
+      let best = -Infinity;
+      for (const m of moves) {
+        board[m.r][m.c] = active;
+        const val = smartMinimax(board, winLength, depth - 1, alpha, beta, false, botPlayer, Math.max(4, maxBranch - 1), deadline);
+        board[m.r][m.c] = 0;
+        if (val > best) best = val;
+        if (val > alpha) alpha = val;
+        if (beta <= alpha) break;
+      }
+      return best;
+    } else {
+      let best = Infinity;
+      for (const m of moves) {
+        board[m.r][m.c] = active;
+        const val = smartMinimax(board, winLength, depth - 1, alpha, beta, true, botPlayer, Math.max(4, maxBranch - 1), deadline);
+        board[m.r][m.c] = 0;
+        if (val < best) best = val;
+        if (val < beta) beta = val;
+        if (beta <= alpha) break;
+      }
+      return best;
+    }
+  }
+
+  function pickMasterMove(board, winLength, botPlayer, rng, atkBias, defBias, diagBonusWeight, mode) {
+    const rand = rng || Math.random;
+    const human = botPlayer === 1 ? 2 : 1;
+    const size = board.length;
+    const deadline = Date.now() + (size >= 20 ? 220 : 260);
+
+    // 1. Immediate win & immediate block
+    const winMove = findWinningMove(board, winLength, botPlayer);
+    if (winMove) return winMove;
+    const blockMove = findWinningMove(board, winLength, human);
+    if (blockMove) return blockMove;
+
+    // 2. Forcing VCF / fork sequences (predict player's forced win too!)
+    if (mode === 'super_defense') {
+      const stopHumanForced = findForcedWin(board, winLength, human, 3, deadline);
+      if (stopHumanForced) return stopHumanForced;
+      const myForced = findForcedWin(board, winLength, botPlayer, 3, deadline);
+      if (myForced) return myForced;
+    } else {
+      const myForced = findForcedWin(board, winLength, botPlayer, 3, deadline);
+      if (myForced) return myForced;
+      const stopHumanForced = findForcedWin(board, winLength, human, 3, deadline);
+      if (stopHumanForced) return stopHumanForced;
+    }
+
+    // 3. Explicitly predict the player's strongest next reply before choosing.
+    const predictedHuman = predictPlayerMove(board, winLength, human);
+
+    const poolSize = size <= 3 ? 9 : size <= 5 ? 10 : size >= 20 ? 9 : 10;
+    const pool = smartRankedMoves(board, winLength, botPlayer, atkBias, defBias, poolSize);
+    const depth = size <= 3 ? 9 : size <= 5 ? 4 : 4;
+    const branch = size <= 3 ? 9 : size <= 5 ? 7 : 6;
+    const perMoveBudget = Math.max(24, Math.floor((size >= 20 ? 320 : 280) / pool.length));
+
     let best = pool[0];
     let bestVal = -Infinity;
+
     for (const m of pool) {
+      const moveDeadline = Math.min(deadline, Date.now() + perMoveBudget);
       board[m.r][m.c] = botPlayer;
-      let val = minimax(board, winLength, depth - 1, -Infinity, Infinity, false, botPlayer, 6);
-      // Small bonus for building flexible diagonal lines (harder to spot).
+      let val = smartMinimax(board, winLength, depth - 1, -Infinity, Infinity, false, botPlayer, branch, moveDeadline);
+
+      // Explicitly evaluate the player's strongest predicted reply after this move (scaled to complement minimax).
+      const reply = findWinningMove(board, winLength, human) || (() => {
+        const t = smartRankedMoves(board, winLength, human, 1.15, 0.9, 1);
+        return t.length ? [t[0].r, t[0].c] : null;
+      })();
+      if (reply) {
+        const replyThreat = gapPatternScoreAt(board, winLength, human, reply[0], reply[1]);
+        val -= replyThreat * (mode === 'super_defense' ? 0.14 : mode === 'strong_attack' ? 0.06 : 0.09);
+      }
+      // Bonus for proactively occupying/denying the player's pre-predicted best move.
+      if (predictedHuman && m.r === predictedHuman[0] && m.c === predictedHuman[1]) {
+        val += mode === 'super_defense' ? 900 : mode === 'strong_attack' ? 280 : 520;
+      }
+
       if (size >= 5) {
         const diagNeighbors =
           (inBounds(size, m.r - 1, m.c - 1) && board[m.r - 1][m.c - 1] === botPlayer ? 1 : 0) +
           (inBounds(size, m.r + 1, m.c + 1) && board[m.r + 1][m.c + 1] === botPlayer ? 1 : 0) +
           (inBounds(size, m.r - 1, m.c + 1) && board[m.r - 1][m.c + 1] === botPlayer ? 1 : 0) +
           (inBounds(size, m.r + 1, m.c - 1) && board[m.r + 1][m.c - 1] === botPlayer ? 1 : 0);
-        val += diagNeighbors * 45;
+        val += diagNeighbors * diagBonusWeight;
       }
-      // Subtle misdirection tie-breaker between near-equal strong moves.
-      val += (rand() - 0.5) * 40;
+      // Gentle strategy tie-breaker so minimax + VCF ALWAYS dominate tactical decisions.
+      val += m.atk * (mode === 'strong_attack' ? 0.06 : 0.015) + m.def * (mode === 'super_defense' ? 0.08 : 0.015);
+      val += (rand() - 0.5) * 10;
       board[m.r][m.c] = 0;
+
       if (val > bestVal) {
         bestVal = val;
         best = m;
@@ -358,123 +630,29 @@
   }
 
   function pickFiveSistersMove(board, winLength, botPlayer, rng, strategy) {
-    // Secret 5-sister council: every sister plays at cunning strength & votes silently for the selected strategy.
+    // Secret 5-sister council: every sister plays at upgraded master-cunning strength & votes silently.
     const rand = rng || Math.random;
     const mode = strategy === 'super_defense' || strategy === 'strong_attack' ? strategy : 'balanced';
-    const human = botPlayer === 1 ? 2 : 1;
-    const size = board.length;
     const cands = getCandidates(board, 2);
     if (cands.length === 0) return null;
     if (cands.length === 1) return cands[0];
 
-    // 1. Always grab an immediate winning move together.
-    const winMove = findWinningMove(board, winLength, botPlayer);
-    if (winMove) return winMove;
-
-    // 2. Always block an immediate player win.
-    const blockMove = findWinningMove(board, winLength, human);
-    if (blockMove) return blockMove;
-
-    const atkBias = mode === 'strong_attack' ? 1.85 : mode === 'super_defense' ? 0.92 : 1.22;
-    const defBias = mode === 'super_defense' ? 1.85 : mode === 'strong_attack' ? 0.98 : 1.24;
-    const pool = rankedMoves(board, winLength, botPlayer, atkBias, defBias, size <= 5 ? 14 : size >= 20 ? 10 : 12);
-
-    // Super defense blocks opponent forks FIRST; strong attack seizes its own forks FIRST.
-    const checkHumanForks = () => {
-      const humanPool = rankedMoves(board, winLength, human, 1.2, 1.0, size <= 5 ? 12 : 10);
-      for (const m of humanPool) {
-        board[m.r][m.c] = human;
-        const hThreats = countOpenThreats(board, winLength, human);
-        board[m.r][m.c] = 0;
-        if (hThreats >= 2) return [m.r, m.c];
-      }
-      return null;
-    };
-
-    const checkBotForks = () => {
-      for (const m of pool) {
-        board[m.r][m.c] = botPlayer;
-        const threats = countOpenThreats(board, winLength, botPlayer);
-        board[m.r][m.c] = 0;
-        if (threats >= 2) return [m.r, m.c];
-      }
-      return null;
-    };
-
-    if (mode === 'super_defense') {
-      const blockFork = checkHumanForks();
-      if (blockFork) return blockFork;
-      const takeFork = checkBotForks();
-      if (takeFork) return takeFork;
-    } else {
-      const takeFork = checkBotForks();
-      if (takeFork) return takeFork;
-      const blockFork = checkHumanForks();
-      if (blockFork) return blockFork;
-    }
-
-    // 5. Silent 5-sister council vote scaled by active strategy.
-    const councilWeights =
-      mode === 'super_defense'
-        ? [
-            { id: 'yotsuba', atk: 0.95, def: 1.55, diag: 20 },
-            { id: 'nino', atk: 1.05, def: 1.5, diag: 15 },
-            { id: 'miku', atk: 0.85, def: 1.95, diag: 30 },
-            { id: 'itsuki', atk: 0.95, def: 1.75, diag: 25 },
-            { id: 'ichika', atk: 1.0, def: 1.65, diag: 35 }
-          ]
-        : mode === 'strong_attack'
-          ? [
-              { id: 'yotsuba', atk: 1.65, def: 0.88, diag: 40 },
-              { id: 'nino', atk: 1.95, def: 0.9, diag: 35 },
-              { id: 'miku', atk: 1.45, def: 1.05, diag: 40 },
-              { id: 'itsuki', atk: 1.65, def: 0.98, diag: 35 },
-              { id: 'ichika', atk: 1.85, def: 0.92, diag: 80 }
-            ]
-          : [
-              { id: 'yotsuba', atk: 1.2, def: 1.15, diag: 30 },
-              { id: 'nino', atk: 1.38, def: 1.12, diag: 22 },
-              { id: 'miku', atk: 1.1, def: 1.42, diag: 35 },
-              { id: 'itsuki', atk: 1.24, def: 1.26, diag: 28 },
-              { id: 'ichika', atk: 1.3, def: 1.2, diag: 65 }
-            ];
-
-    const depth = size <= 3 ? 7 : size <= 5 ? 3 : 2;
-    const branch = size <= 3 ? 8 : size >= 20 ? 6 : 7;
-    const votes = new Map();
-
-    for (const m of pool) {
-      board[m.r][m.c] = botPlayer;
-      const searchVal = minimax(board, winLength, depth - 1, -Infinity, Infinity, false, botPlayer, branch);
-      let diagBonus = 0;
-      if (size >= 5) {
-        diagBonus =
-          (inBounds(size, m.r - 1, m.c - 1) && board[m.r - 1][m.c - 1] === botPlayer ? 1 : 0) +
-          (inBounds(size, m.r + 1, m.c + 1) && board[m.r + 1][m.c + 1] === botPlayer ? 1 : 0) +
-          (inBounds(size, m.r - 1, m.c + 1) && board[m.r - 1][m.c + 1] === botPlayer ? 1 : 0) +
-          (inBounds(size, m.r + 1, m.c - 1) && board[m.r + 1][m.c - 1] === botPlayer ? 1 : 0);
-      }
-      // Extra immediate threat-reduction / pressure bias so each strategy feels distinctly different.
-      const pressure = mode === 'strong_attack' ? m.atk * 0.6 : mode === 'super_defense' ? m.def * 0.75 : (m.atk + m.def) * 0.25;
-      board[m.r][m.c] = 0;
-
-      const key = `${m.r},${m.c}`;
-      let totalScore = pressure;
-      for (const sis of councilWeights) {
-        totalScore += searchVal + m.atk * sis.atk * 0.14 + m.def * sis.def * 0.14 + diagBonus * sis.diag;
-      }
-      totalScore += (rand() - 0.5) * 16;
-      votes.set(key, { r: m.r, c: m.c, score: totalScore });
-    }
-
-    let best = null;
-    for (const v of votes.values()) {
-      if (!best || v.score > best.score) best = v;
-    }
-    return best ? [best.r, best.c] : [pool[0].r, pool[0].c];
+    const atkBias = mode === 'strong_attack' ? 1.7 : mode === 'super_defense' ? 1.18 : 1.24;
+    const defBias = mode === 'super_defense' ? 1.75 : mode === 'strong_attack' ? 1.12 : 1.28;
+    const diagW = mode === 'strong_attack' ? 85 : mode === 'super_defense' ? 45 : 70;
+    return pickMasterMove(board, winLength, botPlayer, rand, atkBias, defBias, diagW, mode);
   }
 
-  const api = { createBoard, checkWin, pickBotMove, pickFiveSistersMove, getCandidates, hasImmediateWin };
+  const api = {
+    createBoard,
+    checkWin,
+    pickBotMove,
+    pickFiveSistersMove,
+    predictPlayerMove,
+    findForcedWin,
+    getCandidates,
+    hasImmediateWin
+  };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   } else {

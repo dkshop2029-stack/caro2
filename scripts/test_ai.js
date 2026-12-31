@@ -1,0 +1,85 @@
+/* Self-check tests for Gomoku win detection & all 5 sister AI personalities. */
+const assert = require('assert');
+const { MODES, SISTERS } = require('../js/data.js');
+const { createBoard, checkWin, pickBotMove } = require('../js/ai.js');
+
+// 1. Check win detection on all 4 board modes & all 4 directions
+for (const mode of MODES) {
+  const { size, winLength } = mode;
+  // Horizontal
+  let b = createBoard(size);
+  for (let c = 0; c < winLength; c++) b[0][c] = 1;
+  assert.strictEqual(checkWin(b, winLength).winner, 1, `horiz win failed on ${mode.id}`);
+
+  // Vertical
+  b = createBoard(size);
+  for (let r = 0; r < winLength; r++) b[r][0] = 2;
+  assert.strictEqual(checkWin(b, winLength).winner, 2, `vert win failed on ${mode.id}`);
+
+  // Diagonal down-right
+  b = createBoard(size);
+  for (let k = 0; k < winLength; k++) b[k][k] = 1;
+  assert.strictEqual(checkWin(b, winLength).winner, 1, `diag1 win failed on ${mode.id}`);
+
+  // Diagonal down-left
+  b = createBoard(size);
+  for (let k = 0; k < winLength; k++) b[k][winLength - 1 - k] = 2;
+  assert.strictEqual(checkWin(b, winLength).winner, 2, `diag2 win failed on ${mode.id}`);
+
+  // Incomplete line should NOT win
+  b = createBoard(size);
+  for (let c = 0; c < winLength - 1; c++) b[1][c] = 1;
+  assert.strictEqual(checkWin(b, winLength), null, `false win on ${mode.id}`);
+}
+
+// 2. Check draw detection on 3x3
+const drawBoard = [
+  [1, 2, 1],
+  [1, 2, 2],
+  [2, 1, 1]
+];
+assert.strictEqual(checkWin(drawBoard, 3).winner, 0, 'draw detection failed');
+
+// 3. Verify all 5 sisters return legal moves on all 4 modes
+const deterministicRng = () => 0.4;
+for (const sister of SISTERS) {
+  for (const mode of MODES) {
+    const b = createBoard(mode.size);
+    const mid = Math.floor(mode.size / 2);
+    b[mid][mid] = 1;
+    const move = pickBotMove(b, mode.winLength, sister.aiStyle, 2, deterministicRng);
+    assert(Array.isArray(move) && move.length === 2, `${sister.id} returned invalid move on ${mode.id}`);
+    const [r, c] = move;
+    assert(r >= 0 && c >= 0 && r < mode.size && c < mode.size, `${sister.id} move out of bounds on ${mode.id}`);
+    assert.strictEqual(b[r][c], 0, `${sister.id} played on occupied cell on ${mode.id}`);
+  }
+}
+
+// 4. Hard/Hardest/Cunning must block immediate loss and take immediate win
+for (const style of ['hard', 'hardest', 'cunning']) {
+  const bWin = [
+    [2, 2, 0],
+    [1, 1, 0],
+    [0, 0, 0]
+  ];
+  assert.deepStrictEqual(pickBotMove(bWin, 3, style, 2, deterministicRng), [0, 2], `${style} missed immediate win`);
+
+  const bBlock = [
+    [1, 1, 0],
+    [2, 0, 0],
+    [0, 0, 0]
+  ];
+  assert.deepStrictEqual(pickBotMove(bBlock, 3, style, 2, deterministicRng), [0, 2], `${style} missed immediate block`);
+}
+
+// 5. Ichika (cunning) should grab a fork creating two simultaneous threats on 5x5 (win=4)
+const forkBoard = createBoard(5);
+forkBoard[2][1] = 2;
+forkBoard[2][3] = 2;
+forkBoard[1][2] = 2;
+forkBoard[3][2] = 2;
+// Placing at (2,2) creates horizontal AND vertical threats simultaneously.
+const ichikaMove = pickBotMove(forkBoard, 4, 'cunning', 2, deterministicRng);
+assert.deepStrictEqual(ichikaMove, [2, 2], 'ichika should seize obvious double-threat center');
+
+console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters x ' + MODES.length + ' modes).');

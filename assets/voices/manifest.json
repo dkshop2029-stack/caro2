@@ -1,0 +1,2843 @@
+{
+  "ja": {
+    "player": {
+      "name": "Player (Auto-reply)",
+      "voiceProfile": {
+        "voice": "ja-JP-KeitaNeural",
+        "pitch": "-2Hz",
+        "rate": "+4%"
+      },
+      "lines": {
+        "yotsuba_b1_c1": {
+          "file": "assets/voices/ja/player/yotsuba_b1_c1.mp3",
+          "text": "ありがとう、本気で勝ちにいくよ！"
+        },
+        "yotsuba_b1_c2": {
+          "file": "assets/voices/ja/player/yotsuba_b1_c2.mp3",
+          "text": "四葉、相手を応援してないか？"
+        },
+        "yotsuba_b1_c3": {
+          "file": "assets/voices/ja/player/yotsuba_b1_c3.mp3",
+          "text": "ちゃんと盤面を見て集中しろよ、四葉。"
+        },
+        "yotsuba_b2_c1": {
+          "file": "assets/voices/ja/player/yotsuba_b2_c1.mp3",
+          "text": "おお、なかなかやるな。"
+        },
+        "yotsuba_b2_c2": {
+          "file": "assets/voices/ja/player/yotsuba_b2_c2.mp3",
+          "text": "どこかに隙がないか、確かめてみるよ。"
+        },
+        "yotsuba_b2_c3": {
+          "file": "assets/voices/ja/player/yotsuba_b2_c3.mp3",
+          "text": "そろそろ角が空いてるぞ。"
+        },
+        "yotsuba_b3_c1": {
+          "file": "assets/voices/ja/player/yotsuba_b3_c1.mp3",
+          "text": "そう簡単にはいかないぞ、見てろよ！"
+        },
+        "yotsuba_b3_c2": {
+          "file": "assets/voices/ja/player/yotsuba_b3_c2.mp3",
+          "text": "あと少しだけ考える時間をくれ。"
+        },
+        "yotsuba_b3_c3": {
+          "file": "assets/voices/ja/player/yotsuba_b3_c3.mp3",
+          "text": "勝ったらタピオカでもおごってやるよ。"
+        },
+        "nino_b1_c1": {
+          "file": "assets/voices/ja/player/nino_b1_c1.mp3",
+          "text": "きれいに決める手順を考えてただけだ。"
+        },
+        "nino_b1_c2": {
+          "file": "assets/voices/ja/player/nino_b1_c2.mp3",
+          "text": "正直、二乃が可愛くて少し気が散った。"
+        },
+        "nino_b1_c3": {
+          "file": "assets/voices/ja/player/nino_b1_c3.mp3",
+          "text": "待ってろ、そう簡単には負けないぞ。"
+        },
+        "nino_b2_c1": {
+          "file": "assets/voices/ja/player/nino_b2_c1.mp3",
+          "text": "なら次の手を受けてみろよ！"
+        },
+        "nino_b2_c2": {
+          "file": "assets/voices/ja/player/nino_b2_c2.mp3",
+          "text": "ちょっとした罠だったんだが、引っかかったな。"
+        },
+        "nino_b2_c3": {
+          "file": "assets/voices/ja/player/nino_b2_c3.mp3",
+          "text": "言い方は厳しいけど、確かにその通りだ。"
+        },
+        "nino_b3_c1": {
+          "file": "assets/voices/ja/player/nino_b3_c1.mp3",
+          "text": "二乃に褒められると、結構嬉しいな。"
+        },
+        "nino_b3_c2": {
+          "file": "assets/voices/ja/player/nino_b3_c2.mp3",
+          "text": "よし、このまま全力でいこう。"
+        },
+        "nino_b3_c3": {
+          "file": "assets/voices/ja/player/nino_b3_c3.mp3",
+          "text": "まだ本気は出してないぞ。"
+        },
+        "miku_b1_c1": {
+          "file": "assets/voices/ja/player/miku_b1_c1.mp3",
+          "text": "ヒントありがとう、三玖は優しいな。"
+        },
+        "miku_b1_c2": {
+          "file": "assets/voices/ja/player/miku_b1_c2.mp3",
+          "text": "わかってるよ、わざと誘ってるんだ。"
+        },
+        "miku_b1_c3": {
+          "file": "assets/voices/ja/player/miku_b1_c3.mp3",
+          "text": "家庭教師を見くびるなよ。"
+        },
+        "miku_b2_c1": {
+          "file": "assets/voices/ja/player/miku_b2_c1.mp3",
+          "text": "なら包囲を突破する策でいくぞ！"
+        },
+        "miku_b2_c2": {
+          "file": "assets/voices/ja/player/miku_b2_c2.mp3",
+          "text": "歴史を語る時の三玖、いつも可愛いな。"
+        },
+        "miku_b2_c3": {
+          "file": "assets/voices/ja/player/miku_b2_c3.mp3",
+          "text": "このゲームはそこまで複雑じゃないぞ。"
+        },
+        "miku_b3_c1": {
+          "file": "assets/voices/ja/player/miku_b3_c1.mp3",
+          "text": "俺も、三玖と指すのが一番好きだよ。"
+        },
+        "miku_b3_c2": {
+          "file": "assets/voices/ja/player/miku_b3_c2.mp3",
+          "text": "じゃあ、このまま集中していこう。"
+        },
+        "miku_b3_c3": {
+          "file": "assets/voices/ja/player/miku_b3_c3.mp3",
+          "text": "油断すると逆転されるぞ。"
+        },
+        "itsuki_b1_c1": {
+          "file": "assets/voices/ja/player/itsuki_b1_c1.mp3",
+          "text": "さすが優等生だな、助言ありがとう。"
+        },
+        "itsuki_b1_c2": {
+          "file": "assets/voices/ja/player/itsuki_b1_c2.mp3",
+          "text": "よく言ったな。なら結果で証明してみせる。"
+        },
+        "itsuki_b1_c3": {
+          "file": "assets/voices/ja/player/itsuki_b1_c3.mp3",
+          "text": "五月、ちょっと厳しすぎないか？"
+        },
+        "itsuki_b2_c1": {
+          "file": "assets/voices/ja/player/itsuki_b2_c1.mp3",
+          "text": "いいな！勝っても負けても肉まんを食べよう。"
+        },
+        "itsuki_b2_c2": {
+          "file": "assets/voices/ja/player/itsuki_b2_c2.mp3",
+          "text": "まだ決まってないぞ、食べることに気を取られるな。"
+        },
+        "itsuki_b2_c3": {
+          "file": "assets/voices/ja/player/itsuki_b2_c3.mp3",
+          "text": "なら俺も急いで勝たないとな。"
+        },
+        "itsuki_b3_c1": {
+          "file": "assets/voices/ja/player/itsuki_b3_c1.mp3",
+          "text": "相手が五月だからこそ、本気になれるんだ。"
+        },
+        "itsuki_b3_c2": {
+          "file": "assets/voices/ja/player/itsuki_b3_c2.mp3",
+          "text": "まだまだこれからだ、続けよう！"
+        },
+        "itsuki_b3_c3": {
+          "file": "assets/voices/ja/player/itsuki_b3_c3.mp3",
+          "text": "五月も疲れすぎないようにな。"
+        },
+        "ichika_b1_c1": {
+          "file": "assets/voices/ja/player/ichika_b1_c1.mp3",
+          "text": "どうせまた俺の目をそらすつもりだろ。"
+        },
+        "ichika_b1_c2": {
+          "file": "assets/voices/ja/player/ichika_b1_c2.mp3",
+          "text": "冷静に一番危ない場所を塞ぐだけだ。"
+        },
+        "ichika_b1_c3": {
+          "file": "assets/voices/ja/player/ichika_b1_c3.mp3",
+          "text": "一花にじっと見られると考えにくいな。"
+        },
+        "ichika_b2_c1": {
+          "file": "assets/voices/ja/player/ichika_b2_c1.mp3",
+          "text": "その両面待ちの罠はもう見えてるぞ！"
+        },
+        "ichika_b2_c2": {
+          "file": "assets/voices/ja/player/ichika_b2_c2.mp3",
+          "text": "どっちが先に罠をかけるか見ものだな。"
+        },
+        "ichika_b2_c3": {
+          "file": "assets/voices/ja/player/ichika_b2_c3.mp3",
+          "text": "脅すのはいいから、早く打ってくれ。"
+        },
+        "ichika_b3_c1": {
+          "file": "assets/voices/ja/player/ichika_b3_c1.mp3",
+          "text": "一花の本気、楽しみにしてるよ。"
+        },
+        "ichika_b3_c2": {
+          "file": "assets/voices/ja/player/ichika_b3_c2.mp3",
+          "text": "ってことは、俺が優勢ってことか？"
+        },
+        "ichika_b3_c3": {
+          "file": "assets/voices/ja/player/ichika_b3_c3.mp3",
+          "text": "勝ったらコーヒーおごる約束、忘れるなよ。"
+        }
+      }
+    },
+    "yotsuba": {
+      "name": "Nakano Yotsuba",
+      "difficulty": "Dễ",
+      "voiceProfile": {
+        "voice": "ja-JP-NanamiNeural",
+        "pitch": "+22Hz",
+        "rate": "+12%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/ja/yotsuba/greet.mp3",
+          "text": "こんにちはー！今日も元気いっぱいで勝負しようね！",
+          "expr": "happy",
+          "pitch": "+24Hz",
+          "rate": "+15%"
+        },
+        "touch_1": {
+          "file": "assets/voices/ja/yotsuba/touch_1.mp3",
+          "text": "えへへ、くすぐったいよー！もう一回戦っちゃう？",
+          "expr": "laugh",
+          "pitch": "+26Hz",
+          "rate": "+17%"
+        },
+        "touch_2": {
+          "file": "assets/voices/ja/yotsuba/touch_2.mp3",
+          "text": "あっ！リボンの位置、変じゃないかな？",
+          "expr": "surprised",
+          "pitch": "+28Hz",
+          "rate": "+16%"
+        },
+        "touch_3": {
+          "file": "assets/voices/ja/yotsuba/touch_3.mp3",
+          "text": "わぁ、なでなでありがとう！やる気百倍だよ！",
+          "expr": "blush",
+          "pitch": "+25Hz",
+          "rate": "+8%"
+        },
+        "start": {
+          "file": "assets/voices/ja/yotsuba/start.mp3",
+          "text": "よーし、いくよー！手加減なし…たぶん！",
+          "expr": "laugh",
+          "pitch": "+26Hz",
+          "rate": "+17%"
+        },
+        "win": {
+          "file": "assets/voices/ja/yotsuba/win.mp3",
+          "text": "やったー！私の勝ちだー！えへへ、すごいでしょ！",
+          "expr": "smug",
+          "pitch": "+22Hz",
+          "rate": "+10%"
+        },
+        "lose": {
+          "file": "assets/voices/ja/yotsuba/lose.mp3",
+          "text": "うわーん、負けちゃった！でもすごく楽しかったよ！",
+          "expr": "sad",
+          "pitch": "+17Hz",
+          "rate": "+4%"
+        },
+        "draw": {
+          "file": "assets/voices/ja/yotsuba/draw.mp3",
+          "text": "引き分けだね！どっちも頑張ったってことだー！",
+          "expr": "happy",
+          "pitch": "+24Hz",
+          "rate": "+15%"
+        },
+        "b1": {
+          "file": "assets/voices/ja/yotsuba/b1.mp3",
+          "text": "おっ、いい感じだよ！そのまま頑張ってー！",
+          "expr": "happy",
+          "pitch": "+24Hz",
+          "rate": "+15%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/ja/yotsuba/b1_r1.mp3",
+          "text": "うんうん！その意気だよ！私も負けないからね！",
+          "expr": "laugh",
+          "pitch": "+26Hz",
+          "rate": "+17%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/ja/yotsuba/b1_r2.mp3",
+          "text": "あっ、そうだった！えへへ、つい応援しちゃった！",
+          "expr": "blush",
+          "pitch": "+25Hz",
+          "rate": "+8%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/ja/yotsuba/b1_r3.mp3",
+          "text": "むー、ちゃんと見てるもん！ほら、次いくよ！",
+          "expr": "pout",
+          "pitch": "+24Hz",
+          "rate": "+16%"
+        },
+        "b2": {
+          "file": "assets/voices/ja/yotsuba/b2.mp3",
+          "text": "ふふん、今の手、ちょっと自信あるんだよねー！",
+          "expr": "smug",
+          "pitch": "+22Hz",
+          "rate": "+10%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/ja/yotsuba/b2_r1.mp3",
+          "text": "でしょでしょ？もっと褒めてくれてもいいんだよ！",
+          "expr": "laugh",
+          "pitch": "+26Hz",
+          "rate": "+17%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/ja/yotsuba/b2_r2.mp3",
+          "text": "えっ、そんなジロジロ見ないでよー！",
+          "expr": "surprised",
+          "pitch": "+28Hz",
+          "rate": "+16%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/ja/yotsuba/b2_r3.mp3",
+          "text": "あっ…ほんとだ、やっちゃったかも…！",
+          "expr": "sad",
+          "pitch": "+17Hz",
+          "rate": "+4%"
+        },
+        "b3": {
+          "file": "assets/voices/ja/yotsuba/b3.mp3",
+          "text": "ねえねえ、もう考え終わっちゃった？私が勝っちゃうよ？",
+          "expr": "tease",
+          "pitch": "+20Hz",
+          "rate": "+10%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/ja/yotsuba/b3_r1.mp3",
+          "text": "きゃっ、かっこいい！じゃあ私も本気出すね！",
+          "expr": "happy",
+          "pitch": "+24Hz",
+          "rate": "+15%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/ja/yotsuba/b3_r2.mp3",
+          "text": "いいよいいよ、ゆっくりで大丈夫だからね！",
+          "expr": "neutral",
+          "pitch": "+22Hz",
+          "rate": "+12%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/ja/yotsuba/b3_r3.mp3",
+          "text": "ほんとに！？絶対に勝つぞー！おー！",
+          "expr": "laugh",
+          "pitch": "+26Hz",
+          "rate": "+17%"
+        }
+      }
+    },
+    "nino": {
+      "name": "Nakano Nino",
+      "difficulty": "Trung bình",
+      "voiceProfile": {
+        "voice": "ja-JP-NanamiNeural",
+        "pitch": "+10Hz",
+        "rate": "+22%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/ja/nino/greet.mp3",
+          "text": "ふん、私と勝負したいなんて、いい度胸してるじゃない。",
+          "expr": "smug",
+          "pitch": "+10Hz",
+          "rate": "+20%"
+        },
+        "touch_1": {
+          "file": "assets/voices/ja/nino/touch_1.mp3",
+          "text": "ちょっ、いきなり触らないでよ！勘違いするでしょ！",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "touch_2": {
+          "file": "assets/voices/ja/nino/touch_2.mp3",
+          "text": "なによ、用があるならはっきり言いなさいよね。",
+          "expr": "pout",
+          "pitch": "+12Hz",
+          "rate": "+26%"
+        },
+        "touch_3": {
+          "file": "assets/voices/ja/nino/touch_3.mp3",
+          "text": "まあ…あんたが相手なら、付き合ってあげてもいいけど。",
+          "expr": "happy",
+          "pitch": "+12Hz",
+          "rate": "+25%"
+        },
+        "start": {
+          "file": "assets/voices/ja/nino/start.mp3",
+          "text": "手加減はしないから、覚悟しておきなさいよ！",
+          "expr": "smug",
+          "pitch": "+10Hz",
+          "rate": "+20%"
+        },
+        "win": {
+          "file": "assets/voices/ja/nino/win.mp3",
+          "text": "ほら見なさい、当然の結果よ！もう少し練習してきなさいね。",
+          "expr": "laugh",
+          "pitch": "+14Hz",
+          "rate": "+27%"
+        },
+        "lose": {
+          "file": "assets/voices/ja/nino/lose.mp3",
+          "text": "うそ…私が負けるなんて！次こそ絶対に勝ってやるんだから！",
+          "expr": "pout",
+          "pitch": "+12Hz",
+          "rate": "+26%"
+        },
+        "draw": {
+          "file": "assets/voices/ja/nino/draw.mp3",
+          "text": "ちっ、引き分け？まあ…今回は認めてあげるわ。",
+          "expr": "thinking",
+          "pitch": "+8Hz",
+          "rate": "+17%"
+        },
+        "b1": {
+          "file": "assets/voices/ja/nino/b1.mp3",
+          "text": "あら、手が止まってるわよ？もうギブアップかしら？",
+          "expr": "tease",
+          "pitch": "+8Hz",
+          "rate": "+20%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/ja/nino/b1_r1.mp3",
+          "text": "ふうん、言うじゃない。じゃあ見せてもらいましょうか！",
+          "expr": "smug",
+          "pitch": "+10Hz",
+          "rate": "+20%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/ja/nino/b1_r2.mp3",
+          "text": "は、はぁ！？急に何言い出すのよ、ばかっ！",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/ja/nino/b1_r3.mp3",
+          "text": "その意気よ。中途半端なのは嫌いだからね。",
+          "expr": "neutral",
+          "pitch": "+10Hz",
+          "rate": "+22%"
+        },
+        "b2": {
+          "file": "assets/voices/ja/nino/b2.mp3",
+          "text": "さっきの一手、丸見えだったわよ。もっとひねりなさいよね。",
+          "expr": "smug",
+          "pitch": "+10Hz",
+          "rate": "+20%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/ja/nino/b2_r1.mp3",
+          "text": "受けて立つわ！後悔しないでよ！",
+          "expr": "happy",
+          "pitch": "+12Hz",
+          "rate": "+25%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/ja/nino/b2_r2.mp3",
+          "text": "なっ…！嘘でしょ、今の引っかかったの！？",
+          "expr": "surprised",
+          "pitch": "+16Hz",
+          "rate": "+26%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/ja/nino/b2_r3.mp3",
+          "text": "べ、別に意地悪で言ったんじゃないから…気をつけなさいよ。",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "b3": {
+          "file": "assets/voices/ja/nino/b3.mp3",
+          "text": "ま、まあ…意外とやるじゃない。少しは見直したわよ。",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/ja/nino/b3_r1.mp3",
+          "text": "ほ、褒めてないわよ！ただ事実を言っただけ！",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/ja/nino/b3_r2.mp3",
+          "text": "ええ、約束よ。勝ったら紅茶でも淹れてあげなくもないわ。",
+          "expr": "happy",
+          "pitch": "+12Hz",
+          "rate": "+25%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/ja/nino/b3_r3.mp3",
+          "text": "むかつくー！その自信、今からへし折ってあげるわ！",
+          "expr": "pout",
+          "pitch": "+12Hz",
+          "rate": "+26%"
+        }
+      }
+    },
+    "miku": {
+      "name": "Nakano Miku",
+      "difficulty": "Khó",
+      "voiceProfile": {
+        "voice": "ja-JP-NanamiNeural",
+        "pitch": "-8Hz",
+        "rate": "+10%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/ja/miku/greet.mp3",
+          "text": "…よろしく。こういう頭を使うゲーム、結構好きだよ。",
+          "expr": "neutral",
+          "pitch": "-8Hz",
+          "rate": "+10%"
+        },
+        "touch_1": {
+          "file": "assets/voices/ja/miku/touch_1.mp3",
+          "text": "…っ。急に触られたら、びっくりする…。",
+          "expr": "surprised",
+          "pitch": "-2Hz",
+          "rate": "+14%"
+        },
+        "touch_2": {
+          "file": "assets/voices/ja/miku/touch_2.mp3",
+          "text": "ヘッドホン、気になる？…少しだけなら、貸してあげてもいいよ。",
+          "expr": "blush",
+          "pitch": "-5Hz",
+          "rate": "+6%"
+        },
+        "touch_3": {
+          "file": "assets/voices/ja/miku/touch_3.mp3",
+          "text": "ん…ちゃんと集中してるから、大丈夫。",
+          "expr": "happy",
+          "pitch": "-6Hz",
+          "rate": "+13%"
+        },
+        "start": {
+          "file": "assets/voices/ja/miku/start.mp3",
+          "text": "静かに考えよう。…私の陣形、崩せるかな？",
+          "expr": "thinking",
+          "pitch": "-10Hz",
+          "rate": "+5%"
+        },
+        "win": {
+          "file": "assets/voices/ja/miku/win.mp3",
+          "text": "…勝てた。戦略通り、かな。えへへ。",
+          "expr": "happy",
+          "pitch": "-6Hz",
+          "rate": "+13%"
+        },
+        "lose": {
+          "file": "assets/voices/ja/miku/lose.mp3",
+          "text": "…負けちゃった。今の読み、すごく見事だったよ。",
+          "expr": "sad",
+          "pitch": "-13Hz",
+          "rate": "+2%"
+        },
+        "draw": {
+          "file": "assets/voices/ja/miku/draw.mp3",
+          "text": "引き分け…。いい勝負だったね。また指したいな。",
+          "expr": "neutral",
+          "pitch": "-8Hz",
+          "rate": "+10%"
+        },
+        "b1": {
+          "file": "assets/voices/ja/miku/b1.mp3",
+          "text": "…そっちを守ると、こっちが空くよ。気づいてる？",
+          "expr": "thinking",
+          "pitch": "-10Hz",
+          "rate": "+5%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/ja/miku/b1_r1.mp3",
+          "text": "あ…ヒントのつもりじゃなかったんだけど…。まあ、いいや。",
+          "expr": "blush",
+          "pitch": "-5Hz",
+          "rate": "+6%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/ja/miku/b1_r2.mp3",
+          "text": "…そっか。なら、私ももっと警戒しないと。",
+          "expr": "thinking",
+          "pitch": "-10Hz",
+          "rate": "+5%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/ja/miku/b1_r3.mp3",
+          "text": "…頼もしいね。ちょっとだけ、見直したかも。",
+          "expr": "happy",
+          "pitch": "-6Hz",
+          "rate": "+13%"
+        },
+        "b2": {
+          "file": "assets/voices/ja/miku/b2.mp3",
+          "text": "武将の戦法みたいに、じっくり包囲してみようかな…。",
+          "expr": "smug",
+          "pitch": "-8Hz",
+          "rate": "+8%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/ja/miku/b2_r1.mp3",
+          "text": "ふふ、面白いね。受けて立つよ。",
+          "expr": "laugh",
+          "pitch": "-4Hz",
+          "rate": "+15%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/ja/miku/b2_r2.mp3",
+          "text": "…っ。そういうこと、急に言わないで…。頭が真っ白になる…。",
+          "expr": "blush",
+          "pitch": "-5Hz",
+          "rate": "+6%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/ja/miku/b2_r3.mp3",
+          "text": "…むぅ。ロマン、わかってくれないんだ。",
+          "expr": "pout",
+          "pitch": "-6Hz",
+          "rate": "+14%"
+        },
+        "b3": {
+          "file": "assets/voices/ja/miku/b3.mp3",
+          "text": "いい一手だったよ。…あなたと勝負するの、落ち着いていて好き。",
+          "expr": "happy",
+          "pitch": "-6Hz",
+          "rate": "+13%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/ja/miku/b3_r1.mp3",
+          "text": "…そ、そう？じゃあ、次もまた付き合ってね。",
+          "expr": "blush",
+          "pitch": "-5Hz",
+          "rate": "+6%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/ja/miku/b3_r2.mp3",
+          "text": "うん。最後まで、いい対局にしよう。",
+          "expr": "neutral",
+          "pitch": "-8Hz",
+          "rate": "+10%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/ja/miku/b3_r3.mp3",
+          "text": "ふふ、油断はしてないよ。ちゃんと見てるから。",
+          "expr": "tease",
+          "pitch": "-10Hz",
+          "rate": "+8%"
+        }
+      }
+    },
+    "itsuki": {
+      "name": "Nakano Itsuki",
+      "difficulty": "Cực khó",
+      "voiceProfile": {
+        "voice": "ja-JP-NanamiNeural",
+        "pitch": "-2Hz",
+        "rate": "-3%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/ja/itsuki/greet.mp3",
+          "text": "よろしくお願いいたします。何事も、全力で取り組む主義ですので。",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "-3%"
+        },
+        "touch_1": {
+          "file": "assets/voices/ja/itsuki/touch_1.mp3",
+          "text": "ちょっ、何をするんですか！礼儀というものを…！",
+          "expr": "surprised",
+          "pitch": "+4Hz",
+          "rate": "+1%"
+        },
+        "touch_2": {
+          "file": "assets/voices/ja/itsuki/touch_2.mp3",
+          "text": "対局前の準備は万全です。さあ、始めましょうか。",
+          "expr": "thinking",
+          "pitch": "-4Hz",
+          "rate": "-8%"
+        },
+        "touch_3": {
+          "file": "assets/voices/ja/itsuki/touch_3.mp3",
+          "text": "あっ、肉まんの食べかす…ついていませんよね？",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-7%"
+        },
+        "start": {
+          "file": "assets/voices/ja/itsuki/start.mp3",
+          "text": "一手の油断も許しません。正々堂々、参りましょう！",
+          "expr": "smug",
+          "pitch": "-2Hz",
+          "rate": "-5%"
+        },
+        "win": {
+          "file": "assets/voices/ja/itsuki/win.mp3",
+          "text": "私の勝利ですね。復習をしておいて正解でした。",
+          "expr": "happy",
+          "pitch": "+0Hz",
+          "rate": "+0%"
+        },
+        "lose": {
+          "file": "assets/voices/ja/itsuki/lose.mp3",
+          "text": "くっ…お見事です。ですが、次は必ず攻略してみせます！",
+          "expr": "pout",
+          "pitch": "+0Hz",
+          "rate": "+1%"
+        },
+        "draw": {
+          "file": "assets/voices/ja/itsuki/draw.mp3",
+          "text": "引き分けですか…。互角の勝負、とても勉強になりました。",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "-3%"
+        },
+        "b1": {
+          "file": "assets/voices/ja/itsuki/b1.mp3",
+          "text": "少し読みが浅いのではありませんか？もう少し広く盤面を見てください。",
+          "expr": "thinking",
+          "pitch": "-4Hz",
+          "rate": "-8%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/ja/itsuki/b1_r1.mp3",
+          "text": "そ、そう言われると少し照れますね…。でも、手は緩めませんよ。",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-7%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/ja/itsuki/b1_r2.mp3",
+          "text": "結構です。その手、きちんと見届けさせていただきます。",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "-3%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/ja/itsuki/b1_r3.mp3",
+          "text": "む…厳しいのは、あなたの実力を認めているからです！",
+          "expr": "pout",
+          "pitch": "+0Hz",
+          "rate": "+1%"
+        },
+        "b2": {
+          "file": "assets/voices/ja/itsuki/b2.mp3",
+          "text": "ここで勝ち筋が見えました。…ちなみに、勝負の後はおやつにしませんか？",
+          "expr": "smug",
+          "pitch": "-2Hz",
+          "rate": "-5%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/ja/itsuki/b2_r1.mp3",
+          "text": "本当ですか！？いえ、コホン…とても良い提案ですね！",
+          "expr": "laugh",
+          "pitch": "+2Hz",
+          "rate": "+2%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/ja/itsuki/b2_r2.mp3",
+          "text": "なっ…食べ物のことばかり考えているわけではありませんっ！",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-7%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/ja/itsuki/b2_r3.mp3",
+          "text": "望むところです。私をそう簡単に崩せると思わないでください。",
+          "expr": "tease",
+          "pitch": "-4Hz",
+          "rate": "-5%"
+        },
+        "b3": {
+          "file": "assets/voices/ja/itsuki/b3.mp3",
+          "text": "素晴らしい粘り強さです。私とここまで渡り合えるとは…。",
+          "expr": "surprised",
+          "pitch": "+4Hz",
+          "rate": "+1%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/ja/itsuki/b3_r1.mp3",
+          "text": "あ…ありがとうございます。そう言ってもらえると、光栄です。",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-7%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/ja/itsuki/b3_r2.mp3",
+          "text": "はい！悔いのない一局にしましょう！",
+          "expr": "happy",
+          "pitch": "+0Hz",
+          "rate": "+0%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/ja/itsuki/b3_r3.mp3",
+          "text": "ご心配なく。頭を使ってもまだまだ余力はありますよ。",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "-3%"
+        }
+      }
+    },
+    "ichika": {
+      "name": "Nakano Ichika",
+      "difficulty": "Tinh ranh",
+      "voiceProfile": {
+        "voice": "ja-JP-NanamiNeural",
+        "pitch": "-14Hz",
+        "rate": "+16%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/ja/ichika/greet.mp3",
+          "text": "やっほー。お姉さんとちょっと、スリルのある勝負してみない？",
+          "expr": "tease",
+          "pitch": "-16Hz",
+          "rate": "+14%"
+        },
+        "touch_1": {
+          "file": "assets/voices/ja/ichika/touch_1.mp3",
+          "text": "あらら、積極的だねー？お姉さん、困っちゃうな。",
+          "expr": "laugh",
+          "pitch": "-10Hz",
+          "rate": "+21%"
+        },
+        "touch_2": {
+          "file": "assets/voices/ja/ichika/touch_2.mp3",
+          "text": "ふふ、私の目ばっかり見てると、大事なとこ見逃すよ？",
+          "expr": "smug",
+          "pitch": "-14Hz",
+          "rate": "+14%"
+        },
+        "touch_3": {
+          "file": "assets/voices/ja/ichika/touch_3.mp3",
+          "text": "んー？甘えたい気分？…仕方ないなぁ。",
+          "expr": "blush",
+          "pitch": "-11Hz",
+          "rate": "+12%"
+        },
+        "start": {
+          "file": "assets/voices/ja/ichika/start.mp3",
+          "text": "じゃあ始めよっか。私、結構ずる賢いから気をつけてね？",
+          "expr": "tease",
+          "pitch": "-16Hz",
+          "rate": "+14%"
+        },
+        "win": {
+          "file": "assets/voices/ja/ichika/win.mp3",
+          "text": "あはは、やっぱり引っかかったね！ごめんね、お姉さんの勝ちー。",
+          "expr": "smug",
+          "pitch": "-14Hz",
+          "rate": "+14%"
+        },
+        "lose": {
+          "file": "assets/voices/ja/ichika/lose.mp3",
+          "text": "おっ、私の仕掛け、全部見破られちゃった。完敗だなぁ。",
+          "expr": "surprised",
+          "pitch": "-8Hz",
+          "rate": "+20%"
+        },
+        "draw": {
+          "file": "assets/voices/ja/ichika/draw.mp3",
+          "text": "引き分けかぁ。次はもっとすごい罠、用意しておくね？",
+          "expr": "happy",
+          "pitch": "-12Hz",
+          "rate": "+19%"
+        },
+        "b1": {
+          "file": "assets/voices/ja/ichika/b1.mp3",
+          "text": "ねえ、さっきの私の一手、本当にそこが本命だと思う？",
+          "expr": "tease",
+          "pitch": "-16Hz",
+          "rate": "+14%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/ja/ichika/b1_r1.mp3",
+          "text": "おっ、勘が鋭いなぁ。ますます本気にしたくなっちゃう。",
+          "expr": "laugh",
+          "pitch": "-10Hz",
+          "rate": "+21%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/ja/ichika/b1_r2.mp3",
+          "text": "ふふ、真面目だねー。そういうとこ、嫌いじゃないよ。",
+          "expr": "happy",
+          "pitch": "-12Hz",
+          "rate": "+19%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/ja/ichika/b1_r3.mp3",
+          "text": "えへへ、作戦成功かな？…あ、本当は冗談だよ。",
+          "expr": "blush",
+          "pitch": "-11Hz",
+          "rate": "+12%"
+        },
+        "b2": {
+          "file": "assets/voices/ja/ichika/b2.mp3",
+          "text": "もしここで間違えたら、一気に二方向から攻めちゃうよ？",
+          "expr": "smug",
+          "pitch": "-14Hz",
+          "rate": "+14%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/ja/ichika/b2_r1.mp3",
+          "text": "あらら、バレちゃった？さすがだねー。",
+          "expr": "surprised",
+          "pitch": "-8Hz",
+          "rate": "+20%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/ja/ichika/b2_r2.mp3",
+          "text": "おー、強気だねぇ。ドキドキしてきたかも。",
+          "expr": "tease",
+          "pitch": "-16Hz",
+          "rate": "+14%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/ja/ichika/b2_r3.mp3",
+          "text": "むー、素っ気ないなぁ。じゃあ本物、見せてあげよっか。",
+          "expr": "pout",
+          "pitch": "-12Hz",
+          "rate": "+20%"
+        },
+        "b3": {
+          "file": "assets/voices/ja/ichika/b3.mp3",
+          "text": "なかなか手強いね。お姉さん、そろそろ本気出さないと危ないかも。",
+          "expr": "thinking",
+          "pitch": "-16Hz",
+          "rate": "+11%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/ja/ichika/b3_r1.mp3",
+          "text": "ふふ、そう言われると嬉しいな。じゃあ、全力でいくよ？",
+          "expr": "happy",
+          "pitch": "-12Hz",
+          "rate": "+19%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/ja/ichika/b3_r2.mp3",
+          "text": "さあ、どうかなー？最後まで油断しないほうがいいよ。",
+          "expr": "tease",
+          "pitch": "-16Hz",
+          "rate": "+14%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/ja/ichika/b3_r3.mp3",
+          "text": "あはは、いいよ。負けた方がおごり、ね？",
+          "expr": "laugh",
+          "pitch": "-10Hz",
+          "rate": "+21%"
+        }
+      }
+    }
+  },
+  "en": {
+    "player": {
+      "name": "Player (Auto-reply)",
+      "voiceProfile": {
+        "voice": "en-US-AndrewNeural",
+        "pitch": "-2Hz",
+        "rate": "+4%"
+      },
+      "lines": {
+        "yotsuba_b1_c1": {
+          "file": "assets/voices/en/player/yotsuba_b1_c1.mp3",
+          "text": "Thanks! I am going to win this seriously!"
+        },
+        "yotsuba_b1_c2": {
+          "file": "assets/voices/en/player/yotsuba_b1_c2.mp3",
+          "text": "Hey, are you cheering for the wrong side?"
+        },
+        "yotsuba_b1_c3": {
+          "file": "assets/voices/en/player/yotsuba_b1_c3.mp3",
+          "text": "Stay focused on the board, Yotsuba."
+        },
+        "yotsuba_b2_c1": {
+          "file": "assets/voices/en/player/yotsuba_b2_c1.mp3",
+          "text": "Oh, that really is impressive."
+        },
+        "yotsuba_b2_c2": {
+          "file": "assets/voices/en/player/yotsuba_b2_c2.mp3",
+          "text": "Let me check if you left any openings."
+        },
+        "yotsuba_b2_c3": {
+          "file": "assets/voices/en/player/yotsuba_b2_c3.mp3",
+          "text": "Looks like you left a corner wide open."
+        },
+        "yotsuba_b3_c1": {
+          "file": "assets/voices/en/player/yotsuba_b3_c1.mp3",
+          "text": "Not that easily! Watch this move!"
+        },
+        "yotsuba_b3_c2": {
+          "file": "assets/voices/en/player/yotsuba_b3_c2.mp3",
+          "text": "Give me just a few more seconds to think."
+        },
+        "yotsuba_b3_c3": {
+          "file": "assets/voices/en/player/yotsuba_b3_c3.mp3",
+          "text": "If you win this round, milk tea is on me."
+        },
+        "nino_b1_c1": {
+          "file": "assets/voices/en/player/nino_b1_c1.mp3",
+          "text": "I am just calculating the cleanest way to win."
+        },
+        "nino_b1_c2": {
+          "file": "assets/voices/en/player/nino_b1_c2.mp3",
+          "text": "Honestly, you were just too cute and distracted me."
+        },
+        "nino_b1_c3": {
+          "file": "assets/voices/en/player/nino_b1_c3.mp3",
+          "text": "Just watch, I am not going down that easily."
+        },
+        "nino_b2_c1": {
+          "file": "assets/voices/en/player/nino_b2_c1.mp3",
+          "text": "Then try blocking my very next move!"
+        },
+        "nino_b2_c2": {
+          "file": "assets/voices/en/player/nino_b2_c2.mp3",
+          "text": "It was just a small bait, and you bit right in."
+        },
+        "nino_b2_c3": {
+          "file": "assets/voices/en/player/nino_b2_c3.mp3",
+          "text": "Harsh phrasing, but you are actually right."
+        },
+        "nino_b3_c1": {
+          "file": "assets/voices/en/player/nino_b3_c1.mp3",
+          "text": "Getting praised by you actually feels really nice."
+        },
+        "nino_b3_c2": {
+          "file": "assets/voices/en/player/nino_b3_c2.mp3",
+          "text": "Alright, let us both give it our best."
+        },
+        "nino_b3_c3": {
+          "file": "assets/voices/en/player/nino_b3_c3.mp3",
+          "text": "You have not even seen my real strength yet."
+        },
+        "miku_b1_c1": {
+          "file": "assets/voices/en/player/miku_b1_c1.mp3",
+          "text": "Thanks for the hint, Miku. That is really thoughtful."
+        },
+        "miku_b1_c2": {
+          "file": "assets/voices/en/player/miku_b1_c2.mp3",
+          "text": "I saw it. I am actually leaving it open on purpose."
+        },
+        "miku_b1_c3": {
+          "file": "assets/voices/en/player/miku_b1_c3.mp3",
+          "text": "Do not underestimate your tutor."
+        },
+        "miku_b2_c1": {
+          "file": "assets/voices/en/player/miku_b2_c1.mp3",
+          "text": "Then I will break right out of the siege!"
+        },
+        "miku_b2_c2": {
+          "file": "assets/voices/en/player/miku_b2_c2.mp3",
+          "text": "You always look cute when you talk about history."
+        },
+        "miku_b2_c3": {
+          "file": "assets/voices/en/player/miku_b2_c3.mp3",
+          "text": "This game does not need to be that complicated."
+        },
+        "miku_b3_c1": {
+          "file": "assets/voices/en/player/miku_b3_c1.mp3",
+          "text": "I like playing with you the most too, Miku."
+        },
+        "miku_b3_c2": {
+          "file": "assets/voices/en/player/miku_b3_c2.mp3",
+          "text": "Then let us keep our focus till the end!"
+        },
+        "miku_b3_c3": {
+          "file": "assets/voices/en/player/miku_b3_c3.mp3",
+          "text": "Do not get careless or I will turn this around."
+        },
+        "itsuki_b1_c1": {
+          "file": "assets/voices/en/player/itsuki_b1_c1.mp3",
+          "text": "Spoken like an honor student. Thanks for the advice."
+        },
+        "itsuki_b1_c2": {
+          "file": "assets/voices/en/player/itsuki_b1_c2.mp3",
+          "text": "Bold words. Let me prove you wrong with the next move."
+        },
+        "itsuki_b1_c3": {
+          "file": "assets/voices/en/player/itsuki_b1_c3.mp3",
+          "text": "Aren’t you being a bit too strict, Itsuki?"
+        },
+        "itsuki_b2_c1": {
+          "file": "assets/voices/en/player/itsuki_b2_c1.mp3",
+          "text": "Deal! Win or lose, steamed buns are on the menu."
+        },
+        "itsuki_b2_c2": {
+          "file": "assets/voices/en/player/itsuki_b2_c2.mp3",
+          "text": "It is not over yet, do not get distracted by snacks!"
+        },
+        "itsuki_b2_c3": {
+          "file": "assets/voices/en/player/itsuki_b2_c3.mp3",
+          "text": "Then I had better win quickly too."
+        },
+        "itsuki_b3_c1": {
+          "file": "assets/voices/en/player/itsuki_b3_c1.mp3",
+          "text": "It is only this exciting because you are my opponent."
+        },
+        "itsuki_b3_c2": {
+          "file": "assets/voices/en/player/itsuki_b3_c2.mp3",
+          "text": "We are not done yet, let us keep going!"
+        },
+        "itsuki_b3_c3": {
+          "file": "assets/voices/en/player/itsuki_b3_c3.mp3",
+          "text": "Make sure you do not tire yourself out either."
+        },
+        "ichika_b1_c1": {
+          "file": "assets/voices/en/player/ichika_b1_c1.mp3",
+          "text": "You are just trying to distract me again, right?"
+        },
+        "ichika_b1_c2": {
+          "file": "assets/voices/en/player/ichika_b1_c2.mp3",
+          "text": "I will calmly block the most dangerous spot first."
+        },
+        "ichika_b1_c3": {
+          "file": "assets/voices/en/player/ichika_b1_c3.mp3",
+          "text": "It is hard to think with you staring right at me, Ichika."
+        },
+        "ichika_b2_c1": {
+          "file": "assets/voices/en/player/ichika_b2_c1.mp3",
+          "text": "I already spotted that double-threat trap!"
+        },
+        "ichika_b2_c2": {
+          "file": "assets/voices/en/player/ichika_b2_c2.mp3",
+          "text": "Let us see who traps whom first."
+        },
+        "ichika_b2_c3": {
+          "file": "assets/voices/en/player/ichika_b2_c3.mp3",
+          "text": "Enough bluffing, just make your move."
+        },
+        "ichika_b3_c1": {
+          "file": "assets/voices/en/player/ichika_b3_c1.mp3",
+          "text": "I am looking forward to seeing your real strength, Ichika."
+        },
+        "ichika_b3_c2": {
+          "file": "assets/voices/en/player/ichika_b3_c2.mp3",
+          "text": "So does that mean I am actually in the lead?"
+        },
+        "ichika_b3_c3": {
+          "file": "assets/voices/en/player/ichika_b3_c3.mp3",
+          "text": "Do not forget you owe me coffee if I win this."
+        }
+      }
+    },
+    "yotsuba": {
+      "name": "Nakano Yotsuba",
+      "difficulty": "Dễ",
+      "voiceProfile": {
+        "voice": "en-US-AnaNeural",
+        "pitch": "+6Hz",
+        "rate": "+10%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/en/yotsuba/greet.mp3",
+          "text": "Hey there! Let us play with full energy today!",
+          "expr": "happy",
+          "pitch": "+8Hz",
+          "rate": "+13%"
+        },
+        "touch_1": {
+          "file": "assets/voices/en/yotsuba/touch_1.mp3",
+          "text": "Ehehe, that tickles! Want to go for another match?",
+          "expr": "laugh",
+          "pitch": "+10Hz",
+          "rate": "+15%"
+        },
+        "touch_2": {
+          "file": "assets/voices/en/yotsuba/touch_2.mp3",
+          "text": "Oh! Is my ribbon crooked or anything?",
+          "expr": "surprised",
+          "pitch": "+12Hz",
+          "rate": "+14%"
+        },
+        "touch_3": {
+          "file": "assets/voices/en/yotsuba/touch_3.mp3",
+          "text": "Whoa, thanks for the headpat! My motivation is at one hundred percent!",
+          "expr": "blush",
+          "pitch": "+9Hz",
+          "rate": "+6%"
+        },
+        "start": {
+          "file": "assets/voices/en/yotsuba/start.mp3",
+          "text": "Alright, here I go! No holding back... probably!",
+          "expr": "laugh",
+          "pitch": "+10Hz",
+          "rate": "+15%"
+        },
+        "win": {
+          "file": "assets/voices/en/yotsuba/win.mp3",
+          "text": "Yay! I won! Ehehe, pretty awesome, right?",
+          "expr": "smug",
+          "pitch": "+6Hz",
+          "rate": "+8%"
+        },
+        "lose": {
+          "file": "assets/voices/en/yotsuba/lose.mp3",
+          "text": "Aww, I lost! Still, that was super fun!",
+          "expr": "sad",
+          "pitch": "+1Hz",
+          "rate": "+2%"
+        },
+        "draw": {
+          "file": "assets/voices/en/yotsuba/draw.mp3",
+          "text": "It is a draw! That means we both tried our very best!",
+          "expr": "happy",
+          "pitch": "+8Hz",
+          "rate": "+13%"
+        },
+        "b1": {
+          "file": "assets/voices/en/yotsuba/b1.mp3",
+          "text": "Ooh, looking great! Keep it up!",
+          "expr": "happy",
+          "pitch": "+8Hz",
+          "rate": "+13%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/en/yotsuba/b1_r1.mp3",
+          "text": "Yeah! That is the spirit! I will not lose either!",
+          "expr": "laugh",
+          "pitch": "+10Hz",
+          "rate": "+15%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/en/yotsuba/b1_r2.mp3",
+          "text": "Oops, you are right! Ehehe, I cheered by habit!",
+          "expr": "blush",
+          "pitch": "+9Hz",
+          "rate": "+6%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/en/yotsuba/b1_r3.mp3",
+          "text": "Hey, I am watching closely! Here comes my next move!",
+          "expr": "pout",
+          "pitch": "+8Hz",
+          "rate": "+14%"
+        },
+        "b2": {
+          "file": "assets/voices/en/yotsuba/b2.mp3",
+          "text": "Hehe, I am actually pretty confident about that move!",
+          "expr": "smug",
+          "pitch": "+6Hz",
+          "rate": "+8%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/en/yotsuba/b2_r1.mp3",
+          "text": "Right? You can praise me even more, you know!",
+          "expr": "laugh",
+          "pitch": "+10Hz",
+          "rate": "+15%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/en/yotsuba/b2_r2.mp3",
+          "text": "Wait, do not stare at it so closely!",
+          "expr": "surprised",
+          "pitch": "+12Hz",
+          "rate": "+14%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/en/yotsuba/b2_r3.mp3",
+          "text": "Oh... you are right, I might have messed up!",
+          "expr": "sad",
+          "pitch": "+1Hz",
+          "rate": "+2%"
+        },
+        "b3": {
+          "file": "assets/voices/en/yotsuba/b3.mp3",
+          "text": "Hey hey, done thinking yet? I might win right now!",
+          "expr": "tease",
+          "pitch": "+4Hz",
+          "rate": "+8%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/en/yotsuba/b3_r1.mp3",
+          "text": "Whoa, so cool! Then I will go all out too!",
+          "expr": "happy",
+          "pitch": "+8Hz",
+          "rate": "+13%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/en/yotsuba/b3_r2.mp3",
+          "text": "Sure sure, take all the time you need!",
+          "expr": "neutral",
+          "pitch": "+6Hz",
+          "rate": "+10%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/en/yotsuba/b3_r3.mp3",
+          "text": "Really?! Then I am definitely going to win! Yay!",
+          "expr": "laugh",
+          "pitch": "+10Hz",
+          "rate": "+15%"
+        }
+      }
+    },
+    "nino": {
+      "name": "Nakano Nino",
+      "difficulty": "Trung bình",
+      "voiceProfile": {
+        "voice": "en-US-AriaNeural",
+        "pitch": "+4Hz",
+        "rate": "+22%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/en/nino/greet.mp3",
+          "text": "Hmph, challenging me? You have got some nerve.",
+          "expr": "smug",
+          "pitch": "+4Hz",
+          "rate": "+20%"
+        },
+        "touch_1": {
+          "file": "assets/voices/en/nino/touch_1.mp3",
+          "text": "Hey! Do not just tap me out of nowhere! I might get the wrong idea!",
+          "expr": "blush",
+          "pitch": "+7Hz",
+          "rate": "+18%"
+        },
+        "touch_2": {
+          "file": "assets/voices/en/nino/touch_2.mp3",
+          "text": "What is it? If you need something, just say it plainly.",
+          "expr": "pout",
+          "pitch": "+6Hz",
+          "rate": "+26%"
+        },
+        "touch_3": {
+          "file": "assets/voices/en/nino/touch_3.mp3",
+          "text": "Well... since it is you, I guess I do not mind playing along.",
+          "expr": "happy",
+          "pitch": "+6Hz",
+          "rate": "+25%"
+        },
+        "start": {
+          "file": "assets/voices/en/nino/start.mp3",
+          "text": "I am not going easy on you, so get ready!",
+          "expr": "smug",
+          "pitch": "+4Hz",
+          "rate": "+20%"
+        },
+        "win": {
+          "file": "assets/voices/en/nino/win.mp3",
+          "text": "See? Totally expected! Go practice a bit more!",
+          "expr": "laugh",
+          "pitch": "+8Hz",
+          "rate": "+27%"
+        },
+        "lose": {
+          "file": "assets/voices/en/nino/lose.mp3",
+          "text": "No way... I actually lost?! Next time I am definitely beating you!",
+          "expr": "pout",
+          "pitch": "+6Hz",
+          "rate": "+26%"
+        },
+        "draw": {
+          "file": "assets/voices/en/nino/draw.mp3",
+          "text": "Tch, a tie? Fine... I will acknowledge you this time.",
+          "expr": "thinking",
+          "pitch": "+2Hz",
+          "rate": "+17%"
+        },
+        "b1": {
+          "file": "assets/voices/en/nino/b1.mp3",
+          "text": "Oh, your hand stopped moving? Ready to give up already?",
+          "expr": "tease",
+          "pitch": "+2Hz",
+          "rate": "+20%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/en/nino/b1_r1.mp3",
+          "text": "Oh, big talk! Let me see you prove it then!",
+          "expr": "smug",
+          "pitch": "+4Hz",
+          "rate": "+20%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/en/nino/b1_r2.mp3",
+          "text": "W-What?! Do not suddenly say stuff like that, dummy!",
+          "expr": "blush",
+          "pitch": "+7Hz",
+          "rate": "+18%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/en/nino/b1_r3.mp3",
+          "text": "Now you are talking. I hate half-hearted matches.",
+          "expr": "neutral",
+          "pitch": "+4Hz",
+          "rate": "+22%"
+        },
+        "b2": {
+          "file": "assets/voices/en/nino/b2.mp3",
+          "text": "Your last move was totally obvious. Put more twist into it!",
+          "expr": "smug",
+          "pitch": "+4Hz",
+          "rate": "+20%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/en/nino/b2_r1.mp3",
+          "text": "Bring it on! Just do not regret it!",
+          "expr": "happy",
+          "pitch": "+6Hz",
+          "rate": "+25%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/en/nino/b2_r2.mp3",
+          "text": "What?! No way, I actually fell for that?!",
+          "expr": "surprised",
+          "pitch": "+10Hz",
+          "rate": "+26%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/en/nino/b2_r3.mp3",
+          "text": "I-It is not like I said it to be mean... just be careful next time.",
+          "expr": "blush",
+          "pitch": "+7Hz",
+          "rate": "+18%"
+        },
+        "b3": {
+          "file": "assets/voices/en/nino/b3.mp3",
+          "text": "W-Well... you are surprisingly decent. I respect you a little more.",
+          "expr": "blush",
+          "pitch": "+7Hz",
+          "rate": "+18%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/en/nino/b3_r1.mp3",
+          "text": "I-I was not praising you! Just stating a fact!",
+          "expr": "blush",
+          "pitch": "+7Hz",
+          "rate": "+18%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/en/nino/b3_r2.mp3",
+          "text": "Deal. If you win, I might even brew you some tea.",
+          "expr": "happy",
+          "pitch": "+6Hz",
+          "rate": "+25%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/en/nino/b3_r3.mp3",
+          "text": "So annoying! I am going to crush that confidence right now!",
+          "expr": "pout",
+          "pitch": "+6Hz",
+          "rate": "+26%"
+        }
+      }
+    },
+    "miku": {
+      "name": "Nakano Miku",
+      "difficulty": "Khó",
+      "voiceProfile": {
+        "voice": "en-US-JennyNeural",
+        "pitch": "-6Hz",
+        "rate": "+10%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/en/miku/greet.mp3",
+          "text": "...Nice to play with you. I really like strategy games like this.",
+          "expr": "neutral",
+          "pitch": "-6Hz",
+          "rate": "+10%"
+        },
+        "touch_1": {
+          "file": "assets/voices/en/miku/touch_1.mp3",
+          "text": "...Oh. You startled me tapping so suddenly...",
+          "expr": "surprised",
+          "pitch": "+0Hz",
+          "rate": "+14%"
+        },
+        "touch_2": {
+          "file": "assets/voices/en/miku/touch_2.mp3",
+          "text": "Curious about my headphones? ...I can let you borrow them for a bit.",
+          "expr": "blush",
+          "pitch": "-3Hz",
+          "rate": "+6%"
+        },
+        "touch_3": {
+          "file": "assets/voices/en/miku/touch_3.mp3",
+          "text": "Mm... I am staying focused, so do not worry.",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+13%"
+        },
+        "start": {
+          "file": "assets/voices/en/miku/start.mp3",
+          "text": "Let us think calmly. ...Can you break through my formation?",
+          "expr": "thinking",
+          "pitch": "-8Hz",
+          "rate": "+5%"
+        },
+        "win": {
+          "file": "assets/voices/en/miku/win.mp3",
+          "text": "...I won. Just like the strategy predicted. Ehehe.",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+13%"
+        },
+        "lose": {
+          "file": "assets/voices/en/miku/lose.mp3",
+          "text": "...I lost. That read of yours was really impressive.",
+          "expr": "sad",
+          "pitch": "-11Hz",
+          "rate": "+2%"
+        },
+        "draw": {
+          "file": "assets/voices/en/miku/draw.mp3",
+          "text": "A draw... That was a great match. I want to play again.",
+          "expr": "neutral",
+          "pitch": "-6Hz",
+          "rate": "+10%"
+        },
+        "b1": {
+          "file": "assets/voices/en/miku/b1.mp3",
+          "text": "...If you defend over there, this side opens up. Did you notice?",
+          "expr": "thinking",
+          "pitch": "-8Hz",
+          "rate": "+5%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/en/miku/b1_r1.mp3",
+          "text": "Oh... I did not mean to give a hint... Well, it is fine.",
+          "expr": "blush",
+          "pitch": "-3Hz",
+          "rate": "+6%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/en/miku/b1_r2.mp3",
+          "text": "...I see. Then I need to be even more cautious.",
+          "expr": "thinking",
+          "pitch": "-8Hz",
+          "rate": "+5%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/en/miku/b1_r3.mp3",
+          "text": "...How dependable. Maybe I see you in a slightly better light.",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+13%"
+        },
+        "b2": {
+          "file": "assets/voices/en/miku/b2.mp3",
+          "text": "Maybe I will surround you slowly, like an old samurai tactic...",
+          "expr": "smug",
+          "pitch": "-6Hz",
+          "rate": "+8%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/en/miku/b2_r1.mp3",
+          "text": "Fufu, interesting. I accept the challenge.",
+          "expr": "laugh",
+          "pitch": "-2Hz",
+          "rate": "+15%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/en/miku/b2_r2.mp3",
+          "text": "...Please do not say things like that so suddenly... My mind went blank...",
+          "expr": "blush",
+          "pitch": "-3Hz",
+          "rate": "+6%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/en/miku/b2_r3.mp3",
+          "text": "...Hmph. You really do not get the romance of strategy.",
+          "expr": "pout",
+          "pitch": "-4Hz",
+          "rate": "+14%"
+        },
+        "b3": {
+          "file": "assets/voices/en/miku/b3.mp3",
+          "text": "That was a good move. ...I like how peaceful it feels playing with you.",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+13%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/en/miku/b3_r1.mp3",
+          "text": "...R-Really? Then please play with me again next time.",
+          "expr": "blush",
+          "pitch": "-3Hz",
+          "rate": "+6%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/en/miku/b3_r2.mp3",
+          "text": "Yeah. Let us make this a great match all the way through.",
+          "expr": "neutral",
+          "pitch": "-6Hz",
+          "rate": "+10%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/en/miku/b3_r3.mp3",
+          "text": "Fufu, I am not careless. I am watching closely.",
+          "expr": "tease",
+          "pitch": "-8Hz",
+          "rate": "+8%"
+        }
+      }
+    },
+    "itsuki": {
+      "name": "Nakano Itsuki",
+      "difficulty": "Cực khó",
+      "voiceProfile": {
+        "voice": "en-US-AvaNeural",
+        "pitch": "-2Hz",
+        "rate": "+0%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/en/itsuki/greet.mp3",
+          "text": "Let us have a fair match. I believe in giving everything my full effort.",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "+0%"
+        },
+        "touch_1": {
+          "file": "assets/voices/en/itsuki/touch_1.mp3",
+          "text": "Hey! What do you think you are doing? Have some manners!",
+          "expr": "surprised",
+          "pitch": "+4Hz",
+          "rate": "+4%"
+        },
+        "touch_2": {
+          "file": "assets/voices/en/itsuki/touch_2.mp3",
+          "text": "My preparation is complete. Shall we begin?",
+          "expr": "thinking",
+          "pitch": "-4Hz",
+          "rate": "-5%"
+        },
+        "touch_3": {
+          "file": "assets/voices/en/itsuki/touch_3.mp3",
+          "text": "Oh! There are no meat bun crumbs on my cheek... right?",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-4%"
+        },
+        "start": {
+          "file": "assets/voices/en/itsuki/start.mp3",
+          "text": "I will not allow a single careless move. Let us compete fairly!",
+          "expr": "smug",
+          "pitch": "-2Hz",
+          "rate": "-2%"
+        },
+        "win": {
+          "file": "assets/voices/en/itsuki/win.mp3",
+          "text": "Victory is mine. Reviewing my notes beforehand really paid off.",
+          "expr": "happy",
+          "pitch": "+0Hz",
+          "rate": "+3%"
+        },
+        "lose": {
+          "file": "assets/voices/en/itsuki/lose.mp3",
+          "text": "Ugh... well played. Still, I will surely crack your strategy next time!",
+          "expr": "pout",
+          "pitch": "+0Hz",
+          "rate": "+4%"
+        },
+        "draw": {
+          "file": "assets/voices/en/itsuki/draw.mp3",
+          "text": "A draw... What an evenly matched game. I learned a lot from this.",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "+0%"
+        },
+        "b1": {
+          "file": "assets/voices/en/itsuki/b1.mp3",
+          "text": "Is your reading not a bit shallow? Try looking across the whole board.",
+          "expr": "thinking",
+          "pitch": "-4Hz",
+          "rate": "-5%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/en/itsuki/b1_r1.mp3",
+          "text": "Hearing that makes me a little embarrassed... Still, I will not hold back.",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-4%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/en/itsuki/b1_r2.mp3",
+          "text": "Very well. I will observe that move carefully.",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "+0%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/en/itsuki/b1_r3.mp3",
+          "text": "Hmph... I am only strict because I acknowledge your skill!",
+          "expr": "pout",
+          "pitch": "+0Hz",
+          "rate": "+4%"
+        },
+        "b2": {
+          "file": "assets/voices/en/itsuki/b2.mp3",
+          "text": "I can see the winning line now. ...By the way, shall we grab snacks after?",
+          "expr": "smug",
+          "pitch": "-2Hz",
+          "rate": "-2%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/en/itsuki/b2_r1.mp3",
+          "text": "Really?! I mean, ahem... that is a very sensible proposal!",
+          "expr": "laugh",
+          "pitch": "+2Hz",
+          "rate": "+5%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/en/itsuki/b2_r2.mp3",
+          "text": "Wh-I am not only thinking about food!",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-4%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/en/itsuki/b2_r3.mp3",
+          "text": "Gladly. Do not think you can break through me that easily.",
+          "expr": "tease",
+          "pitch": "-4Hz",
+          "rate": "-2%"
+        },
+        "b3": {
+          "file": "assets/voices/en/itsuki/b3.mp3",
+          "text": "Remarkable persistence. I did not expect you to hold out this far...",
+          "expr": "surprised",
+          "pitch": "+4Hz",
+          "rate": "+4%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/en/itsuki/b3_r1.mp3",
+          "text": "Th-Thank you. Hearing you say that is an honor.",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-4%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/en/itsuki/b3_r2.mp3",
+          "text": "Yes! Let us make this a match with no regrets!",
+          "expr": "happy",
+          "pitch": "+0Hz",
+          "rate": "+3%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/en/itsuki/b3_r3.mp3",
+          "text": "Do not worry. Even after thinking hard, I still have plenty of energy.",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "+0%"
+        }
+      }
+    },
+    "ichika": {
+      "name": "Nakano Ichika",
+      "difficulty": "Tinh ranh",
+      "voiceProfile": {
+        "voice": "en-US-JennyNeural",
+        "pitch": "-10Hz",
+        "rate": "+16%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/en/ichika/greet.mp3",
+          "text": "Hey there. Want a thrilling little match with your older sister?",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "touch_1": {
+          "file": "assets/voices/en/ichika/touch_1.mp3",
+          "text": "Oh my, feeling bold today? You are making me blush.",
+          "expr": "laugh",
+          "pitch": "-6Hz",
+          "rate": "+21%"
+        },
+        "touch_2": {
+          "file": "assets/voices/en/ichika/touch_2.mp3",
+          "text": "Fufu, if you keep staring at my eyes, you will miss the key move.",
+          "expr": "smug",
+          "pitch": "-10Hz",
+          "rate": "+14%"
+        },
+        "touch_3": {
+          "file": "assets/voices/en/ichika/touch_3.mp3",
+          "text": "Hmm? Feeling clingy? ...I suppose I cannot say no.",
+          "expr": "blush",
+          "pitch": "-7Hz",
+          "rate": "+12%"
+        },
+        "start": {
+          "file": "assets/voices/en/ichika/start.mp3",
+          "text": "Shall we start? I play pretty sly, so stay sharp.",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "win": {
+          "file": "assets/voices/en/ichika/win.mp3",
+          "text": "Ahaha, knew you would fall for it! Sorry, I win this round.",
+          "expr": "smug",
+          "pitch": "-10Hz",
+          "rate": "+14%"
+        },
+        "lose": {
+          "file": "assets/voices/en/ichika/lose.mp3",
+          "text": "Whoa, you saw right through every trap. Total defeat for me.",
+          "expr": "surprised",
+          "pitch": "-4Hz",
+          "rate": "+20%"
+        },
+        "draw": {
+          "file": "assets/voices/en/ichika/draw.mp3",
+          "text": "A draw, huh? Next time I will prepare an even trickier trap.",
+          "expr": "happy",
+          "pitch": "-8Hz",
+          "rate": "+19%"
+        },
+        "b1": {
+          "file": "assets/voices/en/ichika/b1.mp3",
+          "text": "Hey, do you really think my last move was my actual target?",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/en/ichika/b1_r1.mp3",
+          "text": "Ooh, sharp instincts! Now I really want to play seriously.",
+          "expr": "laugh",
+          "pitch": "-6Hz",
+          "rate": "+21%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/en/ichika/b1_r2.mp3",
+          "text": "Fufu, so diligent. I actually like that side of you.",
+          "expr": "happy",
+          "pitch": "-8Hz",
+          "rate": "+19%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/en/ichika/b1_r3.mp3",
+          "text": "Ehehe, mission accomplished? ...Just kidding.",
+          "expr": "blush",
+          "pitch": "-7Hz",
+          "rate": "+12%"
+        },
+        "b2": {
+          "file": "assets/voices/en/ichika/b2.mp3",
+          "text": "If you slip up here, I will strike from two directions at once.",
+          "expr": "smug",
+          "pitch": "-10Hz",
+          "rate": "+14%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/en/ichika/b2_r1.mp3",
+          "text": "Oops, busted already? Nice eye as always.",
+          "expr": "surprised",
+          "pitch": "-4Hz",
+          "rate": "+20%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/en/ichika/b2_r2.mp3",
+          "text": "Ooh, confident! Now my heart is racing a little.",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/en/ichika/b2_r3.mp3",
+          "text": "Hmph, so cold. Alright, I will show you the real move.",
+          "expr": "pout",
+          "pitch": "-8Hz",
+          "rate": "+20%"
+        },
+        "b3": {
+          "file": "assets/voices/en/ichika/b3.mp3",
+          "text": "Pretty tough! I might be in trouble if I do not get serious soon.",
+          "expr": "thinking",
+          "pitch": "-12Hz",
+          "rate": "+11%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/en/ichika/b3_r1.mp3",
+          "text": "Fufu, hearing that makes me happy. Here comes my full power!",
+          "expr": "happy",
+          "pitch": "-8Hz",
+          "rate": "+19%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/en/ichika/b3_r2.mp3",
+          "text": "Who knows? Better not relax until the very last move.",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/en/ichika/b3_r3.mp3",
+          "text": "Ahaha, deal. Loser buys coffee, okay?",
+          "expr": "laugh",
+          "pitch": "-6Hz",
+          "rate": "+21%"
+        }
+      }
+    }
+  },
+  "vi": {
+    "player": {
+      "name": "Player (Auto-reply)",
+      "voiceProfile": {
+        "voice": "vi-VN-NamMinhNeural",
+        "pitch": "-2Hz",
+        "rate": "+4%"
+      },
+      "lines": {
+        "yotsuba_b1_c1": {
+          "file": "assets/voices/vi/player/yotsuba_b1_c1.mp3",
+          "text": "Cảm ơn, tớ sẽ thắng nghiêm túc!"
+        },
+        "yotsuba_b1_c2": {
+          "file": "assets/voices/vi/player/yotsuba_b1_c2.mp3",
+          "text": "Cậu đang cổ vũ nhầm phe kìa."
+        },
+        "yotsuba_b1_c3": {
+          "file": "assets/voices/vi/player/yotsuba_b1_c3.mp3",
+          "text": "Tập trung nhìn bàn cờ đi Yotsuba."
+        },
+        "yotsuba_b2_c1": {
+          "file": "assets/voices/vi/player/yotsuba_b2_c1.mp3",
+          "text": "Ồ, đáng gờm thật đấy."
+        },
+        "yotsuba_b2_c2": {
+          "file": "assets/voices/vi/player/yotsuba_b2_c2.mp3",
+          "text": "Để tớ kiểm tra xem có sơ hở không."
+        },
+        "yotsuba_b2_c3": {
+          "file": "assets/voices/vi/player/yotsuba_b2_c3.mp3",
+          "text": "Chắc cậu sắp để lộ góc trống rồi."
+        },
+        "yotsuba_b3_c1": {
+          "file": "assets/voices/vi/player/yotsuba_b3_c1.mp3",
+          "text": "Không dễ thế đâu, coi đây!"
+        },
+        "yotsuba_b3_c2": {
+          "file": "assets/voices/vi/player/yotsuba_b3_c2.mp3",
+          "text": "Cho tớ thêm vài giây suy nghĩ nhé."
+        },
+        "yotsuba_b3_c3": {
+          "file": "assets/voices/vi/player/yotsuba_b3_c3.mp3",
+          "text": "Ván này thắng tớ đãi trà sữa."
+        },
+        "nino_b1_c1": {
+          "file": "assets/voices/vi/player/nino_b1_c1.mp3",
+          "text": "Đang tính đường thắng gọn thôi."
+        },
+        "nino_b1_c2": {
+          "file": "assets/voices/vi/player/nino_b1_c2.mp3",
+          "text": "Thật ra tại Nino dễ thương nên phân tâm."
+        },
+        "nino_b1_c3": {
+          "file": "assets/voices/vi/player/nino_b1_c3.mp3",
+          "text": "Đợi đấy, tôi không thua dễ vậy đâu."
+        },
+        "nino_b2_c1": {
+          "file": "assets/voices/vi/player/nino_b2_c1.mp3",
+          "text": "Vậy Nino đỡ thử nước tiếp theo xem!"
+        },
+        "nino_b2_c2": {
+          "file": "assets/voices/vi/player/nino_b2_c2.mp3",
+          "text": "Chỉ là bẫy nhỏ thôi, ai ngờ cậu cắn thật."
+        },
+        "nino_b2_c3": {
+          "file": "assets/voices/vi/player/nino_b2_c3.mp3",
+          "text": "Cậu nói hơi gắt nhưng đúng thật."
+        },
+        "nino_b3_c1": {
+          "file": "assets/voices/vi/player/nino_b3_c1.mp3",
+          "text": "Nghe Nino khen thích thật đấy."
+        },
+        "nino_b3_c2": {
+          "file": "assets/voices/vi/player/nino_b3_c2.mp3",
+          "text": "Vậy cố gắng đấu hết mình nhé."
+        },
+        "nino_b3_c3": {
+          "file": "assets/voices/vi/player/nino_b3_c3.mp3",
+          "text": "Chưa thấy hết sức của tôi đâu."
+        },
+        "miku_b1_c1": {
+          "file": "assets/voices/vi/player/miku_b1_c1.mp3",
+          "text": "Cảm ơn gợi ý nhé, Miku chu đáo quá."
+        },
+        "miku_b1_c2": {
+          "file": "assets/voices/vi/player/miku_b1_c2.mp3",
+          "text": "Tớ nhìn thấy rồi, đang cố tình đấy."
+        },
+        "miku_b1_c3": {
+          "file": "assets/voices/vi/player/miku_b1_c3.mp3",
+          "text": "Đừng đánh giá thấp gia sư chứ."
+        },
+        "miku_b2_c1": {
+          "file": "assets/voices/vi/player/miku_b2_c1.mp3",
+          "text": "Tớ sẽ dùng kế phá vây!"
+        },
+        "miku_b2_c2": {
+          "file": "assets/voices/vi/player/miku_b2_c2.mp3",
+          "text": "Miku say mê lịch sử lúc nào cũng đáng yêu."
+        },
+        "miku_b2_c3": {
+          "file": "assets/voices/vi/player/miku_b2_c3.mp3",
+          "text": "Trò này không cần dài dòng thế đâu."
+        },
+        "miku_b3_c1": {
+          "file": "assets/voices/vi/player/miku_b3_c1.mp3",
+          "text": "Tớ cũng thích chơi cờ với Miku nhất."
+        },
+        "miku_b3_c2": {
+          "file": "assets/voices/vi/player/miku_b3_c2.mp3",
+          "text": "Vậy tiếp tục tập trung nhé!"
+        },
+        "miku_b3_c3": {
+          "file": "assets/voices/vi/player/miku_b3_c3.mp3",
+          "text": "Đừng chủ quan kẻo thua ngược đấy."
+        },
+        "itsuki_b1_c1": {
+          "file": "assets/voices/vi/player/itsuki_b1_c1.mp3",
+          "text": "Đúng kiểu học sinh gương mẫu, cảm ơn nhé."
+        },
+        "itsuki_b1_c2": {
+          "file": "assets/voices/vi/player/itsuki_b1_c2.mp3",
+          "text": "Nói hay lắm, để tôi chứng minh ngược lại."
+        },
+        "itsuki_b1_c3": {
+          "file": "assets/voices/vi/player/itsuki_b1_c3.mp3",
+          "text": "Itsuki nghiêm khắc quá đấy."
+        },
+        "itsuki_b2_c1": {
+          "file": "assets/voices/vi/player/itsuki_b2_c1.mp3",
+          "text": "Đồng ý! Thắng hay thua cũng ăn bánh bao."
+        },
+        "itsuki_b2_c2": {
+          "file": "assets/voices/vi/player/itsuki_b2_c2.mp3",
+          "text": "Chưa chắc đâu, đừng vội nghĩ tới đồ ăn!"
+        },
+        "itsuki_b2_c3": {
+          "file": "assets/voices/vi/player/itsuki_b2_c3.mp3",
+          "text": "Thế thì tôi phải thắng nhanh thôi."
+        },
+        "itsuki_b3_c1": {
+          "file": "assets/voices/vi/player/itsuki_b3_c1.mp3",
+          "text": "Cũng nhờ đối thủ là Itsuki nên mới hào hứng."
+        },
+        "itsuki_b3_c2": {
+          "file": "assets/voices/vi/player/itsuki_b3_c2.mp3",
+          "text": "Vẫn còn chưa hết đâu, tiếp tục nào!"
+        },
+        "itsuki_b3_c3": {
+          "file": "assets/voices/vi/player/itsuki_b3_c3.mp3",
+          "text": "Cậu cũng đừng kiệt sức đấy."
+        },
+        "ichika_b1_c1": {
+          "file": "assets/voices/vi/player/ichika_b1_c1.mp3",
+          "text": "Chị lại định đánh lạc hướng tôi chứ gì."
+        },
+        "ichika_b1_c2": {
+          "file": "assets/voices/vi/player/ichika_b1_c2.mp3",
+          "text": "Tôi cứ bình tĩnh chặn chỗ nguy hiểm nhất."
+        },
+        "ichika_b1_c3": {
+          "file": "assets/voices/vi/player/ichika_b1_c3.mp3",
+          "text": "Bị Ichika nhìn chằm chằm khó nghĩ quá."
+        },
+        "ichika_b2_c1": {
+          "file": "assets/voices/vi/player/ichika_b2_c1.mp3",
+          "text": "Tôi thấy cái bẫy nước đôi đó rồi!"
+        },
+        "ichika_b2_c2": {
+          "file": "assets/voices/vi/player/ichika_b2_c2.mp3",
+          "text": "Để xem ai gài bẫy ai trước."
+        },
+        "ichika_b2_c3": {
+          "file": "assets/voices/vi/player/ichika_b2_c3.mp3",
+          "text": "Đừng dọa suông nữa, đánh đi chị cả."
+        },
+        "ichika_b3_c1": {
+          "file": "assets/voices/vi/player/ichika_b3_c1.mp3",
+          "text": "Rất mong được thấy thực lực thật của Ichika."
+        },
+        "ichika_b3_c2": {
+          "file": "assets/voices/vi/player/ichika_b3_c2.mp3",
+          "text": "Vậy là tôi đang dẫn trước rồi à?"
+        },
+        "ichika_b3_c3": {
+          "file": "assets/voices/vi/player/ichika_b3_c3.mp3",
+          "text": "Thắng xong chị đừng trốn khao cà phê đấy."
+        }
+      }
+    },
+    "yotsuba": {
+      "name": "Nakano Yotsuba",
+      "difficulty": "Dễ",
+      "voiceProfile": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "pitch": "+18Hz",
+        "rate": "+12%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/vi/yotsuba/greet.mp3",
+          "text": "Xin chào~! Hôm nay cùng đấu thật sung sức nhé!",
+          "expr": "happy",
+          "pitch": "+20Hz",
+          "rate": "+15%"
+        },
+        "touch_1": {
+          "file": "assets/voices/vi/yotsuba/touch_1.mp3",
+          "text": "Ehehe, nhột quá đi~! Đấu thêm ván nữa không?",
+          "expr": "laugh",
+          "pitch": "+22Hz",
+          "rate": "+17%"
+        },
+        "touch_2": {
+          "file": "assets/voices/vi/yotsuba/touch_2.mp3",
+          "text": "Á! Dải ruy-băng của tớ có bị lệch không vậy?",
+          "expr": "surprised",
+          "pitch": "+24Hz",
+          "rate": "+16%"
+        },
+        "touch_3": {
+          "file": "assets/voices/vi/yotsuba/touch_3.mp3",
+          "text": "Woa, cảm ơn đã xoa đầu nhé! Động lực tăng gấp trăm lần luôn!",
+          "expr": "blush",
+          "pitch": "+21Hz",
+          "rate": "+8%"
+        },
+        "start": {
+          "file": "assets/voices/vi/yotsuba/start.mp3",
+          "text": "Được rồi, lên nào! Không nương tay đâu… chắc vậy!",
+          "expr": "laugh",
+          "pitch": "+22Hz",
+          "rate": "+17%"
+        },
+        "win": {
+          "file": "assets/voices/vi/yotsuba/win.mp3",
+          "text": "Yeahh! Tớ thắng rồi! Ehehe, giỏi không nào!",
+          "expr": "smug",
+          "pitch": "+18Hz",
+          "rate": "+10%"
+        },
+        "lose": {
+          "file": "assets/voices/vi/yotsuba/lose.mp3",
+          "text": "Oa, thua mất rồi! Nhưng mà vui cực kỳ luôn!",
+          "expr": "sad",
+          "pitch": "+13Hz",
+          "rate": "+4%"
+        },
+        "draw": {
+          "file": "assets/voices/vi/yotsuba/draw.mp3",
+          "text": "Hòa rồi nè! Vậy là cả hai đều cố gắng hết sức rồi!",
+          "expr": "happy",
+          "pitch": "+20Hz",
+          "rate": "+15%"
+        },
+        "b1": {
+          "file": "assets/voices/vi/yotsuba/b1.mp3",
+          "text": "Ồ, đánh hay lắm đấy! Cứ thế cố lên nhé!",
+          "expr": "happy",
+          "pitch": "+20Hz",
+          "rate": "+15%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/vi/yotsuba/b1_r1.mp3",
+          "text": "Ừm ừm! Tinh thần phải thế chứ! Tớ cũng không chịu thua đâu!",
+          "expr": "laugh",
+          "pitch": "+22Hz",
+          "rate": "+17%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/vi/yotsuba/b1_r2.mp3",
+          "text": "Á, đúng rồi nhỉ! Ehehe, tớ quen miệng cổ vũ mất!",
+          "expr": "blush",
+          "pitch": "+21Hz",
+          "rate": "+8%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/vi/yotsuba/b1_r3.mp3",
+          "text": "Ưm, tớ đang nhìn kỹ lắm đó! Nè, đi tiếp đây!",
+          "expr": "pout",
+          "pitch": "+20Hz",
+          "rate": "+16%"
+        },
+        "b2": {
+          "file": "assets/voices/vi/yotsuba/b2.mp3",
+          "text": "Hừm hừm, nước vừa rồi tớ hơi bị tự tin luôn đó!",
+          "expr": "smug",
+          "pitch": "+18Hz",
+          "rate": "+10%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/vi/yotsuba/b2_r1.mp3",
+          "text": "Đúng không đúng không? Khen thêm nữa cũng được đó!",
+          "expr": "laugh",
+          "pitch": "+22Hz",
+          "rate": "+17%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/vi/yotsuba/b2_r2.mp3",
+          "text": "Ơ, đừng nhìn chằm chằm vậy mà!",
+          "expr": "surprised",
+          "pitch": "+24Hz",
+          "rate": "+16%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/vi/yotsuba/b2_r3.mp3",
+          "text": "Á… đúng thật, chắc tớ lỡ tay mất rồi…!",
+          "expr": "sad",
+          "pitch": "+13Hz",
+          "rate": "+4%"
+        },
+        "b3": {
+          "file": "assets/voices/vi/yotsuba/b3.mp3",
+          "text": "Này này, nghĩ xong chưa? Tớ sắp thắng tới nơi rồi đó!",
+          "expr": "tease",
+          "pitch": "+16Hz",
+          "rate": "+10%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/vi/yotsuba/b3_r1.mp3",
+          "text": "Kyaa, ngầu quá! Vậy tớ cũng đánh hết sức luôn!",
+          "expr": "happy",
+          "pitch": "+20Hz",
+          "rate": "+15%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/vi/yotsuba/b3_r2.mp3",
+          "text": "Được mà được mà, cứ từ từ thôi không sao đâu!",
+          "expr": "neutral",
+          "pitch": "+18Hz",
+          "rate": "+12%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/vi/yotsuba/b3_r3.mp3",
+          "text": "Thật hả?! Vậy nhất định phải thắng mới được! Cố lên!",
+          "expr": "laugh",
+          "pitch": "+22Hz",
+          "rate": "+17%"
+        }
+      }
+    },
+    "nino": {
+      "name": "Nakano Nino",
+      "difficulty": "Trung bình",
+      "voiceProfile": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "pitch": "+10Hz",
+        "rate": "+22%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/vi/nino/greet.mp3",
+          "text": "Hứ, dám rủ tôi đấu cờ cơ à, cũng có gan đấy.",
+          "expr": "smug",
+          "pitch": "+10Hz",
+          "rate": "+20%"
+        },
+        "touch_1": {
+          "file": "assets/voices/vi/nino/touch_1.mp3",
+          "text": "Này, đừng chạm bất ngờ thế chứ! Hiểu lầm bây giờ!",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "touch_2": {
+          "file": "assets/voices/vi/nino/touch_2.mp3",
+          "text": "Gì thế, có chuyện gì thì nói thẳng ra xem nào.",
+          "expr": "pout",
+          "pitch": "+12Hz",
+          "rate": "+26%"
+        },
+        "touch_3": {
+          "file": "assets/voices/vi/nino/touch_3.mp3",
+          "text": "Thôi thì… nếu đối thủ là cậu, tôi chơi cùng cũng chẳng sao.",
+          "expr": "happy",
+          "pitch": "+12Hz",
+          "rate": "+25%"
+        },
+        "start": {
+          "file": "assets/voices/vi/nino/start.mp3",
+          "text": "Tôi không nương tay đâu, chuẩn bị tinh thần đi!",
+          "expr": "smug",
+          "pitch": "+10Hz",
+          "rate": "+20%"
+        },
+        "win": {
+          "file": "assets/voices/vi/nino/win.mp3",
+          "text": "Thấy chưa, kết quả hiển nhiên thôi! Về luyện thêm đi nhé.",
+          "expr": "laugh",
+          "pitch": "+14Hz",
+          "rate": "+27%"
+        },
+        "lose": {
+          "file": "assets/voices/vi/nino/lose.mp3",
+          "text": "Không đời nào… tôi lại thua à! Ván sau nhất định phải thắng lại!",
+          "expr": "pout",
+          "pitch": "+12Hz",
+          "rate": "+26%"
+        },
+        "draw": {
+          "file": "assets/voices/vi/nino/draw.mp3",
+          "text": "Chậc, hòa à? Thôi được… lần này tôi tạm công nhận cậu đấy.",
+          "expr": "thinking",
+          "pitch": "+8Hz",
+          "rate": "+17%"
+        },
+        "b1": {
+          "file": "assets/voices/vi/nino/b1.mp3",
+          "text": "Ồ, tay khựng lại rồi kìa? Hay định bỏ cuộc sớm thế?",
+          "expr": "tease",
+          "pitch": "+8Hz",
+          "rate": "+20%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/vi/nino/b1_r1.mp3",
+          "text": "Ồ, nói hay lắm. Vậy cho tôi xem thử đi nào!",
+          "expr": "smug",
+          "pitch": "+10Hz",
+          "rate": "+20%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/vi/nino/b1_r2.mp3",
+          "text": "C-Cái gì cơ?! Tự dưng nói linh tinh gì thế, đồ ngốc!",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/vi/nino/b1_r3.mp3",
+          "text": "Phải thế chứ. Tôi ghét kiểu đánh nửa vời lắm.",
+          "expr": "neutral",
+          "pitch": "+10Hz",
+          "rate": "+22%"
+        },
+        "b2": {
+          "file": "assets/voices/vi/nino/b2.mp3",
+          "text": "Nước vừa rồi lộ rõ mồn một luôn. Nghĩ sâu hơn chút đi chứ.",
+          "expr": "smug",
+          "pitch": "+10Hz",
+          "rate": "+20%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/vi/nino/b2_r1.mp3",
+          "text": "Nhận lời ngay! Đừng có hối hận đấy!",
+          "expr": "happy",
+          "pitch": "+12Hz",
+          "rate": "+25%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/vi/nino/b2_r2.mp3",
+          "text": "Cái…! Đùa à, nước vừa nãy tôi bị lừa thật sao?!",
+          "expr": "surprised",
+          "pitch": "+16Hz",
+          "rate": "+26%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/vi/nino/b2_r3.mp3",
+          "text": "T-Tôi đâu có cố ý nói khó nghe đâu… lần sau để ý hơn chút.",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "b3": {
+          "file": "assets/voices/vi/nino/b3.mp3",
+          "text": "Th-Thôi thì… cậu đánh cũng khá ra phết. Tôi hơi nể rồi đấy.",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/vi/nino/b3_r1.mp3",
+          "text": "T-Tôi có khen đâu! Chỉ nói sự thật thôi mà!",
+          "expr": "blush",
+          "pitch": "+13Hz",
+          "rate": "+18%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/vi/nino/b3_r2.mp3",
+          "text": "Ừ, hứa đấy. Nếu cậu thắng tôi pha trà cho uống cũng được.",
+          "expr": "happy",
+          "pitch": "+12Hz",
+          "rate": "+25%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/vi/nino/b3_r3.mp3",
+          "text": "Ức thật đấy! Sự tự tin đó tôi sẽ bẻ gãy ngay bây giờ!",
+          "expr": "pout",
+          "pitch": "+12Hz",
+          "rate": "+26%"
+        }
+      }
+    },
+    "miku": {
+      "name": "Nakano Miku",
+      "difficulty": "Khó",
+      "voiceProfile": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "pitch": "-6Hz",
+        "rate": "+10%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/vi/miku/greet.mp3",
+          "text": "…Rất vui được đấu cùng cậu. Tớ khá thích mấy trò dùng chiến thuật thế này.",
+          "expr": "neutral",
+          "pitch": "-6Hz",
+          "rate": "+10%"
+        },
+        "touch_1": {
+          "file": "assets/voices/vi/miku/touch_1.mp3",
+          "text": "…Ư. Chạm bất ngờ thế làm tớ giật mình đấy…",
+          "expr": "surprised",
+          "pitch": "+0Hz",
+          "rate": "+14%"
+        },
+        "touch_2": {
+          "file": "assets/voices/vi/miku/touch_2.mp3",
+          "text": "Cậu để ý tai nghe à? …Cho mượn một chút cũng được.",
+          "expr": "blush",
+          "pitch": "-3Hz",
+          "rate": "+6%"
+        },
+        "touch_3": {
+          "file": "assets/voices/vi/miku/touch_3.mp3",
+          "text": "Ừm… tớ vẫn đang tập trung lắm, không sao đâu.",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+13%"
+        },
+        "start": {
+          "file": "assets/voices/vi/miku/start.mp3",
+          "text": "Cùng bình tĩnh suy nghĩ nhé. …Liệu cậu phá được thế trận của tớ không?",
+          "expr": "thinking",
+          "pitch": "-8Hz",
+          "rate": "+5%"
+        },
+        "win": {
+          "file": "assets/voices/vi/miku/win.mp3",
+          "text": "…Thắng rồi. Đúng như kế hoạch nhỉ. Ehehe.",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+13%"
+        },
+        "lose": {
+          "file": "assets/voices/vi/miku/lose.mp3",
+          "text": "…Tớ thua mất rồi. Nước tính vừa rồi của cậu hay thật đấy.",
+          "expr": "sad",
+          "pitch": "-11Hz",
+          "rate": "+2%"
+        },
+        "draw": {
+          "file": "assets/voices/vi/miku/draw.mp3",
+          "text": "Hòa rồi… Một ván cờ hay lắm. Tớ muốn đấu tiếp nữa.",
+          "expr": "neutral",
+          "pitch": "-6Hz",
+          "rate": "+10%"
+        },
+        "b1": {
+          "file": "assets/voices/vi/miku/b1.mp3",
+          "text": "…Chặn bên kia thì bên này sẽ hở đấy. Cậu nhận ra chưa?",
+          "expr": "thinking",
+          "pitch": "-8Hz",
+          "rate": "+5%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/vi/miku/b1_r1.mp3",
+          "text": "A… tớ đâu có định gợi ý đâu… Mà thôi kệ vậy.",
+          "expr": "blush",
+          "pitch": "-3Hz",
+          "rate": "+6%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/vi/miku/b1_r2.mp3",
+          "text": "…Ra vậy. Thế thì tớ cũng phải cảnh giác hơn nữa.",
+          "expr": "thinking",
+          "pitch": "-8Hz",
+          "rate": "+5%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/vi/miku/b1_r3.mp3",
+          "text": "…Đáng tin thật đấy. Có khi tớ nhìn cậu khác đi một chút rồi.",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+13%"
+        },
+        "b2": {
+          "file": "assets/voices/vi/miku/b2.mp3",
+          "text": "Thử bao vây chậm rãi giống chiến thuật tướng lĩnh xưa xem sao…",
+          "expr": "smug",
+          "pitch": "-6Hz",
+          "rate": "+8%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/vi/miku/b2_r1.mp3",
+          "text": "Fufu, thú vị thật đấy. Tớ xin tiếp chiêu.",
+          "expr": "laugh",
+          "pitch": "-2Hz",
+          "rate": "+15%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/vi/miku/b2_r2.mp3",
+          "text": "…Ư. Đừng bất ngờ nói thế chứ… đầu tớ trống rỗng luôn rồi…",
+          "expr": "blush",
+          "pitch": "-3Hz",
+          "rate": "+6%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/vi/miku/b2_r3.mp3",
+          "text": "…Hừm. Cậu chẳng hiểu nét thú vị của chiến thuật gì cả.",
+          "expr": "pout",
+          "pitch": "-4Hz",
+          "rate": "+14%"
+        },
+        "b3": {
+          "file": "assets/voices/vi/miku/b3.mp3",
+          "text": "Nước đi hay lắm. …Tớ thích cảm giác bình yên khi đấu cùng cậu.",
+          "expr": "happy",
+          "pitch": "-4Hz",
+          "rate": "+13%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/vi/miku/b3_r1.mp3",
+          "text": "…V-Vậy à? Thế lần sau cũng chơi với tớ tiếp nhé.",
+          "expr": "blush",
+          "pitch": "-3Hz",
+          "rate": "+6%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/vi/miku/b3_r2.mp3",
+          "text": "Ừm. Cùng làm nên một ván cờ thật đẹp đến cuối nhé.",
+          "expr": "neutral",
+          "pitch": "-6Hz",
+          "rate": "+10%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/vi/miku/b3_r3.mp3",
+          "text": "Fufu, tớ không chủ quan đâu. Tớ nhìn kỹ lắm đấy.",
+          "expr": "tease",
+          "pitch": "-8Hz",
+          "rate": "+8%"
+        }
+      }
+    },
+    "itsuki": {
+      "name": "Nakano Itsuki",
+      "difficulty": "Cực khó",
+      "voiceProfile": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "pitch": "-2Hz",
+        "rate": "+0%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/vi/itsuki/greet.mp3",
+          "text": "Rất mong được chỉ giáo. Nguyên tắc của tôi là việc gì cũng phải dốc hết sức.",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "+0%"
+        },
+        "touch_1": {
+          "file": "assets/voices/vi/itsuki/touch_1.mp3",
+          "text": "N-Này, cậu làm gì thế! Phép lịch sự tối thiểu đâu rồi…!",
+          "expr": "surprised",
+          "pitch": "+4Hz",
+          "rate": "+4%"
+        },
+        "touch_2": {
+          "file": "assets/voices/vi/itsuki/touch_2.mp3",
+          "text": "Tôi đã chuẩn bị kỹ càng rồi. Nào, bắt đầu thôi nhé.",
+          "expr": "thinking",
+          "pitch": "-4Hz",
+          "rate": "-5%"
+        },
+        "touch_3": {
+          "file": "assets/voices/vi/itsuki/touch_3.mp3",
+          "text": "Á, vụn bánh bao… chắc không dính trên má tôi đâu nhỉ?",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-4%"
+        },
+        "start": {
+          "file": "assets/voices/vi/itsuki/start.mp3",
+          "text": "Một nước lơ là cũng không tha thứ đâu. Đường đường chính chính so tài nào!",
+          "expr": "smug",
+          "pitch": "-2Hz",
+          "rate": "-2%"
+        },
+        "win": {
+          "file": "assets/voices/vi/itsuki/win.mp3",
+          "text": "Chiến thắng thuộc về tôi rồi. Quả nhiên ôn bài kỹ trước khi chơi là đúng đắn.",
+          "expr": "happy",
+          "pitch": "+0Hz",
+          "rate": "+3%"
+        },
+        "lose": {
+          "file": "assets/voices/vi/itsuki/lose.mp3",
+          "text": "Khục… cậu đánh tuyệt lắm. Nhưng lần sau nhất định tôi sẽ phá giải!",
+          "expr": "pout",
+          "pitch": "+0Hz",
+          "rate": "+4%"
+        },
+        "draw": {
+          "file": "assets/voices/vi/itsuki/draw.mp3",
+          "text": "Hòa nhau sao… Một trận cân tài cân sức, tôi học hỏi được nhiều lắm.",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "+0%"
+        },
+        "b1": {
+          "file": "assets/voices/vi/itsuki/b1.mp3",
+          "text": "Hình như cậu tính hơi nông rồi đấy? Nhìn rộng toàn bàn cờ hơn chút đi.",
+          "expr": "thinking",
+          "pitch": "-4Hz",
+          "rate": "-5%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/vi/itsuki/b1_r1.mp3",
+          "text": "Đ-Được nói vậy hơi ngại đấy… Nhưng tôi không nương tay đâu.",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-4%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/vi/itsuki/b1_r2.mp3",
+          "text": "Tốt lắm. Nước đi đó tôi xin quan sát thật kỹ.",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "+0%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/vi/itsuki/b1_r3.mp3",
+          "text": "Ưm… tôi nghiêm khắc là vì công nhận thực lực của cậu đấy!",
+          "expr": "pout",
+          "pitch": "+0Hz",
+          "rate": "+4%"
+        },
+        "b2": {
+          "file": "assets/voices/vi/itsuki/b2.mp3",
+          "text": "Tôi nhìn thấy đường thắng rồi đấy. …À mà xong ván này ăn nhẹ chút nhé?",
+          "expr": "smug",
+          "pitch": "-2Hz",
+          "rate": "-2%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/vi/itsuki/b2_r1.mp3",
+          "text": "Thật sao?! À, khụ… đó quả là đề xuất rất hợp lý đấy!",
+          "expr": "laugh",
+          "pitch": "+2Hz",
+          "rate": "+5%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/vi/itsuki/b2_r2.mp3",
+          "text": "G-Gì chứ… tôi đâu có suốt ngày nghĩ tới đồ ăn đâu!",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-4%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/vi/itsuki/b2_r3.mp3",
+          "text": "Rất sẵn lòng. Đừng tưởng dễ dàng đánh bại được tôi.",
+          "expr": "tease",
+          "pitch": "-4Hz",
+          "rate": "-2%"
+        },
+        "b3": {
+          "file": "assets/voices/vi/itsuki/b3.mp3",
+          "text": "Sự kiên trì đáng nể lắm. Không ngờ cậu có thể giằng co tới mức này…",
+          "expr": "surprised",
+          "pitch": "+4Hz",
+          "rate": "+4%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/vi/itsuki/b3_r1.mp3",
+          "text": "C-Cảm ơn cậu. Nghe cậu nói vậy tôi thấy rất vinh dự.",
+          "expr": "blush",
+          "pitch": "+1Hz",
+          "rate": "-4%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/vi/itsuki/b3_r2.mp3",
+          "text": "Vâng! Hãy làm nên một ván cờ không có gì tiếc nuối nhé!",
+          "expr": "happy",
+          "pitch": "+0Hz",
+          "rate": "+3%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/vi/itsuki/b3_r3.mp3",
+          "text": "Đừng lo. Dù dùng nhiều chất xám nhưng tôi vẫn còn dư sức lắm.",
+          "expr": "neutral",
+          "pitch": "-2Hz",
+          "rate": "+0%"
+        }
+      }
+    },
+    "ichika": {
+      "name": "Nakano Ichika",
+      "difficulty": "Tinh ranh",
+      "voiceProfile": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "pitch": "-10Hz",
+        "rate": "+16%"
+      },
+      "lines": {
+        "greet": {
+          "file": "assets/voices/vi/ichika/greet.mp3",
+          "text": "Yahho~. Có muốn thử một ván cờ đầy bất ngờ cùng chị không nào?",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "touch_1": {
+          "file": "assets/voices/vi/ichika/touch_1.mp3",
+          "text": "Ôi chao, chủ động thế cơ à? Chị bối rối lắm đấy nhé.",
+          "expr": "laugh",
+          "pitch": "-6Hz",
+          "rate": "+21%"
+        },
+        "touch_2": {
+          "file": "assets/voices/vi/ichika/touch_2.mp3",
+          "text": "Fufu, cứ mải nhìn mắt chị thế thì bỏ lỡ chỗ quan trọng đấy?",
+          "expr": "smug",
+          "pitch": "-10Hz",
+          "rate": "+14%"
+        },
+        "touch_3": {
+          "file": "assets/voices/vi/ichika/touch_3.mp3",
+          "text": "Ừm~? Muốn làm nũng à? …Thật tình, chịu cậu luôn.",
+          "expr": "blush",
+          "pitch": "-7Hz",
+          "rate": "+12%"
+        },
+        "start": {
+          "file": "assets/voices/vi/ichika/start.mp3",
+          "text": "Bắt đầu nhé. Chị hơi bị tinh quái đấy, cẩn thận nha?",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "win": {
+          "file": "assets/voices/vi/ichika/win.mp3",
+          "text": "Ahaha, quả nhiên dính bẫy rồi nè! Xin lỗi nhé, chị thắng rồi~.",
+          "expr": "smug",
+          "pitch": "-10Hz",
+          "rate": "+14%"
+        },
+        "lose": {
+          "file": "assets/voices/vi/ichika/lose.mp3",
+          "text": "Ồ, mấy cái bẫy của chị bị nhìn thấu hết sạch rồi. Thua tâm phục luôn.",
+          "expr": "surprised",
+          "pitch": "-4Hz",
+          "rate": "+20%"
+        },
+        "draw": {
+          "file": "assets/voices/vi/ichika/draw.mp3",
+          "text": "Hòa à. Lần sau chị sẽ chuẩn bị cái bẫy xịn hơn nữa nha?",
+          "expr": "happy",
+          "pitch": "-8Hz",
+          "rate": "+19%"
+        },
+        "b1": {
+          "file": "assets/voices/vi/ichika/b1.mp3",
+          "text": "Này, nước vừa rồi của chị, cậu chắc đó là mũi tấn công thật chứ?",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "b1_r1": {
+          "file": "assets/voices/vi/ichika/b1_r1.mp3",
+          "text": "Ồ, trực giác nhạy bén ghê. Càng khiến chị muốn đánh thật lòng đấy.",
+          "expr": "laugh",
+          "pitch": "-6Hz",
+          "rate": "+21%"
+        },
+        "b1_r2": {
+          "file": "assets/voices/vi/ichika/b1_r2.mp3",
+          "text": "Fufu, nghiêm túc thật đấy. Chị lại thích nét đó của cậu.",
+          "expr": "happy",
+          "pitch": "-8Hz",
+          "rate": "+19%"
+        },
+        "b1_r3": {
+          "file": "assets/voices/vi/ichika/b1_r3.mp3",
+          "text": "Ehehe, chiến thuật thành công rồi nhỉ? …À, chị đùa thôi đó.",
+          "expr": "blush",
+          "pitch": "-7Hz",
+          "rate": "+12%"
+        },
+        "b2": {
+          "file": "assets/voices/vi/ichika/b2.mp3",
+          "text": "Nếu nước này cậu đi sai, chị đánh úp cả hai hướng cùng lúc đấy nhé?",
+          "expr": "smug",
+          "pitch": "-10Hz",
+          "rate": "+14%"
+        },
+        "b2_r1": {
+          "file": "assets/voices/vi/ichika/b2_r1.mp3",
+          "text": "Ôi chao, lộ mất rồi à? Đúng là giỏi thật đấy.",
+          "expr": "surprised",
+          "pitch": "-4Hz",
+          "rate": "+20%"
+        },
+        "b2_r2": {
+          "file": "assets/voices/vi/ichika/b2_r2.mp3",
+          "text": "Ồ, tự tin ghê nha. Chị hơi hồi hộp rồi đấy.",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "b2_r3": {
+          "file": "assets/voices/vi/ichika/b2_r3.mp3",
+          "text": "Ưm, lạnh lùng thế. Vậy chị cho xem đòn thật luôn nhé.",
+          "expr": "pout",
+          "pitch": "-8Hz",
+          "rate": "+20%"
+        },
+        "b3": {
+          "file": "assets/voices/vi/ichika/b3.mp3",
+          "text": "Khá khó nhằn đấy nhé. Chắc chị sắp phải đánh nghiêm túc thật rồi.",
+          "expr": "thinking",
+          "pitch": "-12Hz",
+          "rate": "+11%"
+        },
+        "b3_r1": {
+          "file": "assets/voices/vi/ichika/b3_r1.mp3",
+          "text": "Fufu, nghe cậu nói vậy vui lắm đấy. Vậy chị đánh hết sức nha?",
+          "expr": "happy",
+          "pitch": "-8Hz",
+          "rate": "+19%"
+        },
+        "b3_r2": {
+          "file": "assets/voices/vi/ichika/b3_r2.mp3",
+          "text": "Ai biết được nào~? Đừng chủ quan cho đến phút cuối nhé.",
+          "expr": "tease",
+          "pitch": "-12Hz",
+          "rate": "+14%"
+        },
+        "b3_r3": {
+          "file": "assets/voices/vi/ichika/b3_r3.mp3",
+          "text": "Ahaha, chốt luôn. Ai thua người đó khao, nhé?",
+          "expr": "laugh",
+          "pitch": "-6Hz",
+          "rate": "+21%"
+        }
+      }
+    }
+  }
+}

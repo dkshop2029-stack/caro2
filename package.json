@@ -1,0 +1,17 @@
+{
+  "name": "nakano-caro",
+  "version": "1.0.0",
+  "description": "Caro (Gomoku) desktop game against the five Nakano sisters",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test:ai": "node scripts/test_ai.js",
+    "voices": "python scripts/generate_voices.py"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nakano Caro — 五つ子と五目並べ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Decorative soft paper grain layer -->
+    <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+    <div class="bg-wash" aria-hidden="true"></div>
+
+    <!-- Top header shared across screens -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">五</span>
+        <div>
+          <h1>Nakano Caro</h1>
+          <p class="subtitle">五つ子と五目並べ · Warm Pastel Edition</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="lang-switch" id="voiceLangSwitch" role="radiogroup" aria-label="Ngôn ngữ giọng nói">
+          <button type="button" class="lang-btn active" data-lang="ja" title="Giọng Tiếng Nhật">JP</button>
+          <button type="button" class="lang-btn" data-lang="en" title="Giọng Tiếng Anh">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi" title="Giọng Tiếng Việt">VI</button>
+        </div>
+        <button id="btnGallery" class="btn btn-soft" type="button">Bộ biểu cảm (50)</button>
+        <button id="btnMute" class="btn btn-soft" type="button" aria-pressed="false">🔊 Âm thanh</button>
+      </div>
+    </header>
+
+    <!-- MENU SCREEN -->
+    <main id="menuScreen" class="screen menu-screen">
+      <section class="menu-left">
+        <div class="card sister-stage" id="menuStage">
+          <div class="stage-head">
+            <span class="badge" id="menuDiffBadge">Dễ</span>
+            <span class="jp-name" id="menuJpName">中野 四葉</span>
+          </div>
+          <button type="button" class="portrait-button" id="btnTouchSister" title="Chạm vào để trò chuyện">
+            <div class="portrait-frame" id="menuPortrait"></div>
+            <span class="touch-hint">Chạm để trò chuyện</span>
+          </button>
+          <div class="stage-meta">
+            <h2 id="menuSisterName">Nakano Yotsuba</h2>
+            <p class="tagline" id="menuTagline"></p>
+          </div>
+          <div class="affection-row">
+            <span class="affection-label">Thiện cảm</span>
+            <div class="affection-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="affectionBarWrap">
+              <div class="affection-fill" id="affectionFill"></div>
+            </div>
+            <strong id="affectionValue">20/100</strong>
+          </div>
+          <div class="speech-box" id="menuSpeech">
+            <p class="speech-jp" id="menuSpeechJp"></p>
+            <p class="speech-vi" id="menuSpeechVi"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-right">
+        <div class="card config-panel">
+          <h3>1. Chọn chị em (Độ khó)</h3>
+          <div class="sister-grid" id="sisterGrid" role="radiogroup" aria-label="Chọn đối thủ"></div>
+
+          <h3>2. Chọn chế độ bàn cờ</h3>
+          <div class="mode-grid" id="modeGrid" role="radiogroup" aria-label="Chọn chế độ"></div>
+
+          <div class="split-options">
+            <div>
+              <h3>3. Lượt đi trước</h3>
+              <div class="turn-grid" id="turnGrid" role="radiogroup" aria-label="Chọn lượt đi">
+                <button type="button" class="chip active" data-turn="player">Bạn đi trước</button>
+                <button type="button" class="chip" data-turn="bot">Bot đi trước</button>
+                <button type="button" class="chip" data-turn="random">Ngẫu nhiên</button>
+              </div>
+            </div>
+            <div>
+              <h3>4. Tên người chơi</h3>
+              <input id="playerNameInput" class="text-input" type="text" maxlength="20" value="Fuutarou" placeholder="Nhập tên của bạn" />
+            </div>
+          </div>
+
+          <div class="start-row">
+            <button id="btnStartGame" class="btn btn-primary btn-lg" type="button">Bắt đầu ván đấu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- GAME SCREEN -->
+    <main id="gameScreen" class="screen game-screen hidden">
+      <!-- Top-right Bot Corner -->
+      <aside class="corner-panel bot-corner card">
+        <div class="corner-portrait" id="gameBotPortrait"></div>
+        <div class="corner-info">
+          <div class="corner-name-row">
+            <strong id="gameBotName">Nakano Yotsuba</strong>
+            <span class="badge badge-sm" id="gameBotDiff">Dễ</span>
+          </div>
+          <p class="corner-sub" id="gameBotExprLabel">Bình thường</p>
+          <div class="mini-affection">
+            <span>♥ <span id="gameAffection">20</span></span>
+            <span id="gameMoodTag" class="mood-tag">Bình tĩnh</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Board -->
+      <section class="board-area">
+        <div class="status-strip card">
+          <span id="turnIndicator" class="turn-indicator">Lượt của bạn</span>
+          <span id="modeBadge" class="badge badge-sm">5 ô · 20×20</span>
+          <div class="status-actions">
+            <button id="btnZoomReset" class="btn btn-soft btn-sm hidden" type="button" title="Đưa bàn cờ về kích thước mặc định">100%</button>
+            <button id="btnRematch" class="btn btn-soft btn-sm" type="button">Chơi lại</button>
+            <button id="btnBackMenu" class="btn btn-soft btn-sm" type="button">Về Menu</button>
+          </div>
+        </div>
+        <div class="board-frame" id="boardFrame" title="Lăn chuột để phóng to / thu nhỏ bàn cờ">
+          <div class="board-viewport" id="boardViewport">
+            <div id="board" class="caro-board" role="grid" aria-label="Bàn cờ Caro"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom-left Player Corner -->
+      <aside class="corner-panel player-corner card">
+        <div class="corner-portrait" id="gamePlayerPortrait"></div>
+        <div class="corner-info">
+          <strong id="gamePlayerName">Fuutarou</strong>
+          <p class="corner-sub">Gia sư · Quân <span id="playerSymbolText">X</span></p>
+          <div class="score-line" id="scoreLine">Thắng 0 · Thua 0 · Hòa 0</div>
+        </div>
+      </aside>
+
+      <!-- Dialogue & Banter Drawer -->
+      <section class="banter-panel card" id="banterPanel" aria-live="polite">
+        <div class="banter-header">
+          <span class="badge badge-sm" id="banterKind">Đối thoại</span>
+          <button id="btnReplayVoice" class="btn btn-soft btn-xs" type="button">Nghe lại</button>
+        </div>
+        <p class="speech-jp" id="gameSpeechJp"></p>
+        <p class="speech-vi" id="gameSpeechVi"></p>
+        <div class="auto-reply hidden" id="autoReplyBox">
+          <span class="auto-reply-author" id="autoReplyAuthor">Fuutarou</span>
+          <p class="auto-reply-text" id="autoReplyText"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Expression Gallery Modal (light dismiss + fallback) -->
+  <dialog id="galleryDialog" class="modal-dialog" closedby="any" aria-labelledby="galleryTitle">
+    <div class="modal-header">
+      <div>
+        <h2 id="galleryTitle">Bộ 10 biểu cảm của 5 chị em Nakano</h2>
+        <p class="modal-sub">Thay file PNG cùng tên trong <code>assets/characters/&lt;tên&gt;/&lt;biểu-cảm&gt;.png</code> để nâng cấp ảnh tùy ý.</p>
+      </div>
+      <form method="dialog">
+        <button class="btn btn-soft" type="submit">Đóng</button>
+      </form>
+    </div>
+    <div class="gallery-tabs" id="galleryTabs"></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

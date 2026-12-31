@@ -15,6 +15,9 @@
     pickFiveSistersMove,
     predictPlayerMove,
     defaultPlayerProfile,
+    defaultCouncilMemory,
+    buildLiveProfile,
+    diagnoseAndLearnLoss,
     analyzeHumanMove,
     learnFromMatch
   } = window.NAKANO_AI;
@@ -41,6 +44,7 @@
       bot1Choice: 'random',
       bot2Choice: 'random',
       playerProfile: defaultPlayerProfile(),
+      councilMemory: defaultCouncilMemory(),
       affection,
       stats
     };
@@ -59,6 +63,10 @@
         parsed.playerProfile && typeof parsed.playerProfile === 'object'
           ? Object.assign(defaultPlayerProfile(), parsed.playerProfile)
           : defaultPlayerProfile();
+      const loadedMemory =
+        parsed.councilMemory && typeof parsed.councilMemory === 'object'
+          ? Object.assign(defaultCouncilMemory(), parsed.councilMemory)
+          : defaultCouncilMemory();
       return {
         playerName:
           typeof parsed.playerName === 'string' && parsed.playerName.trim()
@@ -70,6 +78,7 @@
         bot1Choice: typeof parsed.bot1Choice === 'string' ? parsed.bot1Choice : 'random',
         bot2Choice: typeof parsed.bot2Choice === 'string' ? parsed.bot2Choice : 'random',
         playerProfile: loadedProfile,
+        councilMemory: loadedMemory,
         affection: Object.assign(base.affection, parsed.affection || {}),
         stats: Object.assign(base.stats, parsed.stats || {})
       };
@@ -105,6 +114,7 @@
     predictedHumanMove: null,
     predictHits: 0,
     humanMovesRecord: [],
+    matchHistory: [],
     winCells: new Set(),
     banterIdx: 0,
     banterActive: false,
@@ -150,6 +160,7 @@
     sisterGrid: document.getElementById('sisterGrid'),
     fiveStrategyWrap: document.getElementById('fiveStrategyWrap'),
     fiveStrategyGrid: document.getElementById('fiveStrategyGrid'),
+    councilLessonText: document.getElementById('councilLessonText'),
     modeGrid: document.getElementById('modeGrid'),
     turnGrid: document.getElementById('turnGrid'),
     playerNameInput: document.getElementById('playerNameInput'),
@@ -337,6 +348,18 @@
       persist.playerProfile = learnFromMatch(persist.playerProfile, state.humanMovesRecord, getMode().size, getMode().winLength);
     }
 
+    // If the 5 sisters lost, run a post-loss autopsy so they diagnose WHY they lost and remember it!
+    if (isFiveMode() && result.winner === state.humanPlayer && state.matchHistory.length > 0) {
+      persist.councilMemory = diagnoseAndLearnLoss(
+        persist.councilMemory,
+        state.matchHistory,
+        result.cells,
+        getMode().size,
+        getMode().winLength
+      );
+      label = 'Rút kinh nghiệm (+5 ♥)';
+    }
+
     savePersist();
     updateAffectionUI();
   }
@@ -349,16 +372,23 @@
 
   function updateProfileUI() {
     const p = persist.playerProfile;
+    const cm = persist.councilMemory;
     if (!p || !p.games) {
       el.learnedProfileText.textContent = 'Bot chưa học thói quen đánh của bạn';
       el.btnResetProfile.classList.add('hidden');
-      return;
+    } else {
+      const style = p.atkRatio >= 0.58 ? 'thiên tấn công' : p.atkRatio <= 0.42 ? 'thiên phòng thủ' : 'cân bằng';
+      const dir = p.diagBias >= 0.45 ? 'ưa đánh chéo' : 'ưa ngang/dọc';
+      const zone = p.centerBias >= 0.55 ? 'đánh giữa' : 'đánh biên';
+      el.learnedProfileText.textContent = `Đã học ${p.games} ván · ${style}, ${dir}, ${zone}`;
+      el.btnResetProfile.classList.remove('hidden');
     }
-    const style = p.atkRatio >= 0.58 ? 'thiên tấn công' : p.atkRatio <= 0.42 ? 'thiên phòng thủ' : 'cân bằng';
-    const dir = p.diagBias >= 0.45 ? 'ưa đánh chéo' : 'ưa ngang/dọc';
-    const zone = p.centerBias >= 0.55 ? 'đánh giữa' : 'đánh biên';
-    el.learnedProfileText.textContent = `Đã học ${p.games} ván · ${style}, ${dir}, ${zone}`;
-    el.btnResetProfile.classList.remove('hidden');
+    if (el.councilLessonText) {
+      el.councilLessonText.textContent =
+        cm && cm.losses > 0 && cm.lastLesson
+          ? `Rút kinh nghiệm (${cm.losses} ván thua): ${cm.lastLesson}`
+          : 'Kinh nghiệm 5 chị em: Đang học trực tiếp từng nước trong trận & tự phân tích sau mỗi ván thua.';
+    }
   }
 
   function updateAffectionUI() {
@@ -772,7 +802,8 @@
       state.predictedHumanMove = null;
       return;
     }
-    state.predictedHumanMove = predictPlayerMove(state.board, getMode().winLength, state.humanPlayer, persist.playerProfile);
+    const activeProfile = isFiveMode() ? buildLiveProfile(persist.playerProfile, state.humanMovesRecord) : persist.playerProfile;
+    state.predictedHumanMove = predictPlayerMove(state.board, getMode().winLength, state.humanPlayer, activeProfile);
   }
 
   function updateTurnIndicator() {
@@ -883,6 +914,18 @@
       persist.playerProfile = learnFromMatch(persist.playerProfile, state.humanMovesRecord, getMode().size, getMode().winLength);
     }
 
+    // If the 5 sisters lost, run a post-loss autopsy so they diagnose WHY they lost and remember it!
+    if (isFiveMode() && result.winner === state.humanPlayer && state.matchHistory.length > 0) {
+      persist.councilMemory = diagnoseAndLearnLoss(
+        persist.councilMemory,
+        state.matchHistory,
+        result.cells,
+        getMode().size,
+        getMode().winLength
+      );
+      label = 'Rút kinh nghiệm (+5 ♥)';
+    }
+
     savePersist();
     updateAffectionUI();
     renderBoard();
@@ -932,9 +975,18 @@
       el.gameBotExprLabel.textContent = 'Đoán trúng nước đi! (見破り)';
     }
 
-    // Record this human move snapshot (before placing the stone) so the bot learns after the match ends.
+    // Record this human move snapshot (before placing the stone) for live adaptation & post-match learning.
     const refMove = state.lastMove || [Math.floor(mode.size / 2), Math.floor(mode.size / 2)];
-    state.humanMovesRecord.push(analyzeHumanMove(state.board, mode.winLength, state.humanPlayer, r, c, state.humanMovesRecord.length, refMove));
+    const hSnap = analyzeHumanMove(state.board, mode.winLength, state.humanPlayer, r, c, state.humanMovesRecord.length, refMove);
+    state.humanMovesRecord.push(hSnap);
+    state.matchHistory.push({
+      player: state.humanPlayer,
+      r,
+      c,
+      moveIndex: state.matchHistory.length,
+      isJump: hSnap.isJump,
+      activeDirs: hSnap.activeDirs
+    });
 
     state.board[r][c] = state.humanPlayer;
     state.lastMove = [r, c];
@@ -965,12 +1017,22 @@
     state.botTimer = setTimeout(() => {
       if (epoch !== state.matchEpoch || state.gameOver || !state.inGame) return;
       const move = isFiveMode()
-        ? pickFiveSistersMove(state.board, mode.winLength, state.botPlayer, Math.random, persist.fiveStrategy, persist.playerProfile)
+        ? pickFiveSistersMove(
+            state.board,
+            mode.winLength,
+            state.botPlayer,
+            Math.random,
+            persist.fiveStrategy,
+            persist.playerProfile,
+            persist.councilMemory,
+            state.humanMovesRecord
+          )
         : pickBotMove(state.board, mode.winLength, getSister(state.sisterId).aiStyle, state.botPlayer, Math.random, persist.playerProfile);
 
       state.botBusy = false;
       if (!move) return;
       const [r, c] = move;
+      state.matchHistory.push({ player: state.botPlayer, r, c, moveIndex: state.matchHistory.length });
       state.board[r][c] = state.botPlayer;
       state.lastMove = [r, c];
       state.moveCount++;
@@ -1051,6 +1113,7 @@
     state.predictedHumanMove = null;
     state.predictHits = 0;
     state.humanMovesRecord = [];
+    state.matchHistory = [];
     state.winCells = new Set();
     state.nextBanterMove = mode.size <= 3 ? 2 : 4;
     state.mood = 'Bình tĩnh';
@@ -1319,6 +1382,7 @@
 
   el.btnResetProfile.addEventListener('click', () => {
     persist.playerProfile = defaultPlayerProfile();
+    persist.councilMemory = defaultCouncilMemory();
     savePersist();
     updateProfileUI();
   });

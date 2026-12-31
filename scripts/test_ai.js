@@ -1,7 +1,20 @@
 /* Self-check tests for Gomoku win detection & all 5 sister AI personalities. */
 const assert = require('assert');
 const { MODES, SISTERS } = require('../js/data.js');
-const { createBoard, checkWin, pickBotMove, pickFiveSistersMove, predictPlayerMove, findForcedWin, defaultPlayerProfile, analyzeHumanMove, learnFromMatch } = require('../js/ai.js');
+const {
+  createBoard,
+  checkWin,
+  pickBotMove,
+  pickFiveSistersMove,
+  predictPlayerMove,
+  findForcedWin,
+  defaultPlayerProfile,
+  defaultCouncilMemory,
+  buildLiveProfile,
+  diagnoseAndLearnLoss,
+  analyzeHumanMove,
+  learnFromMatch
+} = require('../js/ai.js');
 
 // 1. Check win detection on all 4 board modes & all 4 directions
 for (const mode of MODES) {
@@ -161,4 +174,26 @@ assert(prof.openings['1,1'] >= 1, 'profile should store opening offset');
 const predLearned = predictPlayerMove(learnBoard, 5, 1, prof);
 assert(Array.isArray(predLearned) && learnBoard[predLearned[0]][predLearned[1]] === 0, 'learned prediction invalid');
 
-console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x 3 strategies x ' + MODES.length + ' modes + VCF/gap/learning).');
+// 10. Verify live in-match adaptation & post-loss autopsy (councilMemory)
+const liveP = buildLiveProfile(defaultPlayerProfile(), movesRec);
+assert(liveP.games >= 1 && liveP.dirCounts[2] > 0, 'buildLiveProfile did not track live diagonal moves');
+let mem = defaultCouncilMemory();
+const lossHist = [
+  { player: 1, r: 10, c: 10, moveIndex: 0, isJump: false, activeDirs: 1 },
+  { player: 2, r: 11, c: 9, moveIndex: 1 },
+  { player: 1, r: 11, c: 11, moveIndex: 2, isJump: false, activeDirs: 2 },
+  { player: 2, r: 10, c: 8, moveIndex: 3 },
+  { player: 1, r: 12, c: 12, moveIndex: 4, isJump: false, activeDirs: 2 },
+  { player: 2, r: 9, c: 9, moveIndex: 5 },
+  { player: 1, r: 13, c: 13, moveIndex: 6, isJump: false, activeDirs: 2 },
+  { player: 2, r: 8, c: 8, moveIndex: 7 },
+  { player: 1, r: 14, c: 14, moveIndex: 8, isJump: false, activeDirs: 2 }
+];
+mem = diagnoseAndLearnLoss(mem, lossHist, [[10,10],[11,11],[12,12],[13,13],[14,14]], 20, 5);
+assert.strictEqual(mem.losses, 1, 'councilMemory losses did not increment');
+assert(mem.dirPenalty[2] >= 1, 'councilMemory should record diag direction penalty');
+assert(mem.lastLesson.includes('chéo'), 'councilMemory lesson should explain diagonal cause');
+const mvAdapted = pickFiveSistersMove(createBoard(20), 5, 2, deterministicRng, 'balanced', prof, mem, movesRec);
+assert(Array.isArray(mvAdapted) && mvAdapted.length === 2, 'adapted 5-sisters move invalid');
+
+console.log('ALL AI SELF-CHECKS PASSED (' + SISTERS.length + ' sisters + five_sisters x 3 strategies x ' + MODES.length + ' modes + VCF/gap/live-learn/autopsy).');

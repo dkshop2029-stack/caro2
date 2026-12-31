@@ -688,8 +688,12 @@
     const size = board.length;
     const atk = gapPatternScoreAt(board, winLength, humanPlayer, r, c);
     const def = gapPatternScoreAt(board, winLength, botPlayer, r, c);
+    const center = (size - 1) / 2;
+    const maxDist = Math.max(1, center * 2);
+    const centerNorm = Math.max(0, 1 - (Math.abs(r - center) + Math.abs(c - center)) / maxDist);
     let bestDir = -1;
     let bestDirCount = 0;
+    let activeDirs = 0;
     let hasAdj = false;
     for (let d = 0; d < 4; d++) {
       const [dr, dc] = DIRS[d];
@@ -703,6 +707,7 @@
           cnt += 1;
         }
       }
+      if (cnt > 0) activeDirs++;
       if (cnt > bestDirCount) {
         bestDirCount = cnt;
         bestDir = d;
@@ -713,6 +718,8 @@
       c,
       atk,
       def,
+      activeDirs,
+      centerNorm,
       bestDir,
       isJump: !hasAdj && moveIndex > 0,
       moveIndex,
@@ -950,9 +957,129 @@
     return [best.r, best.c];
   }
 
-  function pickFiveSistersMove(board, winLength, botPlayer, rng, strategy, playerProfile) {
-    // Deep 5-sister council: every sister runs a specialized analytical lens (tempo, offense, defense,
-    // deep alpha-beta, fork/prediction) across all 3 strategies (CTTD, TCM, SPT).
+  function defaultCouncilMemory() {
+    return {
+      losses: 0,
+      dirPenalty: [0, 0, 0, 0], // extra caution per winning direction [vert, horiz, diag1, diag2]
+      forkCaution: 0, // 0..1 ramped when losing to forks / 4-3 traps
+      hubCaution: 0, // 0..1 ramped when losing to missed open-3 / cross-hubs
+      splitCaution: 0, // 0..1 ramped when losing to split/gapped lines
+      dangerOffsets: {}, // "dr,dc" -> count relative to win line center
+      lastLesson: ''
+    };
+  }
+
+  function buildLiveProfile(baseProfile, liveMoves) {
+    // Blends long-term playerProfile with moves seen RIGHT NOW in the current match.
+    const live = defaultPlayerProfile();
+    const base = baseProfile && typeof baseProfile === 'object' ? baseProfile : defaultPlayerProfile();
+    Object.assign(live, base, {
+      dirCounts: Array.isArray(base.dirCounts) ? [...base.dirCounts] : [0, 0, 0, 0],
+      openings: base.openings ? { ...base.openings } : {}
+    });
+    if (!Array.isArray(liveMoves) || liveMoves.length === 0) return live;
+
+    const recent = liveMoves.slice(-6);
+    let rAtk = 0;
+    let rDiag = 0;
+    let rJump = 0;
+    let rCenter = 0;
+    for (const m of recent) {
+      const denom = (m.atk || 0) + (m.def || 0);
+      rAtk += denom > 0 ? (m.atk || 0) / denom : 0.5;
+      if (m.bestDir === 2 || m.bestDir === 3) rDiag++;
+      if (m.bestDir >= 0 && m.bestDir < 4) live.dirCounts[m.bestDir] += 2; // live moves weigh double
+      if (m.isJump) rJump++;
+      rCenter += m.centerNorm ?? 0.5;
+    }
+    const n = recent.length;
+    live.games = Math.max(live.games || 0, Math.min(6, Math.ceil(liveMoves.length / 2)));
+    live.atkRatio = (live.atkRatio ?? 0.5) * 0.45 + (rAtk / n) * 0.55;
+    live.diagBias = (live.diagBias ?? 0.5) * 0.45 + (rDiag / n) * 0.55;
+    live.jumpBias = (live.jumpBias ?? 0.2) * 0.45 + (rJump / n) * 0.55;
+    live.centerBias = (live.centerBias ?? 0.5) * 0.5 + (rCenter / n) * 0.5;
+    return live;
+  }
+
+  function diagnoseAndLearnLoss(memory, matchHistory, winCells, size, winLength) {
+    // Post-loss autopsy: determines WHY the 5 sisters lost and stores a lasting tactical lesson.
+    const mem = memory && typeof memory === 'object' ? memory : defaultCouncilMemory();
+    const dirNames = ['dọc', 'ngang', 'chéo chính', 'chéo phụ'];
+    let winDir = -1;
+    let hadSplit = false;
+    let hadFork = false;
+    let hadHub = false;
+    let turningPoint = null;
+
+    // 1. Identify winning direction
+    if (Array.isArray(winCells) && winCells.length >= 2) {
+      const dr = Math.sign(winCells[1][0] - winCells[0][0]);
+      const dc = Math.sign(winCells[1][1] - winCells[0][1]);
+      for (let d = 0; d < 4; d++) {
+        if ((DIRS[d][0] === dr && DIRS[d][1] === dc) || (DIRS[d][0] === -dr && DIRS[d][1] === -dc)) {
+          winDir = d;
+          break;
+        }
+      }
+      // Record relative danger offsets from the winning line center
+      const midCell = winCells[Math.floor(winCells.length / 2)];
+      const offsets = mem.dangerOffsets && typeof mem.dangerOffsets === 'object' ? mem.dangerOffsets : {};
+      for (const [wr, wc] of winCells) {
+        const key = `${wr - midCell[0]},${wc - midCell[1]}`;
+        offsets[key] = (offsets[key] || 0) + 1;
+      }
+      const entries = Object.entries(offsets);
+      if (entries.length > 12) {
+        entries.sort((a, b) => b[1] - a[1]);
+        mem.dangerOffsets = Object.fromEntries(entries.slice(0, 12));
+      } else {
+        mem.dangerOffsets = offsets;
+      }
+    }
+
+    // 2. Replay lightweight history to spot split moves, fork setup, or missed block
+    if (Array.isArray(matchHistory) && matchHistory.length > 0) {
+      const sim = createBoard(size);
+      for (let i = 0; i < matchHistory.length; i++) {
+        const step = matchHistory[i];
+        const prev = i > 0 ? matchHistory[i - 1] : null;
+        if (step.player === 1) {
+          // Check if the human's move created a fork / open-3 / split threat right after the bot's move
+          const isFork = isFourThreeFork(sim, winLength, 1, step.r, step.c);
+          if (isFork && !turningPoint) {
+            hadFork = true;
+            turningPoint = prev ? prev.moveIndex + 1 : i + 1;
+          }
+          if (step.isJump) hadSplit = true;
+          if ((step.activeDirs || 0) >= 2 && !hadHub && i >= Math.max(0, matchHistory.length - 8)) {
+            hadHub = true;
+            if (!turningPoint) turningPoint = i + 1;
+          }
+        }
+        sim[step.r][step.c] = step.player;
+      }
+    }
+
+    mem.losses = (mem.losses || 0) + 1;
+    mem.dirPenalty = Array.isArray(mem.dirPenalty) && mem.dirPenalty.length === 4 ? mem.dirPenalty : [0, 0, 0, 0];
+    if (winDir >= 0) mem.dirPenalty[winDir] = Math.min(3, (mem.dirPenalty[winDir] || 0) + 1);
+    if (hadFork) mem.forkCaution = Math.min(1, (mem.forkCaution || 0) + 0.35);
+    if (hadHub) mem.hubCaution = Math.min(1, (mem.hubCaution || 0) + 0.3);
+    if (hadSplit) mem.splitCaution = Math.min(1, (mem.splitCaution || 0) + 0.25);
+
+    const reasons = [];
+    if (hadFork) reasons.push('bỏ lọt bẫy nước đôi (4-3 / fork)');
+    if (hadHub) reasons.push('chưa chặn sớm tâm giao cắt đa hướng');
+    if (hadSplit) reasons.push('bị đánh lệch nhịp kiểu chừa lỗ (X _ X)');
+    if (reasons.length === 0) reasons.push('mất quyền kiểm soát thế trận cuối');
+    const dirTxt = winDir >= 0 ? ` theo đường ${dirNames[winDir]}` : '';
+    const turnTxt = turningPoint ? ` (bước ngoặt quanh nước ${turningPoint})` : '';
+    mem.lastLesson = `Thua${dirTxt} do ${reasons.join(', ')}${turnTxt}. Đã tăng cảnh giác phòng thủ & kiểm tra bẫy!`;
+    return mem;
+  }
+
+  function pickFiveSistersMove(board, winLength, botPlayer, rng, strategy, playerProfile, councilMemory, liveHumanMoves) {
+    // Deep 5-sister council: 5 analytical lenses + live in-match adaptation + lessons learned from past losses.
     const rand = rng || Math.random;
     const mode = strategy === 'super_defense' || strategy === 'strong_attack' ? strategy : 'balanced';
     const human = botPlayer === 1 ? 2 : 1;
@@ -960,6 +1087,19 @@
     const cands = getCandidates(board, 2);
     if (cands.length === 0) return null;
     if (cands.length === 1) return cands[0];
+
+    const mem = councilMemory && typeof councilMemory === 'object' ? councilMemory : defaultCouncilMemory();
+    const effectiveProfile = buildLiveProfile(playerProfile, liveHumanMoves);
+
+    // Measure live momentum: if the player is building immediate pressure RIGHT NOW, tighten defense mid-match.
+    let recentDanger = 0;
+    if (Array.isArray(liveHumanMoves)) {
+      for (const lm of liveHumanMoves.slice(-3)) {
+        if ((lm.atk || 0) >= 20000) recentDanger += 0.2;
+      }
+    }
+    const forkBoost = (mem.forkCaution || 0) * 0.4 + Math.min(0.4, recentDanger);
+    const hubBoost = (mem.hubCaution || 0) * 0.3;
 
     const deadline = Date.now() + (size >= 20 ? 520 : 480);
 
@@ -972,7 +1112,7 @@
     // 2. Deeper 4-ply forced win / 4-3 fork search (verifies best real block, not blind step!).
     const my43 = findFourThreeMove(board, winLength, botPlayer);
     const hum43 = findFourThreeMove(board, winLength, human);
-    if (mode === 'super_defense') {
+    if (mode === 'super_defense' || forkBoost >= 0.35) {
       if (hum43) return findBestBlockForThreat(board, winLength, human, hum43, deadline);
       if (my43) return my43;
       const stopHumanVcf = findForcedWin(board, winLength, human, 4, deadline);
@@ -988,7 +1128,7 @@
       if (stopHumanVcf) return findBestBlockForThreat(board, winLength, human, stopHumanVcf, deadline);
     }
 
-    // 3. Immediately seize an unblocked open-(K-1) or neutralize the player's open-(K-1) / open-(K-2).
+    // 3. Immediately seize an unblocked open-(K-1) or neutralize the player's open-(K-1).
     const myOpenFour = winLength >= 4 ? findStrongOpenThreat(board, winLength, botPlayer, winLength - 1) : null;
     const humOpenFour = winLength >= 4 ? findStrongOpenThreat(board, winLength, human, winLength - 1) : null;
     if (mode === 'super_defense') {
@@ -999,23 +1139,22 @@
       if (humOpenFour) return humOpenFour;
     }
 
-    // 4. Upgraded player-move prediction (with learned player habits).
-    const predictedHuman = predictPlayerMove(board, winLength, human, playerProfile);
+    // 4. Upgraded player-move prediction blended with live in-match habits!
+    const predictedHuman = predictPlayerMove(board, winLength, human, effectiveProfile);
 
     const atkBias = mode === 'strong_attack' ? 1.55 : mode === 'super_defense' ? 1.12 : 1.24;
-    const defBias = mode === 'super_defense' ? 1.62 : mode === 'strong_attack' ? 1.08 : 1.26;
+    const defBias = (mode === 'super_defense' ? 1.62 : mode === 'strong_attack' ? 1.08 : 1.26) + forkBoost * 0.45 + hubBoost * 0.35;
     const poolSize = size <= 3 ? 9 : size <= 5 ? 12 : 12;
     const pool = smartRankedMoves(board, winLength, botPlayer, atkBias, defBias, poolSize);
     const depth = size <= 3 ? 9 : size <= 5 ? 5 : 5;
     const branch = size <= 3 ? 9 : size <= 5 ? 8 : 7;
     const perMoveBudget = Math.max(30, Math.floor(Math.max(120, deadline - Date.now()) / pool.length));
 
-    // Pre-rank each sister's lens on the shortlist, normalized cleanly so no single lens swamps minimax.
     const yotsubaW = mode === 'strong_attack' ? 1.2 : mode === 'super_defense' ? 0.9 : 1.0;
     const ninoW = mode === 'strong_attack' ? 1.6 : mode === 'super_defense' ? 0.95 : 1.15;
-    const mikuW = mode === 'super_defense' ? 1.75 : mode === 'strong_attack' ? 0.95 : 1.2;
+    const mikuW = (mode === 'super_defense' ? 1.75 : mode === 'strong_attack' ? 0.95 : 1.2) + forkBoost * 0.5;
     const itsukiW = 1.0;
-    const ichikaW = mode === 'strong_attack' ? 1.35 : mode === 'super_defense' ? 1.25 : 1.3;
+    const ichikaW = (mode === 'strong_attack' ? 1.35 : mode === 'super_defense' ? 1.25 : 1.3) + hubBoost * 0.35;
 
     let best = pool[0];
     let bestTotal = -Infinity;
@@ -1023,8 +1162,20 @@
     for (const m of pool) {
       const moveDeadline = Math.min(deadline, Date.now() + perMoveBudget);
 
-      // Yotsuba lens: tempo & contested winning windows created (scaled gently below tactical minimax)
+      // Yotsuba lens: tempo & contested winning windows created
       const yotsubaScore = countUnblockedWindows(board, winLength, botPlayer, m.r, m.c) * 4;
+
+      // Extra caution along directions that previously beat the 5 sisters (learned from past losses!).
+      let lessonBonus = 0;
+      const dp = mem.dirPenalty || [0, 0, 0, 0];
+      for (let d = 0; d < 4; d++) {
+        if (!dp[d]) continue;
+        const [dr, dc] = DIRS[d];
+        const nearEnemy =
+          (inBounds(size, m.r + dr, m.c + dc) && board[m.r + dr][m.c + dc] === human) ||
+          (inBounds(size, m.r - dr, m.c - dc) && board[m.r - dr][m.c - dc] === human);
+        if (nearEnemy) lessonBonus += dp[d] * 180;
+      }
 
       board[m.r][m.c] = botPlayer;
 
@@ -1047,7 +1198,7 @@
       }
 
       // Ichika lens: fork & player-prediction counterplay + subtle diagonal trap potential
-      let ichikaScore = 0;
+      let ichikaScore = lessonBonus;
       if (predictedHuman && m.r === predictedHuman[0] && m.c === predictedHuman[1]) {
         ichikaScore += mode === 'super_defense' ? 1400 : mode === 'strong_attack' ? 420 : 850;
       }
@@ -1086,6 +1237,9 @@
     predictPlayerMove,
     findForcedWin,
     defaultPlayerProfile,
+    defaultCouncilMemory,
+    buildLiveProfile,
+    diagnoseAndLearnLoss,
     analyzeHumanMove,
     learnFromMatch,
     getCandidates,

@@ -19,15 +19,15 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "assets" / "voices"
 
 EXPR_OFFSETS = {
-    "laugh": (4, 5),
-    "happy": (2, 3),
-    "surprised": (6, 4),
-    "tease": (-2, -2),
-    "smug": (0, -2),
-    "blush": (3, -4),
-    "pout": (2, 4),
-    "sad": (-5, -8),
-    "thinking": (-2, -5),
+    "laugh": (3, 4),
+    "happy": (2, 2),
+    "surprised": (4, 3),
+    "tease": (-1, -1),
+    "smug": (0, -1),
+    "blush": (2, -3),
+    "pout": (1, 3),
+    "sad": (-3, -5),
+    "thinking": (-1, -3),
     "neutral": (0, 0),
 }
 

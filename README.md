@@ -31,7 +31,14 @@ npm run voices
 - **4 chế độ bàn cờ**: `3 ô (3×3)`, `4 ô (5×5)`, `5 ô (20×20)`, `6 ô (25×25)`.
 - **Tương tác menu & trong trận**: chạm nhân vật ở menu để trò chuyện, thanh thiện cảm lưu cục bộ, gallery **10 biểu cảm/chị em**; trong trận nhân vật người chơi và bot **tự động đối thoại khích tướng/trêu nghẹo/cổ vũ – đáp lời nhau** (bạn chỉ cần tập trung đánh cờ).
 - **3 ngôn ngữ giọng nói (`JP` / `EN` / `VI`) + giọng người chơi đáp trả**: chuyển nhanh ngay trên thanh trên cùng; lưu trong `assets/voices/<lang>/<speaker>/<line_id>.mp3` (`speaker` gồm 5 chị em và `player`).
-- **Tốc độ thoại**: Yotsuba `+12%`, Nino **`+22%`**, Miku **`+10%`**, Itsuki `-3%/0%`, Ichika **`+16%`**.
+- **Tốc độ & cao độ đã tối ưu**:
+  - Yotsuba: JA `+16Hz / +10%`, EN `+4Hz / +8%`, VI `+8Hz / +10%`
+  - Nino: JA `+9Hz / +18%`, EN `+3Hz / +16%`, VI `+4Hz / +18%`
+  - Miku: JA `-6Hz / +8%`, EN `-4Hz / +8%`, VI `-3Hz / +8%`
+  - Itsuki: JA `-1Hz / +2%`, EN `+0Hz / +2%`, VI `+0Hz / +2%`
+  - Ichika: JA `-10Hz / +15%`, EN `-8Hz / +14%`, VI `-5Hz / +14%`
+  - Toàn bộ 435 file MP3 đã cắt khoảng lặng đầu/cuối và chuẩn hóa âm lượng bằng `scripts/optimize_audio.py` (`ffmpeg` `-16 LUFS`, mono `24kHz`).
+- **Hỗ trợ giao diện điện thoại (`≤768px` & `≤480px`)**: thanh công cụ gọn, bố cục dọc một tay (Bot strip → Bàn cờ → Player strip → Đối thoại), **pinch-to-zoom 2 ngón** & kéo di chuyển vùng bàn cờ, gallery tự chia 2–3 cột.
 
 ## Thay giọng AI clone giống giọng gốc (≥75%)
 Ứng dụng đọc trực tiếp file MP3 theo cấu trúc `assets/voices/<lang>/<speaker>/<line_id>.mp3` (danh sách đầy đủ nằm trong `assets/voices/manifest.json`).

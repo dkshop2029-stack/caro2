@@ -817,3 +817,246 @@ html, body {
   }
   .sister-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* MOBILE / PHONE LAYOUT (<= 768px) */
+@media (max-width: 768px) {
+  html, body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    padding:
+      max(10px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(18px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 11px;
+  }
+
+  .topbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .topbar-actions .btn {
+    padding: 7px 10px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+
+  .lang-btn {
+    padding: 7px 10px;
+    min-height: 36px;
+  }
+
+  /* Menu stacked cleanly for one-hand thumb scrolling */
+  .menu-screen {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sister-stage {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .portrait-frame {
+    width: 176px;
+    height: 176px;
+  }
+
+  .config-panel {
+    padding: 14px;
+    gap: 12px;
+    overflow-y: visible;
+  }
+
+  .sister-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sister-card {
+    padding: 6px;
+  }
+
+  .sister-card .mini-avatar {
+    width: 58px;
+    height: 58px;
+  }
+
+  .mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .split-options {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .turn-grid {
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    min-height: 38px;
+    font-size: 12px;
+  }
+
+  .text-input {
+    min-height: 40px;
+  }
+
+  /* Game screen: Bot strip -> Board -> Player strip -> Auto-dialogue */
+  .game-screen {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "bot"
+      "board"
+      "player"
+      "banter";
+    gap: 10px;
+  }
+
+  .corner-panel {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    padding: 10px 12px;
+    gap: 12px;
+  }
+
+  .corner-portrait,
+  .player-corner .corner-portrait {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    flex-shrink: 0;
+  }
+
+  .corner-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .corner-name-row {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .mini-affection {
+    justify-content: flex-start;
+  }
+
+  .status-strip {
+    max-width: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  .turn-indicator {
+    font-size: 13px;
+  }
+
+  .status-actions {
+    margin-left: auto;
+  }
+
+  .board-frame {
+    padding: 8px;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .board-viewport {
+    width: min(90vw, 480px);
+    height: min(90vw, 480px);
+  }
+
+  .banter-panel {
+    padding: 12px;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  /* Gallery modal responsive grid */
+  .modal-dialog {
+    width: 95vw;
+    max-height: 90dvh;
+    padding: 14px;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal-header h2 {
+    font-size: 17px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sister-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board-viewport {
+    width: calc(100vw - 44px);
+    height: calc(100vw - 44px);
+  }
+
+  .topbar-actions .btn,
+  .lang-btn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .lang-switch {
+    width: 100%;
+  }
+}

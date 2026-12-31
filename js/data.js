@@ -27,9 +27,9 @@
   ];
 
   const PLAYER_VOICE_PROFILES = {
-    ja: { voice: 'ja-JP-KeitaNeural', pitch: '-2Hz', rate: '+4%' },
-    en: { voice: 'en-US-AndrewNeural', pitch: '-2Hz', rate: '+4%' },
-    vi: { voice: 'vi-VN-NamMinhNeural', pitch: '-2Hz', rate: '+4%' }
+    ja: { voice: 'ja-JP-KeitaNeural', pitch: '+0Hz', rate: '+5%' },
+    en: { voice: 'en-US-AndrewNeural', pitch: '+0Hz', rate: '+4%' },
+    vi: { voice: 'vi-VN-NamMinhNeural', pitch: '+0Hz', rate: '+4%' }
   };
 
   const SISTERS = [
@@ -41,11 +41,11 @@
       difficultyOrder: 1,
       tagline: 'Năng động, thân thiện, hay cổ vũ và đôi lúc bỏ lỡ nước mạnh.',
       aiStyle: 'easy',
-      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '+22Hz', rate: '+12%' },
+      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '+16Hz', rate: '+10%' },
       voiceProfiles: {
-        ja: { voice: 'ja-JP-NanamiNeural', pitch: '+22Hz', rate: '+12%' },
-        en: { voice: 'en-US-AnaNeural', pitch: '+6Hz', rate: '+10%' },
-        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '+18Hz', rate: '+12%' }
+        ja: { voice: 'ja-JP-NanamiNeural', pitch: '+16Hz', rate: '+10%' },
+        en: { voice: 'en-US-AnaNeural', pitch: '+4Hz', rate: '+8%' },
+        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '+8Hz', rate: '+10%' }
       },
       colors: {
         accent: '#6B9B7A',
@@ -271,11 +271,11 @@
       difficultyOrder: 2,
       tagline: 'Tự tin, thiên công, chặn nhanh nhưng đôi khi nóng vội.',
       aiStyle: 'medium',
-      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '+10Hz', rate: '+22%' },
+      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '+9Hz', rate: '+18%' },
       voiceProfiles: {
-        ja: { voice: 'ja-JP-NanamiNeural', pitch: '+10Hz', rate: '+22%' },
-        en: { voice: 'en-US-AriaNeural', pitch: '+4Hz', rate: '+22%' },
-        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '+10Hz', rate: '+22%' }
+        ja: { voice: 'ja-JP-NanamiNeural', pitch: '+9Hz', rate: '+18%' },
+        en: { voice: 'en-US-AriaNeural', pitch: '+3Hz', rate: '+16%' },
+        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '+4Hz', rate: '+18%' }
       },
       colors: {
         accent: '#C97A8F',
@@ -501,11 +501,11 @@
       difficultyOrder: 3,
       tagline: 'Điềm tĩnh, phòng thủ chặt và phản công chuẩn xác bằng chiến thuật.',
       aiStyle: 'hard',
-      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '-8Hz', rate: '+10%' },
+      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '-6Hz', rate: '+8%' },
       voiceProfiles: {
-        ja: { voice: 'ja-JP-NanamiNeural', pitch: '-8Hz', rate: '+10%' },
-        en: { voice: 'en-US-JennyNeural', pitch: '-6Hz', rate: '+10%' },
-        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '-6Hz', rate: '+10%' }
+        ja: { voice: 'ja-JP-NanamiNeural', pitch: '-6Hz', rate: '+8%' },
+        en: { voice: 'en-US-JennyNeural', pitch: '-4Hz', rate: '+8%' },
+        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '-3Hz', rate: '+8%' }
       },
       colors: {
         accent: '#5F7D95',
@@ -731,11 +731,11 @@
       difficultyOrder: 4,
       tagline: 'Nghiêm túc, tính toán sâu và hiếm khi mắc sai sót.',
       aiStyle: 'hardest',
-      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '-2Hz', rate: '-3%' },
+      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '-1Hz', rate: '+2%' },
       voiceProfiles: {
-        ja: { voice: 'ja-JP-NanamiNeural', pitch: '-2Hz', rate: '-3%' },
-        en: { voice: 'en-US-AvaNeural', pitch: '-2Hz', rate: '+0%' },
-        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '-2Hz', rate: '+0%' }
+        ja: { voice: 'ja-JP-NanamiNeural', pitch: '-1Hz', rate: '+2%' },
+        en: { voice: 'en-US-AvaNeural', pitch: '+0Hz', rate: '+2%' },
+        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '+0Hz', rate: '+2%' }
       },
       colors: {
         accent: '#B85A52',
@@ -961,11 +961,11 @@
       difficultyOrder: 5,
       tagline: 'Chị cả lắt léo: ưu tiên giăng bẫy nước đôi, đánh lạc hướng và khích tướng tinh nghịch.',
       aiStyle: 'cunning',
-      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '-14Hz', rate: '+16%' },
+      voiceProfile: { voice: 'ja-JP-NanamiNeural', pitch: '-10Hz', rate: '+15%' },
       voiceProfiles: {
-        ja: { voice: 'ja-JP-NanamiNeural', pitch: '-14Hz', rate: '+16%' },
-        en: { voice: 'en-US-JennyNeural', pitch: '-10Hz', rate: '+16%' },
-        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '-10Hz', rate: '+16%' }
+        ja: { voice: 'ja-JP-NanamiNeural', pitch: '-10Hz', rate: '+15%' },
+        en: { voice: 'en-US-JennyNeural', pitch: '-8Hz', rate: '+14%' },
+        vi: { voice: 'vi-VN-HoaiMyNeural', pitch: '-5Hz', rate: '+14%' }
       },
       colors: {
         accent: '#C59B43',

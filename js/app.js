@@ -664,34 +664,61 @@
   el.btnBackMenu.addEventListener('click', backToMenu);
   el.btnZoomReset.addEventListener('click', resetZoom);
 
-  // Mouse-wheel zoom & drag-to-pan confined strictly inside .board-viewport (no UI shift).
+  // Mouse-wheel zoom, two-finger pinch zoom & drag-to-pan confined strictly inside .board-viewport.
+  const activePointers = new Map();
   let dragStart = null;
-  el.boardViewport.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const rect = el.boardViewport.getBoundingClientRect();
-    const cx = e.clientX - rect.left;
-    const cy = e.clientY - rect.top;
-    const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
-    const nextZoom = Math.max(1, Math.min(3.5, state.zoom * factor));
-    if (nextZoom === state.zoom) return;
-    const ratio = nextZoom / state.zoom;
+  let pinchStart = null;
+
+  function applyZoomAt(nextZoom, cx, cy) {
+    const clamped = Math.max(1, Math.min(3.5, nextZoom));
+    if (clamped === state.zoom) return;
+    const ratio = clamped / state.zoom;
     state.panX = cx - (cx - state.panX) * ratio;
     state.panY = cy - (cy - state.panY) * ratio;
-    state.zoom = nextZoom;
+    state.zoom = clamped;
     if (state.zoom <= 1.001) {
       state.zoom = 1;
       state.panX = 0;
       state.panY = 0;
     }
     applyBoardTransform();
+  }
+
+  el.boardViewport.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = el.boardViewport.getBoundingClientRect();
+    const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    applyZoomAt(state.zoom * factor, e.clientX - rect.left, e.clientY - rect.top);
   }, { passive: false });
 
   el.boardViewport.addEventListener('pointerdown', (e) => {
-    if (state.zoom <= 1.001 || (e.button !== 0 && e.button !== 1)) return;
-    dragStart = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY, moved: false };
+    if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 2) {
+      const [a, b] = Array.from(activePointers.values());
+      const rect = el.boardViewport.getBoundingClientRect();
+      pinchStart = {
+        dist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
+        zoom: state.zoom,
+        cx: (a.x + b.x) / 2 - rect.left,
+        cy: (a.y + b.y) / 2 - rect.top
+      };
+      dragStart = null;
+      state.suppressClick = true;
+    } else if (activePointers.size === 1 && state.zoom > 1.001) {
+      dragStart = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY, moved: false };
+    }
   });
 
   window.addEventListener('pointermove', (e) => {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePointers.size === 2 && pinchStart) {
+      const [a, b] = Array.from(activePointers.values());
+      const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      applyZoomAt(pinchStart.zoom * (dist / pinchStart.dist), pinchStart.cx, pinchStart.cy);
+      return;
+    }
     if (!dragStart) return;
     const dx = e.clientX - dragStart.x;
     const dy = e.clientY - dragStart.y;
@@ -706,15 +733,23 @@
     }
   });
 
-  window.addEventListener('pointerup', () => {
-    if (!dragStart) return;
-    if (dragStart.moved) {
-      state.suppressClick = true;
+  function endPointer(e) {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) pinchStart = null;
+    if (dragStart && activePointers.size === 0) {
+      if (dragStart.moved) {
+        state.suppressClick = true;
+        setTimeout(() => { state.suppressClick = false; }, 0);
+      }
+      dragStart = null;
+      el.boardViewport.classList.remove('is-dragging');
+    } else if (activePointers.size === 0 && state.suppressClick) {
       setTimeout(() => { state.suppressClick = false; }, 0);
     }
-    dragStart = null;
-    el.boardViewport.classList.remove('is-dragging');
-  });
+  }
+
+  window.addEventListener('pointerup', endPointer);
+  window.addEventListener('pointercancel', endPointer);
 
   window.addEventListener('resize', () => {
     if (state.zoom > 1.001) applyBoardTransform();

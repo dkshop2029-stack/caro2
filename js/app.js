@@ -24,7 +24,16 @@
       stats[s.id] = { win: 0, lose: 0, draw: 0 };
     }
     stats[FIVE_SISTERS_ID] = { win: 0, lose: 0, draw: 0 };
-    return { playerName: 'Fuutarou', voiceLang: 'ja', fiveStrategy: 'balanced', affection, stats };
+    return {
+      playerName: 'Fuutarou',
+      voiceLang: 'ja',
+      fiveStrategy: 'balanced',
+      playMode: 'human',
+      bot1Choice: 'random',
+      bot2Choice: 'random',
+      affection,
+      stats
+    };
   };
 
   function loadPersist() {
@@ -35,6 +44,7 @@
       const base = defaultPersist();
       const validLang = parsed.voiceLang === 'en' || parsed.voiceLang === 'vi' ? parsed.voiceLang : 'ja';
       const validStrat = parsed.fiveStrategy === 'super_defense' || parsed.fiveStrategy === 'strong_attack' ? parsed.fiveStrategy : 'balanced';
+      const validPlay = parsed.playMode === 'bvb' ? 'bvb' : 'human';
       return {
         playerName:
           typeof parsed.playerName === 'string' && parsed.playerName.trim()
@@ -42,6 +52,9 @@
             : base.playerName,
         voiceLang: validLang,
         fiveStrategy: validStrat,
+        playMode: validPlay,
+        bot1Choice: typeof parsed.bot1Choice === 'string' ? parsed.bot1Choice : 'random',
+        bot2Choice: typeof parsed.bot2Choice === 'string' ? parsed.bot2Choice : 'random',
         affection: Object.assign(base.affection, parsed.affection || {}),
         stats: Object.assign(base.stats, parsed.stats || {})
       };
@@ -88,7 +101,11 @@
     botTimer: null,
     sleepyTimer: null,
     distractTimer: null,
+    rematchTimer: null,
     banterTimers: [],
+    bvbBot1: null,
+    bvbBot2: null,
+    bvbScore: { p1: 0, p2: 0, draw: 0 },
     zoom: 1,
     panX: 0,
     panY: 0,
@@ -109,6 +126,11 @@
     btnGallery: document.getElementById('btnGallery'),
     btnMute: document.getElementById('btnMute'),
     voiceLangSwitch: document.getElementById('voiceLangSwitch'),
+    playModeSwitch: document.getElementById('playModeSwitch'),
+    humanConfigWrap: document.getElementById('humanConfigWrap'),
+    bvbConfigWrap: document.getElementById('bvbConfigWrap'),
+    bot1Select: document.getElementById('bot1Select'),
+    bot2Select: document.getElementById('bot2Select'),
     sisterGrid: document.getElementById('sisterGrid'),
     fiveStrategyWrap: document.getElementById('fiveStrategyWrap'),
     fiveStrategyGrid: document.getElementById('fiveStrategyGrid'),
@@ -160,8 +182,80 @@
     galleryGrid: document.getElementById('galleryGrid')
   };
 
+  function isBvBMode() {
+    return persist.playMode === 'bvb';
+  }
+
   function isFiveMode() {
-    return state.sisterId === FIVE_SISTERS_ID;
+    return !isBvBMode() && state.sisterId === FIVE_SISTERS_ID;
+  }
+
+  const BVB_OPTIONS = [
+    { value: 'random', label: 'Ngẫu nhiên' },
+    ...SISTERS.map((s) => ({ value: s.id, label: `${s.name} (${s.difficulty})` })),
+    { value: 'five_sisters:balanced', label: '5 chị em — Công thủ toàn diện' },
+    { value: 'five_sisters:super_defense', label: '5 chị em — Siêu phòng thủ' },
+    { value: 'five_sisters:strong_attack', label: '5 chị em — Tấn công mạnh' }
+  ];
+
+  function populateBvBSelects() {
+    for (const sel of [el.bot1Select, el.bot2Select]) {
+      sel.innerHTML = '';
+      for (const opt of BVB_OPTIONS) {
+        const o = document.createElement('option');
+        o.value = opt.value;
+        o.textContent = opt.label;
+        sel.appendChild(o);
+      }
+    }
+    el.bot1Select.value = BVB_OPTIONS.some((o) => o.value === persist.bot1Choice) ? persist.bot1Choice : 'random';
+    el.bot2Select.value = BVB_OPTIONS.some((o) => o.value === persist.bot2Choice) ? persist.bot2Choice : 'random';
+  }
+
+  function resolveBotChoice(choice) {
+    let val = choice;
+    if (val === 'random') {
+      const pool = BVB_OPTIONS.slice(1);
+      val = pool[Math.floor(Math.random() * pool.length)].value;
+    }
+    if (val.startsWith('five_sisters:')) {
+      const strategy = val.split(':')[1] || 'balanced';
+      const stMeta = FIVE_STRATEGIES.find((x) => x.id === strategy) || FIVE_STRATEGIES[0];
+      return {
+        id: FIVE_SISTERS_ID,
+        name: '5 chị em Nakano',
+        shortName: '5 chị em',
+        difficulty: stMeta.label,
+        strategy,
+        isFive: true,
+        colors: FIVE_SISTERS_OPPONENT.colors
+      };
+    }
+    const s = SISTERS.find((x) => x.id === val) || SISTERS[0];
+    return {
+      id: s.id,
+      name: s.name,
+      shortName: s.name.replace('Nakano ', ''),
+      difficulty: s.difficulty,
+      aiStyle: s.aiStyle,
+      isFive: false,
+      colors: s.colors
+    };
+  }
+
+  function pickMoveForSpec(spec, playerNum, winLength) {
+    if (spec.isFive) {
+      return pickFiveSistersMove(state.board, winLength, playerNum, Math.random, spec.strategy);
+    }
+    return pickBotMove(state.board, winLength, spec.aiStyle, playerNum);
+  }
+
+  function renderBotAvatar(container, spec) {
+    if (spec.isFive) {
+      renderFiveCollage(container);
+    } else {
+      renderPortrait(container, spec.id, 'neutral');
+    }
   }
 
   function getSister(id) {
@@ -376,20 +470,41 @@
     }
   }
 
+  function updatePlayModeUI() {
+    const bvb = isBvBMode();
+    el.playModeSwitch.querySelectorAll('.chip').forEach((chip) => {
+      const active = chip.dataset.play === persist.playMode;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-checked', String(active));
+    });
+    el.humanConfigWrap.classList.toggle('hidden', bvb);
+    el.bvbConfigWrap.classList.toggle('hidden', !bvb);
+  }
+
   function refreshMenu(speak) {
+    updatePlayModeUI();
     const meta = getOpponentMeta();
     applyTheme(meta);
-    el.menuDiffBadge.textContent = isFiveMode() ? getFiveStrategy().label : meta.difficulty;
-    el.menuJpName.textContent = meta.jpName;
-    el.menuSisterName.textContent = meta.name;
-    el.menuTagline.textContent = isFiveMode()
-      ? `${meta.tagline} (${getFiveStrategy().desc})`
-      : meta.tagline;
+    el.menuDiffBadge.textContent = isBvBMode() ? 'Bot vs Bot' : isFiveMode() ? getFiveStrategy().label : meta.difficulty;
+    el.menuJpName.textContent = isBvBMode() ? '自動対局' : meta.jpName;
+    el.menuSisterName.textContent = isBvBMode() ? 'Bot đấu Bot (Im lặng)' : meta.name;
+    el.menuTagline.textContent = isBvBMode()
+      ? 'Hai bot tự thi đấu tốc độ nhanh, không phát thoại — bạn chỉ việc xem hoặc zoom bàn cờ.'
+      : isFiveMode()
+        ? `${meta.tagline} (${getFiveStrategy().desc})`
+        : meta.tagline;
     updateAffectionUI();
     renderMenuSelectors();
     renderFiveStrategySelector();
-    const speaker = isFiveMode() ? getSister(state.speakerId) : meta;
-    setMenuDialogue(speaker, 'greet', Boolean(speak));
+    if (isBvBMode()) {
+      renderFiveCollage(el.menuPortrait);
+      el.menuSpeechJp.textContent = 'Chọn 2 bot hoặc để Ngẫu nhiên rồi nhấn Bắt đầu ván đấu.';
+      el.menuSpeechVi.textContent = '';
+      el.menuSpeechVi.classList.add('hidden');
+    } else {
+      const speaker = isFiveMode() ? getSister(state.speakerId) : meta;
+      setMenuDialogue(speaker, 'greet', Boolean(speak));
+    }
   }
 
   function renderCouncilStrip(activeSpeakerId, thinking) {
@@ -459,6 +574,10 @@
     if (state.distractTimer) {
       clearTimeout(state.distractTimer);
       state.distractTimer = null;
+    }
+    if (state.rematchTimer) {
+      clearTimeout(state.rematchTimer);
+      state.rematchTimer = null;
     }
     for (const id of state.banterTimers) clearTimeout(id);
     state.banterTimers = [];
@@ -596,7 +715,7 @@
         if (val !== 0) {
           cell.innerHTML = stoneSvg(val);
           cell.disabled = true;
-        } else if (state.gameOver || state.botBusy || state.activePlayer !== state.humanPlayer) {
+        } else if (isBvBMode() || state.gameOver || state.botBusy || state.activePlayer !== state.humanPlayer) {
           cell.disabled = true;
         } else {
           cell.addEventListener('click', () => handleHumanMove(r, c));
@@ -620,6 +739,11 @@
 
   function updateTurnIndicator() {
     if (state.gameOver) return;
+    if (isBvBMode()) {
+      const activeSpec = state.activePlayer === 1 ? state.bvbBot1 : state.bvbBot2;
+      el.turnIndicator.textContent = `Lượt ${activeSpec.shortName} (${state.activePlayer === 1 ? 'X' : 'O'}) · Nước ${state.moveCount + 1}`;
+      return;
+    }
     if (state.activePlayer === state.humanPlayer) {
       el.turnIndicator.textContent =
         state.predictHits > 0 && isMasterMode()
@@ -660,6 +784,34 @@
     state.botBusy = false;
     state.winCells = new Set(result.cells.map(([r, c]) => `${r},${c}`));
     clearAllTimers();
+
+    if (isBvBMode()) {
+      const b1 = state.bvbBot1;
+      const b2 = state.bvbBot2;
+      if (result.winner === 1) {
+        state.bvbScore.p1++;
+        el.turnIndicator.textContent = `${b1.shortName} (X) thắng sau ${state.moveCount} nước!`;
+        el.gameSpeechJp.textContent = `${b1.name} (${b1.difficulty}) chiến thắng!`;
+      } else if (result.winner === 2) {
+        state.bvbScore.p2++;
+        el.turnIndicator.textContent = `${b2.shortName} (O) thắng sau ${state.moveCount} nước!`;
+        el.gameSpeechJp.textContent = `${b2.name} (${b2.difficulty}) chiến thắng!`;
+      } else {
+        state.bvbScore.draw++;
+        el.turnIndicator.textContent = `Hòa nhau sau ${state.moveCount} nước!`;
+        el.gameSpeechJp.textContent = 'Ván đấu kết thúc hòa.';
+      }
+      el.scoreLine.textContent = `X ${state.bvbScore.p1} · O ${state.bvbScore.p2} · Hòa ${state.bvbScore.draw}`;
+      el.gameSpeechVi.textContent = 'Tự bắt đầu ván mới…';
+      el.gameSpeechVi.classList.remove('hidden');
+      renderBoard();
+      const epoch = state.matchEpoch;
+      state.rematchTimer = setTimeout(() => {
+        if (epoch !== state.matchEpoch || !state.inGame || !state.gameOver) return;
+        startMatch();
+      }, 1600);
+      return;
+    }
 
     const sister = isFiveMode() ? randomSister() : getSister(state.sisterId);
     const st = persist.stats[state.sisterId] || (persist.stats[state.sisterId] = { win: 0, lose: 0, draw: 0 });
@@ -802,26 +954,49 @@
     }, baseDelay);
   }
 
+  function scheduleBvBMove() {
+    if (state.botTimer) clearTimeout(state.botTimer);
+    state.botBusy = true;
+    const mode = getMode();
+    const epoch = state.matchEpoch;
+    state.botTimer = setTimeout(() => {
+      if (epoch !== state.matchEpoch || state.gameOver || !state.inGame || !isBvBMode()) return;
+      const spec = state.activePlayer === 1 ? state.bvbBot1 : state.bvbBot2;
+      const move = pickMoveForSpec(spec, state.activePlayer, mode.winLength);
+      state.botBusy = false;
+      if (!move) return;
+      const [r, c] = move;
+      state.board[r][c] = state.activePlayer;
+      state.lastMove = [r, c];
+      state.moveCount++;
+      AUDIO.playStone(state.activePlayer === 1);
+
+      const res = checkWin(state.board, mode.winLength);
+      if (res) {
+        finishGame(res);
+        return;
+      }
+
+      state.activePlayer = state.activePlayer === 1 ? 2 : 1;
+      renderBoard();
+      updateTurnIndicator();
+      scheduleBvBMove();
+    }, 220);
+  }
+
   function startMatch() {
     AUDIO.clearQueue();
     clearAllTimers();
     state.matchEpoch++;
     state.inGame = true;
 
-    const name = el.playerNameInput.value.trim() || 'Fuutarou';
-    persist.playerName = name;
-    savePersist();
-
-    const meta = getOpponentMeta();
     const mode = getMode();
-    applyTheme(meta);
-
     state.board = createBoard(mode.size);
     state.humanPlayer = 1;
     state.botPlayer = 2;
     const goFirst =
       state.turnPref === 'player' ? true : state.turnPref === 'bot' ? false : Math.random() < 0.5;
-    state.activePlayer = goFirst ? state.humanPlayer : state.botPlayer;
+    state.activePlayer = goFirst ? 1 : 2;
     state.gameOver = false;
     state.botBusy = false;
     state.moveCount = 0;
@@ -833,18 +1008,61 @@
     state.mood = 'Bình tĩnh';
     resetZoom();
 
+    el.modeBadge.textContent = `${mode.label} · ${mode.size}×${mode.size}`;
+    el.menuScreen.classList.add('hidden');
+    el.gameScreen.classList.remove('hidden');
+
+    if (isBvBMode()) {
+      // Silent Bot vs Bot match: resolve chosen or random bots, zero voices/banter.
+      const b1 = resolveBotChoice(persist.bot1Choice);
+      const b2 = resolveBotChoice(persist.bot2Choice);
+      state.bvbBot1 = b1;
+      state.bvbBot2 = b2;
+      applyTheme(b2);
+      el.councilStrip.classList.add('hidden');
+      el.distractTray.classList.add('hidden');
+      el.distractTray.innerHTML = '';
+
+      renderBotAvatar(el.gamePlayerPortrait, b1);
+      el.gamePlayerName.textContent = `${b1.name}`;
+      el.playerSymbolText.textContent = `X · ${b1.difficulty}`;
+      el.scoreLine.textContent = `X ${state.bvbScore.p1} · O ${state.bvbScore.p2} · Hòa ${state.bvbScore.draw}`;
+
+      renderBotAvatar(el.gameBotPortrait, b2);
+      el.gameBotName.textContent = b2.name;
+      el.gameBotDiff.textContent = b2.difficulty;
+      el.gameBotExprLabel.textContent = 'Quân O';
+      el.gameAffection.textContent = '—';
+      el.gameMoodTag.textContent = 'Im lặng';
+
+      el.banterKind.textContent = 'Bot đấu Bot';
+      el.btnReplayVoice.classList.add('hidden');
+      el.gameSpeechJp.textContent = `${b1.shortName} (X) vs ${b2.shortName} (O)`;
+      el.gameSpeechVi.textContent = 'Hai bot đang thi đấu im lặng (không phát thoại).';
+      el.gameSpeechVi.classList.remove('hidden');
+
+      renderBoard();
+      updateTurnIndicator();
+      scheduleBvBMove();
+      return;
+    }
+
+    const name = el.playerNameInput.value.trim() || 'Fuutarou';
+    persist.playerName = name;
+    savePersist();
+
+    const meta = getOpponentMeta();
+    applyTheme(meta);
+
     el.gameBotDiff.textContent = isFiveMode() ? getFiveStrategy().label : meta.difficulty;
+    el.btnReplayVoice.classList.remove('hidden');
     el.gameMoodTag.textContent = state.mood;
     el.gamePlayerName.textContent = name;
     el.playerSymbolText.textContent = 'X';
-    el.modeBadge.textContent = `${mode.label} · ${mode.size}×${mode.size}`;
     el.distractTray.innerHTML = '';
     el.distractTray.classList.toggle('hidden', !isFiveMode());
     renderPlayer(el.gamePlayerPortrait);
     updateAffectionUI();
-
-    el.menuScreen.classList.add('hidden');
-    el.gameScreen.classList.remove('hidden');
 
     const startSister = isFiveMode() ? randomSister() : getSister(state.sisterId);
     renderCouncilStrip(startSister.id, false);
@@ -926,6 +1144,7 @@
   });
 
   el.btnTouchSister.addEventListener('click', () => {
+    if (isBvBMode()) return;
     const sister = isFiveMode() ? randomSister() : getSister(state.sisterId);
     state.touchCursor = (state.touchCursor % 3) + 1;
     bumpAffection(sister.id, 1);
@@ -1029,7 +1248,29 @@
     if (state.zoom > 1.001) applyBoardTransform();
   });
 
+  el.playModeSwitch.querySelectorAll('.chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      persist.playMode = chip.dataset.play === 'bvb' ? 'bvb' : 'human';
+      state.bvbScore = { p1: 0, p2: 0, draw: 0 };
+      savePersist();
+      refreshMenu(false);
+    });
+  });
+
+  el.bot1Select.addEventListener('change', () => {
+    persist.bot1Choice = el.bot1Select.value;
+    state.bvbScore = { p1: 0, p2: 0, draw: 0 };
+    savePersist();
+  });
+
+  el.bot2Select.addEventListener('change', () => {
+    persist.bot2Choice = el.bot2Select.value;
+    state.bvbScore = { p1: 0, p2: 0, draw: 0 };
+    savePersist();
+  });
+
   el.btnReplayVoice.addEventListener('click', () => {
+    if (isBvBMode()) return;
     if (state.lastVoiceLineId) {
       AUDIO.playNow(isFiveMode() ? state.speakerId : state.sisterId, state.lastVoiceLineId);
     }
@@ -1049,6 +1290,7 @@
       persist.voiceLang = next;
       savePersist();
       updateLangButtons();
+      if (isBvBMode()) return;
       if (!el.menuScreen.classList.contains('hidden')) {
         setMenuDialogue(getSister(state.speakerId), state.lastMenuLineId || 'greet', true);
       } else if (state.lastBotLineObj) {
@@ -1067,6 +1309,7 @@
   });
 
   // Initialize
+  populateBvBSelects();
   AUDIO.setLang(persist.voiceLang);
   updateLangButtons();
   refreshMenu(false);

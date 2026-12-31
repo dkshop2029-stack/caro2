@@ -378,6 +378,19 @@ html, body {
   letter-spacing: 0.04em;
 }
 
+.play-mode-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
 .sister-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

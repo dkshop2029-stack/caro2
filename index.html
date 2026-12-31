@@ -66,12 +66,33 @@
 
       <section class="menu-right">
         <div class="card config-panel">
-          <h3>1. Chọn chị em (Độ khó)</h3>
-          <div class="sister-grid" id="sisterGrid" role="radiogroup" aria-label="Chọn đối thủ"></div>
+          <div class="play-mode-bar" id="playModeSwitch" role="radiogroup" aria-label="Kiểu chơi">
+            <button type="button" class="chip active" data-play="human">Người vs Bot</button>
+            <button type="button" class="chip" data-play="bvb">Bot đấu Bot</button>
+          </div>
 
-          <div id="fiveStrategyWrap" class="hidden">
-            <h3>Chiến thuật 5 chị em</h3>
-            <div class="turn-grid" id="fiveStrategyGrid" role="radiogroup" aria-label="Chọn chiến thuật 5 chị em"></div>
+          <div id="humanConfigWrap">
+            <h3>1. Chọn chị em (Độ khó)</h3>
+            <div class="sister-grid" id="sisterGrid" role="radiogroup" aria-label="Chọn đối thủ"></div>
+
+            <div id="fiveStrategyWrap" class="hidden">
+              <h3>Chiến thuật 5 chị em</h3>
+              <div class="turn-grid" id="fiveStrategyGrid" role="radiogroup" aria-label="Chọn chiến thuật 5 chị em"></div>
+            </div>
+          </div>
+
+          <div id="bvbConfigWrap" class="hidden">
+            <h3>1. Chọn 2 bot thi đấu (im lặng, chỉ đánh)</h3>
+            <div class="split-options">
+              <div>
+                <label class="field-label" for="bot1Select">Bot 1 (Quân X · góc dưới)</label>
+                <select id="bot1Select" class="text-input"></select>
+              </div>
+              <div>
+                <label class="field-label" for="bot2Select">Bot 2 (Quân O · góc trên)</label>
+                <select id="bot2Select" class="text-input"></select>
+              </div>
+            </div>
           </div>
 
           <h3>2. Chọn chế độ bàn cờ</h3>

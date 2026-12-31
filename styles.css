@@ -24,19 +24,22 @@
 
 html, body {
   margin: 0;
-  height: 100%;
+  height: auto;
+  min-height: 100%;
   font-family: 'Segoe UI', 'Yu Gothic UI', 'Hiragino Sans', system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .app-shell {
   position: relative;
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   display: flex;
   flex-direction: column;
-  padding: 14px 20px 18px;
+  padding: 14px 20px 24px;
 }
 
 .bg-layer {
@@ -365,7 +368,6 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  overflow-y: auto;
 }
 
 .config-panel h3 {
@@ -869,6 +871,7 @@ html, body {
 .modal-dialog {
   width: min(980px, 92vw);
   max-height: 86vh;
+  overflow-y: auto;
   border: 2px solid var(--border);
   border-radius: 20px;
   background: var(--paper);

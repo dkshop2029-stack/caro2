@@ -343,23 +343,6 @@
   function bumpAffection(sisterId, delta) {
     const targetId = sisterId === FIVE_SISTERS_ID ? state.speakerId : sisterId;
     persist.affection[targetId] = clampAffection((persist.affection[targetId] ?? 20) + delta);
-    // Learn from the real human match so Ichika & 5 sisters adapt to this player's habits next time.
-    if (state.humanMovesRecord.length > 0) {
-      persist.playerProfile = learnFromMatch(persist.playerProfile, state.humanMovesRecord, getMode().size, getMode().winLength);
-    }
-
-    // If the 5 sisters lost, run a post-loss autopsy so they diagnose WHY they lost and remember it!
-    if (isFiveMode() && result.winner === state.humanPlayer && state.matchHistory.length > 0) {
-      persist.councilMemory = diagnoseAndLearnLoss(
-        persist.councilMemory,
-        state.matchHistory,
-        result.cells,
-        getMode().size,
-        getMode().winLength
-      );
-      label = 'Rút kinh nghiệm (+5 ♥)';
-    }
-
     savePersist();
     updateAffectionUI();
   }

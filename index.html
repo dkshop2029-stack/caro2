@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF5EE" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Nakano Caro — 五つ子と五目並べ</title>
-  <link rel="stylesheet" href="styles.css?v=20270101" />
+  <link rel="stylesheet" href="styles.css?v=20270102" />
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -29,6 +29,7 @@
           <button type="button" class="lang-btn" data-lang="en" title="Giọng Tiếng Anh">EN</button>
           <button type="button" class="lang-btn" data-lang="vi" title="Giọng Tiếng Việt">VI</button>
         </div>
+        <button id="btnMusic" class="btn btn-soft" type="button" aria-pressed="false" aria-controls="musicDock">♫ Nhạc</button>
         <button id="btnGallery" class="btn btn-soft" type="button">Bộ biểu cảm (50)</button>
         <button id="btnMute" class="btn btn-soft" type="button" aria-pressed="false">🔊 Âm thanh</button>
       </div>
@@ -205,10 +206,38 @@
     <div class="gallery-grid" id="galleryGrid"></div>
   </dialog>
 
-  <script src="js/data.js?v=20270101"></script>
-  <script src="js/ai.js?v=20270101"></script>
-  <script src="js/art.js?v=20270101"></script>
-  <script src="js/audio.js?v=20270101"></script>
-  <script src="js/app.js?v=20270101"></script>
+  <!-- Floating Spotify Embed Dock (stays mounted while hidden so playback continues smoothly) -->
+  <aside id="musicDock" class="music-dock card is-collapsed" aria-label="Trình phát nhạc Spotify">
+    <div class="music-dock-head">
+      <strong>♫ Spotify Playlist</strong>
+      <div class="music-dock-actions">
+        <button id="btnMusicDefault" class="btn btn-soft btn-xs" type="button" title="Về playlist mặc định">Mặc định</button>
+        <button id="btnMusicClose" class="btn btn-soft btn-xs" type="button" aria-label="Thu gọn trình phát nhạc">Thu gọn</button>
+      </div>
+    </div>
+    <p class="music-note">Hỗ trợ chọn bài, tua thanh thời gian &amp; phát/dừng (đăng nhập Spotify Premium để nghe trọn bài).</p>
+    <iframe
+      id="spotifyFrame"
+      class="spotify-frame"
+      title="Spotify Playlist Player"
+      src="https://open.spotify.com/embed/playlist/1uFizy4E30zVlsXTce41ke?utm_source=generator"
+      width="100%"
+      height="352"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+    ></iframe>
+    <div class="music-url-row">
+      <input id="spotifyUrlInput" class="text-input music-url-input" type="url" placeholder="Dán link playlist / bài hát Spotify khác…" />
+      <button id="btnSpotifyLoad" class="btn btn-soft btn-sm" type="button">Tải</button>
+    </div>
+    <p id="musicError" class="music-error hidden"></p>
+  </aside>
+
+  <script src="js/data.js?v=20270102"></script>
+  <script src="js/ai.js?v=20270102"></script>
+  <script src="js/art.js?v=20270102"></script>
+  <script src="js/audio.js?v=20270102"></script>
+  <script src="js/app.js?v=20270102"></script>
 </body>
 </html>

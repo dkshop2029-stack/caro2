@@ -869,49 +869,54 @@
     const st = persist.stats[state.sisterId] || (persist.stats[state.sisterId] = { win: 0, lose: 0, draw: 0 });
     const epoch = state.matchEpoch;
 
+    // Render the final winning/losing/drawing stone & highlight immediately before audio/storage/learning.
     let endLineId = 'draw';
     let label = 'Hòa (+3 ♥)';
     if (result.winner === state.humanPlayer) {
       st.win++;
-      bumpAffection(sister.id, 5);
       el.turnIndicator.textContent = `${persist.playerName} đã thắng!`;
       endLineId = 'lose';
       label = 'Bạn thắng (+5 ♥)';
-      AUDIO.playChime('win');
     } else if (result.winner === state.botPlayer) {
       st.lose++;
-      bumpAffection(sister.id, 2);
       el.turnIndicator.textContent = isFiveMode() ? '5 chị em đã thắng!' : `${sister.name} đã thắng!`;
       endLineId = 'win';
       label = 'Bot thắng (+2 ♥)';
-      AUDIO.playChime('lose');
     } else {
       st.draw++;
-      bumpAffection(sister.id, 3);
       el.turnIndicator.textContent = 'Hòa nhau!';
-      AUDIO.playChime('banter');
     }
-
-    // Learn from the real human match so Ichika & 5 sisters adapt to this player's habits next time.
-    if (state.humanMovesRecord.length > 0) {
-      persist.playerProfile = learnFromMatch(persist.playerProfile, state.humanMovesRecord, getMode().size, getMode().winLength);
-    }
-
-    // If the 5 sisters lost, run a post-loss autopsy so they diagnose WHY they lost and remember it!
-    if (isFiveMode() && result.winner === state.humanPlayer && state.matchHistory.length > 0) {
-      persist.councilMemory = diagnoseAndLearnLoss(
-        persist.councilMemory,
-        state.matchHistory,
-        result.cells,
-        getMode().size,
-        getMode().winLength
-      );
-      label = 'Rút kinh nghiệm (+5 ♥)';
-    }
-
-    savePersist();
-    updateAffectionUI();
     renderBoard();
+
+    try {
+      if (result.winner === state.humanPlayer) {
+        bumpAffection(sister.id, 5);
+        AUDIO.playChime('win');
+      } else if (result.winner === state.botPlayer) {
+        bumpAffection(sister.id, 2);
+        AUDIO.playChime('lose');
+      } else {
+        bumpAffection(sister.id, 3);
+        AUDIO.playChime('banter');
+      }
+      if (state.humanMovesRecord.length > 0) {
+        persist.playerProfile = learnFromMatch(persist.playerProfile, state.humanMovesRecord, getMode().size, getMode().winLength);
+      }
+      if (isFiveMode() && result.winner === state.humanPlayer && state.matchHistory.length > 0) {
+        persist.councilMemory = diagnoseAndLearnLoss(
+          persist.councilMemory,
+          state.matchHistory,
+          result.cells,
+          getMode().size,
+          getMode().winLength
+        );
+        label = 'Rút kinh nghiệm (+5 ♥)';
+      }
+      savePersist();
+      updateAffectionUI();
+    } catch (err) {
+      console.error('finishGame side-effect error:', err);
+    }
 
     // Wait for any active line to finish completely, then play the ending line,
     // and immediately auto-rematch (0s wait!) the instant the ending line finishes.
@@ -958,18 +963,22 @@
       el.gameBotExprLabel.textContent = 'Đoán trúng nước đi! (見破り)';
     }
 
-    // Record this human move snapshot (before placing the stone) for live adaptation & post-match learning.
-    const refMove = state.lastMove || [Math.floor(mode.size / 2), Math.floor(mode.size / 2)];
-    const hSnap = analyzeHumanMove(state.board, mode.winLength, state.humanPlayer, r, c, state.humanMovesRecord.length, refMove);
-    state.humanMovesRecord.push(hSnap);
-    state.matchHistory.push({
-      player: state.humanPlayer,
-      r,
-      c,
-      moveIndex: state.matchHistory.length,
-      isJump: hSnap.isJump,
-      activeDirs: hSnap.activeDirs
-    });
+    // Record this human move snapshot safely so analytics never block placing a stone.
+    try {
+      const refMove = state.lastMove || [Math.floor(mode.size / 2), Math.floor(mode.size / 2)];
+      const hSnap = analyzeHumanMove(state.board, mode.winLength, state.humanPlayer, r, c, state.humanMovesRecord.length, refMove);
+      state.humanMovesRecord.push(hSnap);
+      state.matchHistory.push({
+        player: state.humanPlayer,
+        r,
+        c,
+        moveIndex: state.matchHistory.length,
+        isJump: hSnap.isJump,
+        activeDirs: hSnap.activeDirs
+      });
+    } catch (err) {
+      console.error('human move snapshot error:', err);
+    }
 
     state.board[r][c] = state.humanPlayer;
     state.lastMove = [r, c];
@@ -999,21 +1008,36 @@
     const baseDelay = isFiveMode() ? 580 : state.mood === 'Hào hứng' ? 380 : state.mood === 'Tập trung' ? 560 : 480;
     state.botTimer = setTimeout(() => {
       if (epoch !== state.matchEpoch || state.gameOver || !state.inGame) return;
-      const move = isFiveMode()
-        ? pickFiveSistersMove(
-            state.board,
-            mode.winLength,
-            state.botPlayer,
-            Math.random,
-            persist.fiveStrategy,
-            persist.playerProfile,
-            persist.councilMemory,
-            state.humanMovesRecord
-          )
-        : pickBotMove(state.board, mode.winLength, getSister(state.sisterId).aiStyle, state.botPlayer, Math.random, persist.playerProfile);
-
-      state.botBusy = false;
-      if (!move) return;
+      let move = null;
+      try {
+        move = isFiveMode()
+          ? pickFiveSistersMove(
+              state.board,
+              mode.winLength,
+              state.botPlayer,
+              Math.random,
+              persist.fiveStrategy,
+              persist.playerProfile,
+              persist.councilMemory,
+              state.humanMovesRecord
+            )
+          : pickBotMove(state.board, mode.winLength, getSister(state.sisterId).aiStyle, state.botPlayer, Math.random, persist.playerProfile);
+      } catch (err) {
+        console.error('bot AI error:', err);
+      } finally {
+        state.botBusy = false;
+      }
+      if (!move || state.board[move[0]][move[1]] !== 0) {
+        outer: for (let rr = 0; rr < mode.size; rr++) {
+          for (let cc = 0; cc < mode.size; cc++) {
+            if (state.board[rr][cc] === 0) { move = [rr, cc]; break outer; }
+          }
+        }
+      }
+      if (!move) {
+        finishGame({ winner: 0, cells: [] });
+        return;
+      }
       const [r, c] = move;
       state.matchHistory.push({ player: state.botPlayer, r, c, moveIndex: state.matchHistory.length });
       state.board[r][c] = state.botPlayer;
@@ -1054,9 +1078,25 @@
     state.botTimer = setTimeout(() => {
       if (epoch !== state.matchEpoch || state.gameOver || !state.inGame || !isBvBMode()) return;
       const spec = state.activePlayer === 1 ? state.bvbBot1 : state.bvbBot2;
-      const move = pickMoveForSpec(spec, state.activePlayer, mode.winLength);
-      state.botBusy = false;
-      if (!move) return;
+      let move = null;
+      try {
+        move = pickMoveForSpec(spec, state.activePlayer, mode.winLength);
+      } catch (err) {
+        console.error('bvb AI error:', err);
+      } finally {
+        state.botBusy = false;
+      }
+      if (!move || state.board[move[0]][move[1]] !== 0) {
+        outer: for (let rr = 0; rr < mode.size; rr++) {
+          for (let cc = 0; cc < mode.size; cc++) {
+            if (state.board[rr][cc] === 0) { move = [rr, cc]; break outer; }
+          }
+        }
+      }
+      if (!move) {
+        finishGame({ winner: 0, cells: [] });
+        return;
+      }
       const [r, c] = move;
       state.board[r][c] = state.activePlayer;
       state.lastMove = [r, c];

@@ -25,7 +25,6 @@
   const AUDIO = window.NAKANO_AUDIO;
 
   const STORAGE_KEY = 'nakano_caro_state_v1';
-  const DEFAULT_SPOTIFY_URL = 'https://open.spotify.com/playlist/1uFizy4E30zVlsXTce41ke';
   const SLEEPY_FIRST_MS = 12000;
   const SLEEPY_REPEAT_MS = 22000;
 
@@ -44,7 +43,6 @@
       playMode: 'human',
       bot1Choice: 'random',
       bot2Choice: 'random',
-      spotifyUrl: DEFAULT_SPOTIFY_URL,
       playerProfile: defaultPlayerProfile(),
       councilMemory: defaultCouncilMemory(),
       affection,
@@ -79,7 +77,6 @@
         playMode: validPlay,
         bot1Choice: typeof parsed.bot1Choice === 'string' ? parsed.bot1Choice : 'random',
         bot2Choice: typeof parsed.bot2Choice === 'string' ? parsed.bot2Choice : 'random',
-        spotifyUrl: typeof parsed.spotifyUrl === 'string' && parsed.spotifyUrl.trim() ? parsed.spotifyUrl.trim() : DEFAULT_SPOTIFY_URL,
         playerProfile: loadedProfile,
         councilMemory: loadedMemory,
         affection: Object.assign(base.affection, parsed.affection || {}),
@@ -153,14 +150,6 @@
     menuScreen: document.getElementById('menuScreen'),
     gameScreen: document.getElementById('gameScreen'),
     btnGallery: document.getElementById('btnGallery'),
-    btnMusic: document.getElementById('btnMusic'),
-    musicDock: document.getElementById('musicDock'),
-    btnMusicDefault: document.getElementById('btnMusicDefault'),
-    btnMusicClose: document.getElementById('btnMusicClose'),
-    spotifyFrame: document.getElementById('spotifyFrame'),
-    spotifyUrlInput: document.getElementById('spotifyUrlInput'),
-    btnSpotifyLoad: document.getElementById('btnSpotifyLoad'),
-    musicError: document.getElementById('musicError'),
     btnMute: document.getElementById('btnMute'),
     voiceLangSwitch: document.getElementById('voiceLangSwitch'),
     playModeSwitch: document.getElementById('playModeSwitch'),
@@ -1460,58 +1449,7 @@
     el.galleryDialog.showModal();
   });
 
-  // Official Spotify Embed dock (playlist/album/track picker, seek bar, play/pause)
-  function toSpotifyEmbedUrl(raw) {
-    const s = String(raw || '').trim();
-    const uriMatch = s.match(/^spotify:(playlist|album|track|episode|show):([A-Za-z0-9]+)$/);
-    if (uriMatch) return `https://open.spotify.com/embed/${uriMatch[1]}/${uriMatch[2]}?utm_source=generator`;
-    try {
-      const u = new URL(s);
-      if (u.hostname !== 'open.spotify.com') return null;
-      const m = u.pathname.match(/^\/(?:intl-[a-z-]+\/)?(playlist|album|track|episode|show)\/([A-Za-z0-9]+)/);
-      if (!m) return null;
-      return `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator`;
-    } catch (_) {
-      return null;
-    }
-  }
-
-  function setMusicOpen(open) {
-    el.musicDock.classList.toggle('is-collapsed', !open);
-    el.btnMusic.setAttribute('aria-pressed', String(open));
-  }
-
-  function loadSpotifyUrl(raw, save) {
-    const embed = toSpotifyEmbedUrl(raw);
-    if (!embed) {
-      el.musicError.textContent = 'Link Spotify không hợp lệ. Dùng link dạng https://open.spotify.com/playlist/...';
-      el.musicError.classList.remove('hidden');
-      return false;
-    }
-    el.musicError.classList.add('hidden');
-    if (el.spotifyFrame.getAttribute('src') !== embed) {
-      el.spotifyFrame.setAttribute('src', embed);
-    }
-    el.spotifyUrlInput.value = raw;
-    if (save) {
-      persist.spotifyUrl = raw.trim();
-      savePersist();
-    }
-    return true;
-  }
-
-  el.btnMusic.addEventListener('click', () => {
-    setMusicOpen(el.musicDock.classList.contains('is-collapsed'));
-  });
-  el.btnMusicClose.addEventListener('click', () => setMusicOpen(false));
-  el.btnSpotifyLoad.addEventListener('click', () => loadSpotifyUrl(el.spotifyUrlInput.value, true));
-  el.spotifyUrlInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') loadSpotifyUrl(el.spotifyUrlInput.value, true);
-  });
-  el.btnMusicDefault.addEventListener('click', () => loadSpotifyUrl(DEFAULT_SPOTIFY_URL, true));
-
   // Initialize
-  loadSpotifyUrl(persist.spotifyUrl || DEFAULT_SPOTIFY_URL, false);
   populateBvBSelects();
   AUDIO.setLang(persist.voiceLang);
   updateLangButtons();
